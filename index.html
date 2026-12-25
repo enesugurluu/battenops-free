@@ -405,7 +405,7 @@
     /* Wide layout: inline desktop header when entire row fits cleanly */
     .topbar.is-wide .topbar-inner {
       padding: 12px 18px;
-      gap: 12px;
+      gap: 10px;
     }
 
     .topbar.is-wide .topbar-inner > *,
@@ -418,7 +418,7 @@
     }
 
     .topbar.is-wide .brand {
-      gap: 12px;
+      gap: 10px;
     }
 
     .topbar.is-wide .brand-mark {
@@ -437,6 +437,10 @@
       font-size: 1.15rem;
     }
 
+    .topbar.is-wide .brand-sub {
+      font-size: 0.74rem;
+    }
+
     .topbar.is-wide .menu-button,
     .topbar.is-wide .menu-info-header {
       display: none;
@@ -449,7 +453,7 @@
       flex-direction: row;
       flex-wrap: nowrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       inline-size: auto;
       max-inline-size: none;
       block-size: auto;
@@ -463,6 +467,12 @@
       box-shadow: none;
       opacity: 1;
       translate: none;
+    }
+
+    .topbar.is-wide .top-actions .btn-top {
+      padding: 7px 10px;
+      font-size: 0.77rem;
+      gap: 5px;
     }
 
     .topbar.is-wide .top-actions::backdrop {
@@ -535,6 +545,31 @@
       background: rgba(185, 28, 28, 0.25);
       border-color: #F87171;
       color: #FFFFFF;
+    }
+
+    .btn-top-pro {
+      color: var(--orange-bright);
+      border-color: rgba(255, 107, 44, 0.55);
+      font-weight: 700;
+    }
+
+    .btn-top-pro:hover {
+      background: #293548;
+      border-color: var(--orange-bright);
+      color: #FFFFFF;
+    }
+
+    .btn-pro {
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      color: var(--orange-cta);
+      font-weight: 700;
+    }
+
+    .btn-pro:hover {
+      background: #FFE5D9;
+      border-color: var(--orange-cta);
+      color: var(--orange-cta-hover);
     }
 
     .btn-primary,
@@ -1202,35 +1237,95 @@
       gap: 8px;
     }
 
-    /* Logo Upload Row */
-    .logo-upload-bar {
+    .stop-work-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stop-work-box .check-row {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      min-height: 36px;
+    }
+
+    .pro-feature-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px;
-      border: 1px dashed var(--border-input);
+      padding: 12px 14px;
+      border: 1px dashed var(--orange-border);
       border-radius: var(--radius-sm);
-      background: var(--surface-alt);
+      background: var(--orange-soft);
       margin-top: 12px;
     }
 
-    .logo-preview-wrap {
-      display: flex;
+    .pro-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      color: var(--orange-cta);
     }
 
-    .logo-preview-img {
-      max-height: 42px;
-      max-width: 140px;
-      object-fit: contain;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      padding: 3px;
+    .pro-benefits {
+      margin: 12px 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+
+    .pro-benefits li {
+      margin-bottom: 6px;
+    }
+
+    .pro-price-box {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pro-price-amount {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--orange-bright);
+    }
+
+    .pro-price-note {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+    }
+
+    .pro-step2-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
     }
 
     /* Materials List */
@@ -2125,7 +2220,7 @@
             <h1 class="brand-title"><span class="brand-word-batten">BATTEN</span><span class="brand-word-ops">OPS</span><sup class="brand-tm">&trade;</sup><span class="brand-free-tag">FREE</span></h1>
             <span class="brand-pill">100% Offline &bull; 2026 US</span>
           </div>
-          <div class="brand-sub">Batten Down Your Margins &bull; True-Profit Rate &amp; Quote Calculator &bull; No Login, No Subscription</div>
+          <div class="brand-sub">Batten Down Your Margins &bull; True-Profit Rate &amp; Quote Calculator &bull; Zero Subscriptions</div>
         </div>
       </div>
 
@@ -2150,11 +2245,15 @@
         <div id="topbarActionsMenu" class="top-actions" popover="auto">
           <div class="menu-info-header">
             <span class="brand-pill">100% Offline &bull; 2026 US</span>
-            <div class="menu-info-sub">Batten Down Your Margins &bull; True-Profit Rate &amp; Quote Calculator &bull; No Login, No Subscription</div>
+            <div class="menu-info-sub">Batten Down Your Margins &bull; True-Profit Rate &amp; Quote Calculator &bull; Zero Subscriptions</div>
           </div>
           <button type="button" id="btnTopSample" class="btn-top" title="Load baseline Primary Bath remodel example">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
             <span>Sample Job</span>
+          </button>
+          <button type="button" id="btnProHistory" class="btn-top btn-top-pro" data-pro-feature="buy_history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Saved Jobs ($19)</span>
           </button>
           <button type="button" id="btnExportJson" class="btn-top">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2363,6 +2462,11 @@
 
             <div id="rateAlertBox" class="callout callout-warn"></div>
 
+            <div id="shopCalibrationNote" class="callout callout-info">
+              <div class="callout-title">Field Benchmark</div>
+              <div>Most solo operators land at 1,000 to 1,300 real billable hrs/yr (50% to 65% utilization). Track your actual job, drive, and supply-run hours for 30 to 90 days to lock in your exact rate.</div>
+            </div>
+
             <button type="button" id="btnApplyRate" class="btn-amber btn-block" style="margin-top: 16px;">
               <span>Apply Break-Even Rate to Job Estimator</span>
             </button>
@@ -2418,22 +2522,35 @@
               </div>
             </div>
 
-            <div class="logo-upload-bar">
-              <div class="logo-preview-wrap">
-                <img id="logoPreview" class="logo-preview-img hidden" alt="Uploaded business logo preview" />
-                <div>
-                  <div style="font-size: 0.84rem; font-weight: 700; color: var(--text);">Business Logo (Optional, Printed Proposal Header)</div>
-                  <div id="logoStatusText" class="field-hint">Stored locally on your device only. PNG, JPG, WebP, or SVG.</div>
+            <div class="stop-work-box">
+              <div class="check-row">
+                <input type="checkbox" id="includeStopWorkRate" checked />
+                <label for="includeStopWorkRate">Include pre-agreed Change Order hourly rate on Proposal PDF</label>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="coHourlyRate">Pre-Agreed Extra-Work Rate ($/hr)</label>
+                  <input type="number" id="coHourlyRate" inputmode="decimal" min="0" step="0.5" value="102.85" aria-describedby="hint-coHourlyRate" data-error="err-coHourlyRate" />
+                  <div id="err-coHourlyRate" class="error-msg">Enter 0 or a positive hourly rate.</div>
+                </div>
+                <div class="field" style="justify-content: center;">
+                  <span id="hint-coHourlyRate" class="field-hint">Auto-syncs with Step 1 Target Billing Rate unless customized. Printed on Clause #2 of the Proposal PDF without revealing internal cost or margin.</span>
                 </div>
               </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button type="button" id="btnUploadLogo" class="btn-sm">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                  <span>Upload Logo</span>
-                </button>
-                <button type="button" id="btnRemoveLogo" class="btn-danger-ghost btn-sm hidden">Remove Logo</button>
-                <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="visually-hidden" aria-label="Upload business logo image" />
+            </div>
+
+            <div class="pro-feature-bar">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span style="font-size: 0.85rem; font-weight: 800; color: var(--text);">Company Logo on Proposal Header</span>
+                  <span class="pro-pill">Pro &middot; $19</span>
+                </div>
+                <div class="field-hint" style="margin-top: 2px;">Stamp your shop logo on every printed US Letter proposal and Change Order PDF.</div>
               </div>
+              <button type="button" id="btnProLogo" class="btn-pro btn-sm" data-pro-feature="buy_logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>+ Upload Company Logo (Pro: $19)</span>
+              </button>
             </div>
           </div>
 
@@ -2493,6 +2610,10 @@
                 <button type="button" id="btnWasteGuide" class="btn-sm">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                   <span>RSMeans Waste Guide</span>
+                </button>
+                <button type="button" id="btnProPricebook" class="btn-pro btn-sm" data-pro-feature="buy_pricebook">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                  <span>60+ Price Book (Pro: $19)</span>
                 </button>
                 <button type="button" id="btnAddMaterial" class="btn-blueprint btn-sm">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -2612,7 +2733,12 @@
               </div>
             </div>
 
-            <div class="field" style="margin-top: 16px;">
+            <div class="check-row" style="margin-top: 14px;">
+              <input type="checkbox" id="coIncludePhoto" checked />
+              <label for="coIncludePhoto">Mention attached photo of issue</label>
+            </div>
+
+            <div class="field" style="margin-top: 12px;">
               <label for="coScriptText">
                 <span>Client SMS / Email Written Approval Script</span>
                 <button type="button" id="btnResetCoScript" class="chip-btn">Regenerate Script</button>
@@ -2629,6 +2755,21 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                 <span>Print Change Order Addendum PDF</span>
               </button>
+            </div>
+
+            <button type="button" id="btnProCoLog" class="btn-pro btn-block" data-pro-feature="buy_colog" style="margin-top: 10px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span>Photo + Signable CO Log (Pro: $19)</span>
+            </button>
+
+            <div id="coGoodwillNote" class="callout callout-info">
+              <div class="callout-title">Goodwill Threshold Rule</div>
+              <div>Under 5 to 15 min while tools are out can be treated as goodwill. Extra labor or a supply run means pause, send a photo and price, and get written approval first.</div>
+            </div>
+
+            <div id="coStateComplianceNote" class="callout callout-warn">
+              <div class="callout-title">US State Compliance Note</div>
+              <div>Several US states (including CA, NY, NJ, and MA) legally require residential home improvement change orders to be in writing and signed. Use SMS for fast approval and follow up with a signed Change Order PDF where required.</div>
             </div>
           </div>
         </div>
@@ -2706,12 +2847,54 @@
       <h1 id="dialogResetTitle" class="dialog-title">Reset All Calculator Inputs?</h1>
     </div>
     <div class="dialog-body">
-      <p style="margin: 0;">This clears your current estimate details, material rows, Change Order fields, and uploaded logo back to clean starter defaults. You can reload the Sample Bath Job or restore a JSON backup at any time.</p>
+      <p style="margin: 0;">This clears your current estimate details, material rows, and Change Order fields back to clean starter defaults. You can reload the Sample Bath Job or restore a JSON backup at any time.</p>
     </div>
     <form method="dialog" class="dialog-foot">
       <button type="submit" value="cancel" autofocus>Cancel</button>
       <button type="submit" value="confirm" class="btn-danger">Reset Inputs</button>
     </form>
+  </dialog>
+
+  <dialog id="dialogProIntent" class="dialog-sm" closedby="any" aria-labelledby="dialogProTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="pro-pill">BattenOps Pro &middot; $19 Founder</span>
+        <h1 id="dialogProTitle" class="dialog-title" style="margin-top: 6px;">BattenOps Pro Feature</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn-sm" aria-label="Close Pro details">Close</button>
+      </form>
+    </div>
+
+    <div id="proIntentStep1">
+      <div class="dialog-body">
+        <p id="proIntentLead" style="margin: 0 0 8px;"></p>
+        <ul id="proIntentBenefits" class="pro-benefits"></ul>
+        <div class="pro-price-box">
+          <span class="pro-price-amount">$19 one-time</span>
+          <span class="pro-price-note">$0/month forever &bull; 100% offline</span>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <form method="dialog">
+          <button type="submit" value="cancel">Not Now</button>
+        </form>
+        <button type="button" id="btnProBuyStep" class="btn-primary" autofocus>Buy BattenOps Pro ($19 One-Time)</button>
+      </div>
+    </div>
+
+    <div id="proIntentStep2" class="hidden">
+      <div class="dialog-body">
+        <h2 class="pro-step2-title">Coming Soon: Lock In $19 Founder Price</h2>
+        <p style="margin: 0 0 14px;">BattenOps Pro is in final field testing and we are not charging cards yet. Thanks for confirming this feature matters to your shop. Leave your email to get the $19 one-time founder link (50% off launch price) the day it releases.</p>
+        <a id="btnProTallyLink" class="btn btn-primary btn-block" href="https://tally.so/r/bZOyNZ?source=buy_logo" target="_blank" rel="noopener noreferrer">
+          <span>Lock In $19 Founder Access</span>
+        </a>
+      </div>
+      <form method="dialog" class="dialog-foot">
+        <button type="submit" value="close">Close</button>
+      </form>
+    </div>
   </dialog>
 
   <dialog id="dialogWasteGuide" closedby="any" aria-labelledby="dialogWasteTitle">
@@ -3313,6 +3496,7 @@
         "clientName", "jobTitle", "jobScope",
         "jobLaborHours", "jobLaborCostHr", "jobDifficulty", "jobTripFee",
         "jobMinCharge", "jobTargetMargin", "jobContingency", "jobTaxMode", "jobTaxRate",
+        "coHourlyRate",
         "coDesc", "coHours", "coMatCost", "coMatWaste", "coTargetMargin", "coDelayDays"
       ];
 
@@ -3351,6 +3535,7 @@
         jobContingency: "5",
         jobTaxMode: "lump_sum_absorbed",
         jobTaxRate: "8.25",
+        coHourlyRate: "102.85",
         coDesc: "Replace water-damaged subfloor & sister 2x8 joist behind vanity",
         coHours: "4",
         coMatCost: "185",
@@ -3364,7 +3549,7 @@
         rateMode: "solo",
         materials: cloneDefaultMaterials(),
         nextMatId: 4,
-        logoDataUrl: "",
+        coHourlyRateCustom: false,
         coScriptCustom: false,
         iosBannerDismissed: false,
         lastSavedAt: ""
@@ -4022,99 +4207,131 @@
         recalc();
       });
 
-      // Client-side canvas resize keeps uploaded logos compact inside localStorage
-      function syncLogoUI() {
-        var preview = el("logoPreview");
-        var removeBtn = el("btnRemoveLogo");
-        var statusText = el("logoStatusText");
-        if (state.logoDataUrl) {
-          preview.src = state.logoDataUrl;
-          preview.classList.remove("hidden");
-          removeBtn.classList.remove("hidden");
-          statusText.textContent = "Logo active: appears automatically on printed proposals & change orders.";
-        } else {
-          preview.removeAttribute("src");
-          preview.classList.add("hidden");
-          removeBtn.classList.add("hidden");
-          statusText.textContent = "Stored locally on your device only. PNG, JPG, WebP, or SVG.";
+      // 2-Step Buy Pro ($19 One-Time) Payment-Intent Funnel (honest Coming Soon modal + local non-PII counter)
+      var PRO_FEATURES = {
+        buy_logo: {
+          title: "Company Logo on Every Proposal PDF",
+          lead: "Put your contractor logo on every printed client estimate and Change Order addendum.",
+          benefits: [
+            "Upload your shop logo once and stamp it onto every US Letter proposal and Change Order PDF.",
+            "Keep client-facing quotes clean, brand-consistent, and monochrome-safe on jobsite printers.",
+            "Stored 100% locally on your phone or laptop with zero cloud accounts or watermarks."
+          ]
+        },
+        buy_history: {
+          title: "Unlimited Saved Jobs & Client History",
+          lead: "Keep every past bid, revision, and client quote stored locally for fast follow-ups.",
+          benefits: [
+            "Save unlimited client estimates and Change Orders locally and reopen any past job in one click.",
+            "Duplicate repeat bath, deck, or service-call quotes in seconds without retyping line items.",
+            "Export full job history to CSV or JSON backups for tax time and bookkeeper handoff."
+          ]
+        },
+        buy_pricebook: {
+          title: "60+ Trade Price Book Presets",
+          lead: "Build accurate quotes in minutes with field-tested handyman and remodeling task presets.",
+          benefits: [
+            "Pick from 60+ pre-built US handyman and remodel tasks with realistic hours and RSMeans waste.",
+            "Save your own custom repeat tasks and local supplier prices so quoting takes under 2 minutes.",
+            "Works 100% offline in basements, crawlspaces, and rural jobsites with zero signal."
+          ]
+        },
+        buy_colog: {
+          title: "Photo + Signable Change Order Log",
+          lead: "Document hidden damage, client SMS approvals, and state-compliant written Change Orders in one place.",
+          benefits: [
+            "Attach jobsite damage photos directly to each Change Order and log timestamped approvals.",
+            "Generate state-ready written Change Order PDFs (CA, NY, NJ, MA compliant) with signature blocks.",
+            "Export a clean weekend billing CSV of all approved extras so no add-on slips through the cracks."
+          ]
         }
+      };
+
+      var INTENT_STATS_KEY = "battenops_free_intent_stats";
+      var activeProFeature = "buy_logo";
+
+      function recordProIntent(bucket, featureCode) {
+        try {
+          var raw = localStorage.getItem(INTENT_STATS_KEY);
+          var stats = raw ? JSON.parse(raw) : {};
+          if (!stats || typeof stats !== "object") stats = {};
+          if (!stats.feature_clicks || typeof stats.feature_clicks !== "object") stats.feature_clicks = {};
+          if (!stats.buy_clicks || typeof stats.buy_clicks !== "object") stats.buy_clicks = {};
+          stats[bucket][featureCode] = (Number(stats[bucket][featureCode]) || 0) + 1;
+          stats.lastUpdated = new Date().toISOString();
+          localStorage.setItem(INTENT_STATS_KEY, JSON.stringify(stats));
+        } catch (e) { /* ignore in strict privacy / file:// */ }
       }
 
-      el("btnUploadLogo").addEventListener("click", function () {
-        el("logoFileInput").click();
-      });
-
-      el("btnRemoveLogo").addEventListener("click", function () {
-        state.logoDataUrl = "";
-        el("logoFileInput").value = "";
-        syncLogoUI();
-        saveState();
-        updatePrintDocument(activePrintMode);
-        showToast("Logo removed");
-      });
-
-      el("logoFileInput").addEventListener("change", function (e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        if (!file.type || !file.type.startsWith("image/")) {
-          showToast("Unsupported image format. Choose a PNG, JPG, WebP, or SVG logo file.", "error");
-          return;
+      function buildProTallyUrl(featureCode) {
+        var originSource = resolveAttributionSource();
+        var sep = CONFIG.waitlistUrl.indexOf("?") === -1 ? "?" : "&";
+        var url = CONFIG.waitlistUrl + sep + "source=" + encodeURIComponent(featureCode);
+        if (originSource && originSource !== "app" && originSource !== featureCode) {
+          url += "&ref=" + encodeURIComponent(originSource);
         }
-        var reader = new FileReader();
-        reader.onload = function () {
-          var rawDataUrl = String(reader.result || "");
-          if (file.type === "image/svg+xml" && rawDataUrl.length < 40000) {
-            state.logoDataUrl = rawDataUrl;
-            syncLogoUI();
-            saveState();
-            updatePrintDocument(activePrintMode);
-            showToast("Logo uploaded", "success");
-            return;
-          }
-          var img = new Image();
-          img.onload = function () {
-            var maxW = 320;
-            var maxH = 110;
-            var scale = Math.min(1, maxW / (img.width || maxW), maxH / (img.height || maxH));
-            var w = Math.max(1, Math.round((img.width || maxW) * scale));
-            var h = Math.max(1, Math.round((img.height || maxH) * scale));
-            var canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            var ctx = canvas.getContext("2d");
-            if (ctx) {
-              ctx.clearRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              state.logoDataUrl = canvas.toDataURL("image/png");
-            } else {
-              state.logoDataUrl = rawDataUrl;
-            }
-            syncLogoUI();
-            saveState();
-            updatePrintDocument(activePrintMode);
-            showToast("Logo uploaded & optimized for PDF print", "success");
-          };
-          img.onerror = function () {
-            showToast("Could not read that image file.", "error");
-          };
-          img.src = rawDataUrl;
-        };
-        reader.readAsDataURL(file);
+        return url;
+      }
+
+      function openProIntentDialog(featureCode) {
+        var feat = PRO_FEATURES[featureCode] || PRO_FEATURES.buy_logo;
+        activeProFeature = PRO_FEATURES[featureCode] ? featureCode : "buy_logo";
+        recordProIntent("feature_clicks", activeProFeature);
+
+        el("dialogProTitle").textContent = feat.title;
+        el("proIntentLead").textContent = feat.lead;
+        var listEl = el("proIntentBenefits");
+        listEl.textContent = "";
+        feat.benefits.forEach(function (itemText) {
+          var li = document.createElement("li");
+          li.textContent = itemText;
+          listEl.appendChild(li);
+        });
+
+        el("btnProTallyLink").href = buildProTallyUrl(activeProFeature);
+        el("proIntentStep1").classList.remove("hidden");
+        el("proIntentStep2").classList.add("hidden");
+        el("dialogProIntent").showModal();
+      }
+
+      document.querySelectorAll("[data-pro-feature]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openProIntentDialog(btn.dataset.proFeature);
+        });
+      });
+
+      el("btnProBuyStep").addEventListener("click", function () {
+        recordProIntent("buy_clicks", activeProFeature);
+        el("btnProTallyLink").href = buildProTallyUrl(activeProFeature);
+        el("proIntentStep1").classList.add("hidden");
+        el("proIntentStep2").classList.remove("hidden");
+        el("btnProTallyLink").focus();
+      });
+
+      el("dialogProIntent").addEventListener("close", function () {
+        el("dialogProIntent").returnValue = "";
+        el("proIntentStep1").classList.remove("hidden");
+        el("proIntentStep2").classList.add("hidden");
       });
 
       function buildChangeOrderScript(coRes, baseRes) {
         var client = (el("clientName").value || "there").split(",")[0].split("-")[0].trim() || "there";
         var project = el("jobTitle").value.trim() || "your project";
         var desc = el("coDesc").value.trim() || "additional work outside original scope";
+        var includePhoto = Boolean(el("coIncludePhoto") && el("coIncludePhoto").checked);
         var delay = coRes.delayDays;
         var delayLine = delay > 0
           ? "• Schedule Impact: +" + delay + " business " + (delay === 1 ? "day" : "days")
           : "• Schedule Impact: No delay to target completion";
 
+        var introLine = includePhoto
+          ? "I've attached a quick photo of what we found outside our original scope:"
+          : "While on site today, we uncovered an item outside our original written scope:";
+
         return [
           "Hi " + client + ", quick update on " + project + ":",
           "",
-          "While on site today, we uncovered an item outside our original written scope:",
+          introLine,
           desc,
           "",
           "• Change Order Cost: " + fmt(coRes.coClientPriceCents),
@@ -4230,6 +4447,14 @@
             fmt(latestRate.companyOhCents) + "/hr company overhead.";
           w2Box.appendChild(w2Title);
           w2Box.appendChild(w2Body);
+        }
+
+        // Keep pre-agreed Change Order extra-work rate synced with Target Billing Rate unless customized
+        if (!state.coHourlyRateCustom && latestRate && el("coHourlyRate")) {
+          el("coHourlyRate").value = (latestRate.targetBillRateCents / 100).toFixed(2);
+        }
+        if (el("coHourlyRate") && el("includeStopWorkRate")) {
+          el("coHourlyRate").disabled = !el("includeStopWorkRate").checked;
         }
 
         // 2. Job Estimate (Tab 2)
@@ -4378,13 +4603,8 @@
         var co = latestCo;
 
         var pLogo = el("pLogo");
-        if (state.logoDataUrl) {
-          pLogo.src = state.logoDataUrl;
-          pLogo.classList.remove("hidden");
-        } else {
-          pLogo.removeAttribute("src");
-          pLogo.classList.add("hidden");
-        }
+        pLogo.removeAttribute("src");
+        pLogo.classList.add("hidden");
 
         el("pBizName").textContent = el("bizName").value.trim() || "Contractor Proposal";
         el("pBizContact").textContent = el("bizContact").value.trim();
@@ -4488,6 +4708,11 @@
           }
         }
 
+        var stopWorkClause = "If hidden damage (such as subfloor rot, concealed wiring, or plumbing defects) is uncovered after work begins, work will pause in that area immediately. You will receive a photo and written price for the additional scope, and no extra work will proceed until you approve or sign the Change Order.";
+        if (el("includeStopWorkRate") && el("includeStopWorkRate").checked) {
+          stopWorkClause += " Pre-agreed extra-work labor rate: " + fmt(toCents(numVal("coHourlyRate"))) + "/hr + materials.";
+        }
+
         var termsList = el("pTermsList");
         termsList.textContent = "";
         var terms = isCo
@@ -4498,7 +4723,7 @@
             ]
           : [
               "Payment Schedule: 50% deposit due upon acceptance to schedule work and procure materials; remaining 50% balance due upon substantial completion.",
-              "Change Orders: Any concealed conditions, code upgrades, or client-requested additions outside this written scope require a signed written Change Order prior to proceeding.",
+              stopWorkClause,
               "Validity: This proposal is valid for " + validDays + " days from the issue date above. Material market fluctuations after expiration may require re-pricing."
             ];
         terms.forEach(function (t) {
@@ -4524,13 +4749,15 @@
           rateMode: state.rateMode,
           fields: fields,
           checkboxes: {
-            jobCardFeeToggle: Boolean(el("jobCardFeeToggle").checked)
+            jobCardFeeToggle: Boolean(el("jobCardFeeToggle").checked),
+            includeStopWorkRate: Boolean(el("includeStopWorkRate").checked),
+            coIncludePhoto: Boolean(el("coIncludePhoto").checked)
           },
           materials: state.materials.map(function (m) {
             return { id: m.id, name: m.name, cost: m.cost, waste: m.waste };
           }),
           nextMatId: state.nextMatId,
-          logoDataUrl: state.logoDataUrl || "",
+          coHourlyRateCustom: Boolean(state.coHourlyRateCustom),
           coScriptCustom: Boolean(state.coScriptCustom),
           coScriptText: state.coScriptCustom ? el("coScriptText").value : "",
           iosBannerDismissed: Boolean(state.iosBannerDismissed)
@@ -4570,6 +4797,18 @@
           if (typeof data.checkboxes.jobCardFeeToggle === "boolean") {
             el("jobCardFeeToggle").checked = data.checkboxes.jobCardFeeToggle;
           }
+          if (typeof data.checkboxes.includeStopWorkRate === "boolean") {
+            el("includeStopWorkRate").checked = data.checkboxes.includeStopWorkRate;
+          }
+          if (typeof data.checkboxes.coIncludePhoto === "boolean") {
+            el("coIncludePhoto").checked = data.checkboxes.coIncludePhoto;
+          }
+        }
+
+        if (typeof data.coHourlyRateCustom === "boolean") {
+          state.coHourlyRateCustom = data.coHourlyRateCustom;
+        } else if (data.fields && Object.prototype.hasOwnProperty.call(data.fields, "coHourlyRate")) {
+          state.coHourlyRateCustom = true;
         }
 
         var incomingRateMode = data.rateMode || (data.state && data.state.rateMode);
@@ -4595,10 +4834,6 @@
               };
             });
           state.nextMatId = Math.max(nextId, Number(data.nextMatId) || nextId);
-        }
-
-        if (typeof data.logoDataUrl === "string") {
-          state.logoDataUrl = data.logoDataUrl.startsWith("data:image/") ? data.logoDataUrl : "";
         }
 
         if (typeof data.coScriptCustom === "boolean") {
@@ -4731,9 +4966,12 @@
           if (el(id)) el(id).value = SAMPLE_FIELDS[id];
         });
         el("jobCardFeeToggle").checked = false;
+        el("includeStopWorkRate").checked = true;
+        el("coIncludePhoto").checked = true;
         state.rateMode = "solo";
         state.materials = cloneDefaultMaterials();
         state.nextMatId = 4;
+        state.coHourlyRateCustom = false;
         state.coScriptCustom = false;
         syncRateModeUI();
         renderMaterials();
@@ -4773,6 +5011,7 @@
         if (!latestRate) recalc();
         var rateStr = (latestRate.breakEvenRateCents / 100).toFixed(2);
         el("jobLaborCostHr").value = rateStr;
+        state.coHourlyRateCustom = false;
         recalc();
         switchTab("estimator", false);
         showToast("Applied $" + rateStr + "/hr break-even rate to Job Estimator", "success");
@@ -4801,7 +5040,6 @@
               return;
             }
             syncRateModeUI();
-            syncLogoUI();
             renderMaterials();
             recalc();
             switchTab(state.activeTab, false);
@@ -4892,16 +5130,16 @@
         el("jobLaborHours").value = "0";
         el("jobTripFee").value = "0";
         el("jobCardFeeToggle").checked = false;
+        el("includeStopWorkRate").checked = true;
+        el("coIncludePhoto").checked = true;
         el("coDesc").value = "";
         el("coHours").value = "0";
         el("coMatCost").value = "0";
         el("coDelayDays").value = "0";
         state.materials = [{ id: 1, name: "Job Materials", cost: 0, waste: 10 }];
         state.nextMatId = 2;
-        state.logoDataUrl = "";
+        state.coHourlyRateCustom = false;
         state.coScriptCustom = false;
-        el("logoFileInput").value = "";
-        syncLogoUI();
         renderMaterials();
         recalc();
         showToast("Inputs reset to blank starter estimate");
@@ -4952,10 +5190,18 @@
       FIELD_IDS.forEach(function (id) {
         var node = el(id);
         if (!node) return;
-        node.addEventListener("input", recalc);
-        node.addEventListener("change", recalc);
+        node.addEventListener("input", function () {
+          if (id === "coHourlyRate") state.coHourlyRateCustom = true;
+          recalc();
+        });
+        node.addEventListener("change", function () {
+          if (id === "coHourlyRate") state.coHourlyRateCustom = true;
+          recalc();
+        });
       });
       el("jobCardFeeToggle").addEventListener("change", recalc);
+      el("includeStopWorkRate").addEventListener("change", recalc);
+      el("coIncludePhoto").addEventListener("change", recalc);
 
       // Set waitlist URL from CONFIG with automatic ?source= channel attribution
       function resolveAttributionSource() {
@@ -5018,7 +5264,6 @@
       initDialogEnhancements();
       initAccessibleValidation();
       syncRateModeUI();
-      syncLogoUI();
       renderMaterials();
       switchTab(state.activeTab, false);
       recalc();
