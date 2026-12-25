@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
-  <title>BattenOps™ Free — US Handyman &amp; Contractor True-Profit Rate &amp; Quote Calculator</title>
+  <title>BattenOps™ Free: US Handyman &amp; Contractor True-Profit Rate &amp; Quote Calculator</title>
   <style>
     @property --fade-start {
       syntax: "<length>";
@@ -31,6 +31,8 @@
       --navy-border: #334155;
       --orange: #F2541B;
       --orange-hover: #DC440E;
+      --orange-cta: #C83B0A;
+      --orange-cta-hover: #A93007;
       --orange-bright: #FF6B2C;
       --orange-soft: #FFF3EE;
       --orange-border: #FDBA9A;
@@ -107,9 +109,8 @@
       white-space: nowrap !important;
     }
 
-    /* Focus rings */
     :focus-visible {
-      outline: 3px solid var(--orange);
+      outline: 3px solid var(--orange-cta);
       outline-offset: 2px;
     }
 
@@ -119,13 +120,29 @@
       outline-color: var(--orange-bright);
     }
 
-    /* Skip link */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    [role="tab"]:not([aria-disabled="true"]) {
+      cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
     .skip-link {
       position: absolute;
       inset-block-start: -100px;
       inset-inline-start: 16px;
       z-index: 100;
-      background: var(--orange);
+      background: var(--orange-cta);
       color: #FFFFFF;
       font-weight: 700;
       padding: 10px 16px;
@@ -478,6 +495,16 @@
       border-color: var(--border-input);
     }
 
+    button:not(:disabled):active, .btn:active {
+      filter: brightness(0.93);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      button:not(:disabled):active, .btn:active {
+        transform: translateY(1px);
+      }
+    }
+
     button svg, .btn svg {
       width: 16px;
       height: 16px;
@@ -512,16 +539,16 @@
 
     .btn-primary,
     .btn-amber {
-      background: var(--orange);
-      border-color: var(--orange);
+      background: var(--orange-cta);
+      border-color: var(--orange-cta);
       color: #FFFFFF;
       font-weight: 700;
     }
 
     .btn-primary:hover,
     .btn-amber:hover {
-      background: var(--orange-hover);
-      border-color: var(--orange-hover);
+      background: var(--orange-cta-hover);
+      border-color: var(--orange-cta-hover);
       color: #FFFFFF;
     }
 
@@ -916,7 +943,7 @@
       font-family: var(--font-mono);
       font-size: 0.73rem;
       font-weight: 700;
-      color: var(--orange);
+      color: var(--orange-cta);
       font-variant-numeric: tabular-nums;
     }
 
@@ -1243,6 +1270,17 @@
       padding-inline-end: 4px;
     }
 
+    .empty-state {
+      padding: 16px 14px;
+      border: 1.5px dashed var(--border-input);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      line-height: 1.48;
+      text-align: center;
+    }
+
     /* Comparison Cards (Tab 3) */
     .compare-grid {
       display: grid;
@@ -1379,7 +1417,7 @@
     }
 
     .badge-floor {
-      background: var(--orange);
+      background: var(--orange-cta);
       color: #FFFFFF;
     }
 
@@ -1470,11 +1508,11 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--orange);
+      color: var(--orange-cta);
       margin-bottom: 4px;
     }
 
-    .waitlist-card h3 {
+    .waitlist-card .waitlist-title {
       margin: 0 0 6px;
       font-family: var(--font-display);
       font-size: 0.96rem;
@@ -1813,10 +1851,7 @@
       }
     }
 
-    /* =====================================================================
-       CLIENT-SAFE US LETTER (8.5 x 11 in) PRINT PROPOSAL STYLESHEET
-       NEVER outputs internal cost, break-even rate, margin, markup, or profit
-       ===================================================================== */
+    /* Client-safe US Letter (8.5 x 11 in) print stylesheet: never outputs internal cost, rate, margin, markup, or profit */
     .print-only {
       display: none;
     }
@@ -2090,7 +2125,7 @@
             <h1 class="brand-title"><span class="brand-word-batten">BATTEN</span><span class="brand-word-ops">OPS</span><sup class="brand-tm">&trade;</sup><span class="brand-free-tag">FREE</span></h1>
             <span class="brand-pill">100% Offline &bull; 2026 US</span>
           </div>
-          <div class="brand-sub">Batten Down Your Margins — True-Profit Rate &amp; Quote Calculator &bull; No Login, No Subscription</div>
+          <div class="brand-sub">Batten Down Your Margins &bull; True-Profit Rate &amp; Quote Calculator &bull; No Login, No Subscription</div>
         </div>
       </div>
 
@@ -2115,7 +2150,7 @@
         <div id="topbarActionsMenu" class="top-actions" popover="auto">
           <div class="menu-info-header">
             <span class="brand-pill">100% Offline &bull; 2026 US</span>
-            <div class="menu-info-sub">Batten Down Your Margins — True-Profit Rate &amp; Quote Calculator &bull; No Login, No Subscription</div>
+            <div class="menu-info-sub">Batten Down Your Margins &bull; True-Profit Rate &amp; Quote Calculator &bull; No Login, No Subscription</div>
           </div>
           <button type="button" id="btnTopSample" class="btn-top" title="Load baseline Primary Bath remodel example">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -2179,7 +2214,6 @@
 
     <div class="workspace">
       <section class="panel-main" aria-label="Calculator inputs">
-        <!-- TAB 1: TRUE SHOP RATE & 2026 US LABOR BURDEN -->
         <div id="panel-shoprate" role="tabpanel" aria-labelledby="tab-btn-shoprate">
           <div class="card">
             <div class="card-header">
@@ -2330,12 +2364,11 @@
             <div id="rateAlertBox" class="callout callout-warn"></div>
 
             <button type="button" id="btnApplyRate" class="btn-amber btn-block" style="margin-top: 16px;">
-              <span>Apply Break-Even Rate to Job Estimator &rarr;</span>
+              <span>Apply Break-Even Rate to Job Estimator</span>
             </button>
           </div>
         </div>
 
-        <!-- TAB 2: JOB ESTIMATE, MATERIALS & 4-MODE US SALES TAX -->
         <div id="panel-estimator" role="tabpanel" aria-labelledby="tab-btn-estimator" hidden>
           <div class="preset-strip">
             <span class="preset-label">Quick Presets</span>
@@ -2373,7 +2406,7 @@
               </div>
               <div class="field">
                 <label for="clientName">Client Name &amp; Address</label>
-                <input type="text" id="clientName" value="Sarah Jenkins — 412 Cedar Ridge Ln" />
+                <input type="text" id="clientName" value="Sarah Jenkins, 412 Cedar Ridge Ln" />
               </div>
               <div class="field">
                 <label for="jobTitle">Project Title</label>
@@ -2389,7 +2422,7 @@
               <div class="logo-preview-wrap">
                 <img id="logoPreview" class="logo-preview-img hidden" alt="Uploaded business logo preview" />
                 <div>
-                  <div style="font-size: 0.84rem; font-weight: 700; color: var(--text);">Business Logo (Optional — Printed Proposal Header)</div>
+                  <div style="font-size: 0.84rem; font-weight: 700; color: var(--text);">Business Logo (Optional, Printed Proposal Header)</div>
                   <div id="logoStatusText" class="field-hint">Stored locally on your device only. PNG, JPG, WebP, or SVG.</div>
                 </div>
               </div>
@@ -2503,8 +2536,8 @@
               <div class="field col-span-2">
                 <label for="jobTaxMode">US Contractor Sales Tax Mode</label>
                 <select id="jobTaxMode">
-                  <option value="lump_sum_absorbed">Lump-Sum Real Property — Contractor Absorbs Supplier Tax (TX, CA, FL, NY Cap. Imp.)</option>
-                  <option value="materials_only">Separated Contract — Tax Materials Only (TX Separated, FL Retail+Install, CA T&amp;M)</option>
+                  <option value="lump_sum_absorbed">Lump-Sum Real Property: Contractor Absorbs Supplier Tax (TX, CA, FL, NY Cap. Imp.)</option>
+                  <option value="materials_only">Separated Contract: Tax Materials Only (TX Separated, FL Retail+Install, CA T&amp;M)</option>
                   <option value="materials_and_labor">Tax Materials + Labor (TX Commercial Repair, NY Repair &amp; Maintenance)</option>
                   <option value="tax_exempt">Tax-Exempt / No Sales Tax (OR, NH, MT, DE, AK or Exempt Org)</option>
                 </select>
@@ -2520,7 +2553,6 @@
           </div>
         </div>
 
-        <!-- TAB 3: SCOPE CREEP / CHANGE ORDER SHIELD -->
         <div id="panel-changeorder" role="tabpanel" aria-labelledby="tab-btn-changeorder" hidden>
           <div class="card">
             <div class="card-header">
@@ -2602,7 +2634,6 @@
         </div>
       </section>
 
-      <!-- STICKY RIGHT PROFIT HUD -->
       <aside class="panel-hud" aria-label="Live profit dashboard">
         <div class="hud-sticky">
           <div class="hud-card">
@@ -2654,10 +2685,10 @@
 
           <div class="waitlist-card">
             <div class="waitlist-eyebrow">Batten Down Your Margins. Zero Subscriptions.</div>
-            <h3>BattenOps&trade; Command Suite ($0/mo Forever)</h3>
-            <p>Unlock <strong>BattenOps Quote Studio</strong> (60+ Price Book &amp; logo PDFs), <strong>Change Order Shield</strong> (Budget vs. Actual), and <strong>Field SOP Vault</strong> (15 human-written SOPs) — $19 Founder Access.</p>
+            <h2 class="waitlist-title">BattenOps&trade; Command Suite ($0/mo Forever)</h2>
+            <p>Get <strong>BattenOps Quote Studio</strong> (60+ Price Book &amp; logo PDFs), <strong>Change Order Shield</strong> (Budget vs. Actual), and <strong>Field SOP Vault</strong> (15 human-written SOPs) at $19 founder pricing.</p>
             <a id="waitlistLink" class="btn btn-primary btn-block" href="https://tally.so/r/bZOyNZ?source=app" target="_blank" rel="noopener noreferrer">
-              <span>Join Waitlist — $19 Founder Access &rarr;</span>
+              <span>Join Waitlist: $19 Founder Access</span>
             </a>
           </div>
         </div>
@@ -2666,11 +2697,10 @@
   </main>
 
   <footer class="app-footer no-print">
-    <div><strong>BattenOps&trade; Free</strong> &mdash; Offline Contractor Command Tools &bull; 100% Local Data, Zero Subscriptions.</div>
+    <div><strong>BattenOps&trade; Free</strong> &bull; Offline Contractor Command Tools &bull; 100% Local Data, Zero Subscriptions.</div>
     <div>2026 US tax &amp; labor burden estimates are for job-costing guidance; confirm state rules with your CPA.</div>
   </footer>
 
-  <!-- NATIVE MODAL 1: RESET CONFIRMATION -->
   <dialog id="dialogReset" class="dialog-sm" aria-labelledby="dialogResetTitle">
     <div class="dialog-head">
       <h1 id="dialogResetTitle" class="dialog-title">Reset All Calculator Inputs?</h1>
@@ -2684,7 +2714,6 @@
     </form>
   </dialog>
 
-  <!-- NATIVE MODAL 2: RSMEANS WASTE GUIDE -->
   <dialog id="dialogWasteGuide" closedby="any" aria-labelledby="dialogWasteTitle">
     <div class="dialog-head">
       <h1 id="dialogWasteTitle" class="dialog-title">RSMeans &amp; Manufacturer Material Waste Guide</h1>
@@ -2756,7 +2785,6 @@
     </form>
   </dialog>
 
-  <!-- NATIVE MODAL 3: OFFLINE & DATA SAFETY HELP -->
   <dialog id="dialogOfflineHelp" closedby="any" aria-labelledby="dialogOfflineTitle">
     <div class="dialog-head">
       <h1 id="dialogOfflineTitle" class="dialog-title">Offline Storage &amp; Device Safety Guide</h1>
@@ -2769,7 +2797,7 @@
         <div class="callout-title">Local Auto-Save Status</div>
         <div id="storageStatusDetail">All data is stored locally in your browser (localStorage). Nothing is uploaded to any server.</div>
       </div>
-      <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">Desktop (Windows / Mac — Flight Mode Ready)</h2>
+      <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">Desktop (Windows / Mac, Flight Mode Ready)</h2>
       <p style="margin: 0 0 10px;">BattenOps&trade; Free is a single self-contained HTML file with no external framework or font dependencies. Double-click <code>index.html</code> offline in Chrome, Edge, or Safari and it runs identically with full PDF print and CSV/JSON export.</p>
       <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">iPhone / iPad (iOS Safari 7-Day Rule)</h2>
       <p style="margin: 0 0 10px;">Apple WebKit may clear browser storage for regular Safari tabs after 7 days of inactivity, and iOS Files Quick Look sandboxes local <code>.html</code> files. When using the HTTPS version on iPhone, tap <strong>Share &rarr; Add to Home Screen</strong> to install as an offline PWA with durable storage.</p>
@@ -2781,12 +2809,11 @@
     </form>
   </dialog>
 
-  <!-- ACCESSIBLE TOAST REGION & LIVE ANNOUNCERS -->
   <div id="toastRegion" class="toast-region no-print" role="region" aria-label="Notifications"></div>
   <div id="toastLiveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toastAlertAnnouncer" class="visually-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
   <div id="formErrorAnnouncer" class="visually-hidden" aria-live="polite"></div>
 
-  <!-- CLIENT-SAFE US LETTER PRINT VIEW (Project Proposal OR Change Order Addendum) -->
   <section id="printProposal" class="print-only" aria-label="Printable client proposal">
     <div class="prop-header">
       <div class="prop-brand">
@@ -2847,7 +2874,7 @@
     </div>
   </section>
 
-  <!-- PURE DETERMINISTIC INTEGER-CENTS CALCULATION ENGINE (ZERO DOM DEPENDENCIES) -->
+  <!-- Pure integer-cents calculation engine (no DOM dependencies so Node tests can run it directly) -->
   <script id="battenops-engine">
     (function (root) {
       "use strict";
@@ -3256,7 +3283,6 @@
     })(typeof window !== "undefined" ? window : globalThis);
   </script>
 
-  <!-- UI CONTROLLER, PERSISTENCE, PRINT ENGINE, CSV/JSON EXPORT & ACCESSIBILITY -->
   <script id="battenops-app">
     (function () {
       "use strict";
@@ -3268,13 +3294,13 @@
       var toCents = Engine.toCents;
 
       var WASTE_OPTIONS = [
-        { v: 0, l: "0% — Fixtures / Units" },
-        { v: 5, l: "5% — Lumber / Drywall" },
-        { v: 10, l: "10% — Straight Tile / LVP" },
-        { v: 12, l: "12% — Tile / Trim / Paint" },
-        { v: 15, l: "15% — Grout / Trim / Shingles" },
-        { v: 18, l: "18% — Diagonal Tile" },
-        { v: 20, l: "20% — Complex / Herringbone" }
+        { v: 0, l: "0% (Fixtures / Units)" },
+        { v: 5, l: "5% (Lumber / Drywall)" },
+        { v: 10, l: "10% (Straight Tile / LVP)" },
+        { v: 12, l: "12% (Tile / Trim / Paint)" },
+        { v: 15, l: "15% (Grout / Trim / Shingles)" },
+        { v: 18, l: "18% (Diagonal Tile)" },
+        { v: 20, l: "20% (Complex / Herringbone)" }
       ];
 
       var FIELD_IDS = [
@@ -3313,7 +3339,7 @@
         bizContact: "(512) 555-0194 • Austin, TX",
         proposalNumber: "EST-2026-104",
         validDays: "30",
-        clientName: "Sarah Jenkins — 412 Cedar Ridge Ln",
+        clientName: "Sarah Jenkins, 412 Cedar Ridge Ln",
         jobTitle: "Primary Bath Vanity & Porcelain Tile Refresh",
         jobScope: 'Remove existing vanity and floor tile; prep subfloor, install client-approved porcelain floor tile and grout, set new 36" vanity and faucet, reconnect drain and supply lines, and haul away job debris. Excludes unforeseen subfloor rot, hidden plumbing/electrical code upgrades, or permit fees.',
         jobLaborHours: "14",
@@ -3365,15 +3391,13 @@
         return Math.max(0, parseFloat(node ? node.value : 0) || 0);
       }
 
-      /* =====================================================================
-         TOAST NOTIFICATIONS & ACCESSIBLE ANNOUNCEMENTS
-         ===================================================================== */
       function showToast(message, type) {
         var region = el("toastRegion");
-        var announcer = el("toastLiveAnnouncer");
+        var isError = type === "error";
+        var announcer = isError ? el("toastAlertAnnouncer") : el("toastLiveAnnouncer");
         if (!region) return;
 
-        // Avoid obscuring behind an open modal dialog
+        // Defer behind open modal dialogs so assistive tech can read the message once modal closes
         var openModal = document.querySelector("dialog[open]");
         if (openModal) {
           openModal.addEventListener("close", function onModalClose() {
@@ -3383,13 +3407,13 @@
           return;
         }
 
-        // Keep toast stack lean (max 3 visible)
         while (region.children.length >= 3) {
           region.removeChild(region.firstElementChild);
         }
 
         var item = document.createElement("div");
-        item.className = "toast-item" + (type === "error" ? " toast-error" : type === "success" ? " toast-success" : "");
+        item.className = "toast-item" + (isError ? " toast-error" : type === "success" ? " toast-success" : "");
+        if (isError) item.setAttribute("role", "alert");
 
         var textSpan = document.createElement("span");
         textSpan.textContent = message;
@@ -3401,6 +3425,7 @@
         closeBtn.textContent = "\u00D7";
 
         var timerId = null;
+        var dismissMs = isError ? 5500 : 3400;
         var removeToast = function () {
           if (timerId) clearTimeout(timerId);
           if (item.parentNode) item.parentNode.removeChild(item);
@@ -3412,7 +3437,7 @@
             if (!item.contains(document.activeElement)) {
               removeToast();
             }
-          }, 3400);
+          }, dismissMs);
         };
 
         closeBtn.addEventListener("click", removeToast);
@@ -3434,9 +3459,6 @@
         }
       }
 
-      /* =====================================================================
-         ACCESSIBLE POST-INTERACTION VALIDATION (MODERN WEB GUIDANCE)
-         ===================================================================== */
       function initAccessibleValidation() {
         var supportsUserInvalid = typeof CSS !== "undefined" && CSS.supports && CSS.supports("selector(:user-invalid)");
         var dirtyState = new WeakMap();
@@ -3528,9 +3550,7 @@
         }, true);
       }
 
-      /* =====================================================================
-         NATIVE <dialog> LIGHT-DISMISS FALLBACK FOR SAFARI
-         ===================================================================== */
+      // Fallback light-dismiss for Safari versions without HTMLDialogElement.closedBy
       function initDialogEnhancements() {
         if (!("closedBy" in HTMLDialogElement.prototype)) {
           var isOutside = function (e, dialog) {
@@ -3552,9 +3572,6 @@
         }
       }
 
-      /* =====================================================================
-         RESPONSIVE TOPBAR + POPOVER MENU (MODERN WEB GUIDANCE NAVBAR)
-         ===================================================================== */
       var closeTopbarMenu = function () {};
 
       function initResponsiveTopbar() {
@@ -3701,9 +3718,6 @@
         syncTopbarLayout(true);
       }
 
-      /* =====================================================================
-         ARIA TABLIST WITH KEYBOARD NAVIGATION & VISUAL SCROLL AFFORDANCES
-         ===================================================================== */
       var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[role="tab"]'));
       var tabDots = Array.prototype.slice.call(document.querySelectorAll(".tab-dot[data-dot-tab]"));
 
@@ -3879,9 +3893,6 @@
         });
       });
 
-      /* =====================================================================
-         RATE MODE TOGGLE (SOLO vs W-2)
-         ===================================================================== */
       function syncRateModeUI() {
         var isSolo = state.rateMode === "solo";
         el("modeSolo").setAttribute("aria-pressed", isSolo ? "true" : "false");
@@ -3914,18 +3925,15 @@
         showToast("SE Tax Reserve set to 14.13% (full effective SE tax)", "success");
       });
 
-      /* =====================================================================
-         DYNAMIC MATERIALS LIST
-         ===================================================================== */
       function renderMaterials() {
         var container = el("materialsList");
         container.textContent = "";
 
         if (!state.materials.length) {
           var empty = document.createElement("div");
-          empty.className = "callout callout-info";
-          empty.style.marginTop = "0";
-          empty.textContent = "No material items added yet. Click '+ Add Material' to include job supplies and waste factors.";
+          empty.className = "empty-state";
+          empty.setAttribute("role", "status");
+          empty.textContent = "No materials added yet. Click '+ Add Material' to include supplies and RSMeans waste, or quote a labor-only job.";
           container.appendChild(empty);
           return;
         }
@@ -4014,9 +4022,7 @@
         recalc();
       });
 
-      /* =====================================================================
-         LOGO UPLOAD (CLIENT-SIDE CANVAS RESIZE FOR COMPACT LOCALSTORAGE)
-         ===================================================================== */
+      // Client-side canvas resize keeps uploaded logos compact inside localStorage
       function syncLogoUI() {
         var preview = el("logoPreview");
         var removeBtn = el("btnRemoveLogo");
@@ -4025,7 +4031,7 @@
           preview.src = state.logoDataUrl;
           preview.classList.remove("hidden");
           removeBtn.classList.remove("hidden");
-          statusText.textContent = "Logo active — appears automatically on printed proposals & change orders.";
+          statusText.textContent = "Logo active: appears automatically on printed proposals & change orders.";
         } else {
           preview.removeAttribute("src");
           preview.classList.add("hidden");
@@ -4051,7 +4057,7 @@
         var file = e.target.files && e.target.files[0];
         if (!file) return;
         if (!file.type || !file.type.startsWith("image/")) {
-          showToast("Please select a PNG, JPG, WebP, or SVG image.", "error");
+          showToast("Unsupported image format. Choose a PNG, JPG, WebP, or SVG logo file.", "error");
           return;
         }
         var reader = new FileReader();
@@ -4096,11 +4102,8 @@
         reader.readAsDataURL(file);
       });
 
-      /* =====================================================================
-         CORE RECALCULATION & UI RENDERING
-         ===================================================================== */
       function buildChangeOrderScript(coRes, baseRes) {
-        var client = (el("clientName").value || "there").split("—")[0].split("-")[0].trim() || "there";
+        var client = (el("clientName").value || "there").split(",")[0].split("-")[0].trim() || "there";
         var project = el("jobTitle").value.trim() || "your project";
         var desc = el("coDesc").value.trim() || "additional work outside original scope";
         var delay = coRes.delayDays;
@@ -4170,8 +4173,8 @@
             "Dividing " + fmt(latestRate.annualPayCents) + " by 2,080 hrs and adding " +
             Math.min(85, soloParams.targetNetMarginPct).toFixed(0) + "% margin produces a naive rate of " +
             fmt(latestRate.rookieBillRateCents) + "/hr. Over your real " +
-            Math.round(latestRate.billableHrsYr).toLocaleString("en-US") + " billable hrs—after " +
-            fmt(latestRate.overheadCents) + " overhead and 14.13% SE tax—your real take-home collapses to ~" +
+            Math.round(latestRate.billableHrsYr).toLocaleString("en-US") + " billable hrs (after " +
+            fmt(latestRate.overheadCents) + " overhead and 14.13% SE tax), your real take-home collapses to ~" +
             takeHomeWhole + "/yr (" + fmt(latestRate.rookieEffectiveHrCents) + "/worked hr).";
           alertBox.appendChild(titleEl);
           alertBox.appendChild(bodyEl);
@@ -4299,7 +4302,7 @@
             body: "Supplier sales tax (" + fmt(est.supplierTaxCents) + " @ " + est.taxRatePct + "%) is absorbed into job cost before margin. Customer sales tax is $0.00 and your printed PDF shows one lump-sum project total (never prints \"sales tax included\" per Texas law)."
           },
           materials_only: {
-            title: "Separated Contract — Tax Materials Only (TX Separated Pub. 94-157, FL Retail+Install, CA T&M)",
+            title: "Separated Contract: Tax Materials Only (TX Separated Pub. 94-157, FL Retail+Install, CA T&M)",
             body: "Purchase incorporated materials tax-free using a Resale Certificate ($0.00 supplier tax). Customer sales tax (" + fmt(est.customerTaxCents) + " @ " + est.taxRatePct + "%) is itemized on the marked-up materials share (" + fmt(est.materialsSellCents) + "); labor (" + fmt(est.laborSellCents) + ") is untaxed."
           },
           materials_and_labor: {
@@ -4355,11 +4358,7 @@
         saveState();
       }
 
-      /* =====================================================================
-         CLIENT-SAFE PRINT PROPOSAL / CHANGE ORDER GENERATOR
-         NEVER renders internal labor cost, break-even rate, margin, markup,
-         supplier tax absorbed, or profit!
-         ===================================================================== */
+      // Client-safe print renderer: never outputs internal labor cost, break-even rate, margin, markup, supplier tax, or profit
       function appendRow(tbody, label, amountText, rowClass) {
         var tr = document.createElement("tr");
         if (rowClass) tr.className = rowClass;
@@ -4432,7 +4431,7 @@
 
         if (!isCo) {
           if (est.taxMode === "lump_sum_absorbed") {
-            appendRow(lineItems, titleStr + " — Lump-Sum Project Contract (Labor, Materials & Supervision)", fmt(est.grandTotalCents));
+            appendRow(lineItems, titleStr + ": Lump-Sum Project Contract (Labor, Materials & Supervision)", fmt(est.grandTotalCents));
             appendRow(totals, "Total Project Investment", fmt(est.grandTotalCents), "grand");
             // CRITICAL TEXAS RULE: Never write "sales tax included" on lump-sum contracts
             taxFootnote = "Lump-sum real property improvement contract covering all specified labor, incorporated materials, and project supervision.";
@@ -4444,13 +4443,13 @@
             appendRow(totals, "Total Project Investment", fmt(est.grandTotalCents), "grand");
             taxFootnote = "Separated contract: applicable state/local sales tax is itemized on incorporated materials only; residential installation labor is untaxed.";
           } else if (est.taxMode === "materials_and_labor") {
-            appendRow(lineItems, titleStr + " — Labor, Materials & Installation", fmt(est.preTaxClientCents));
+            appendRow(lineItems, titleStr + ": Labor, Materials & Installation", fmt(est.preTaxClientCents));
             appendRow(totals, "Project Subtotal", fmt(est.preTaxClientCents));
             appendRow(totals, "Sales Tax (" + est.taxRatePct + "%)", fmt(est.customerTaxCents));
             appendRow(totals, "Total Project Investment", fmt(est.grandTotalCents), "grand");
             taxFootnote = "Applicable state and local sales tax is applied to taxable labor and materials.";
           } else {
-            appendRow(lineItems, titleStr + " — Labor, Materials & Installation", fmt(est.preTaxClientCents));
+            appendRow(lineItems, titleStr + ": Labor, Materials & Installation", fmt(est.preTaxClientCents));
             appendRow(totals, "Project Subtotal", fmt(est.preTaxClientCents));
             appendRow(totals, "Sales Tax", "$0.00");
             appendRow(totals, "Total Project Investment", fmt(est.grandTotalCents), "grand");
@@ -4465,7 +4464,7 @@
             appendRow(totals, "Revised Contract Total", fmt(co.revisedTotalCents), "grand");
             taxFootnote = "Lump-sum real property Change Order addendum covering all specified additional labor, materials, and supervision.";
           } else if (est.taxMode === "materials_only") {
-            appendRow(lineItems, "Change Order Materials & Supplies — " + coDescShort, fmt(co.coMatSellCents));
+            appendRow(lineItems, "Change Order Materials & Supplies: " + coDescShort, fmt(co.coMatSellCents));
             appendRow(lineItems, "Change Order Labor & Installation", fmt(co.coLaborSellCents));
             appendRow(totals, "Original Contract Amount", fmt(est.grandTotalCents));
             appendRow(totals, "Change Order Subtotal", fmt(co.coPreTaxClientCents));
@@ -4473,14 +4472,14 @@
             appendRow(totals, "Revised Contract Total", fmt(co.revisedTotalCents), "grand");
             taxFootnote = "Separated Change Order: applicable sales tax is itemized on additional incorporated materials only.";
           } else if (est.taxMode === "materials_and_labor") {
-            appendRow(lineItems, "Change Order #1 — " + coDescShort, fmt(co.coPreTaxClientCents));
+            appendRow(lineItems, "Change Order #1: " + coDescShort, fmt(co.coPreTaxClientCents));
             appendRow(totals, "Original Contract Amount", fmt(est.grandTotalCents));
             appendRow(totals, "Change Order Subtotal", fmt(co.coPreTaxClientCents));
             appendRow(totals, "Sales Tax (" + est.taxRatePct + "%)", fmt(co.coCustomerTaxCents));
             appendRow(totals, "Revised Contract Total", fmt(co.revisedTotalCents), "grand");
             taxFootnote = "Applicable state and local sales tax is applied to taxable Change Order labor and materials.";
           } else {
-            appendRow(lineItems, "Change Order #1 — " + coDescShort, fmt(co.coPreTaxClientCents));
+            appendRow(lineItems, "Change Order #1: " + coDescShort, fmt(co.coPreTaxClientCents));
             appendRow(totals, "Original Contract Amount", fmt(est.grandTotalCents));
             appendRow(totals, "Change Order Addition", fmt(co.coPreTaxClientCents));
             appendRow(totals, "Sales Tax", "$0.00");
@@ -4511,9 +4510,6 @@
         el("pTaxFootnote").textContent = taxFootnote;
       }
 
-      /* =====================================================================
-         LOCALSTORAGE PERSISTENCE + JSON BACKUP/RESTORE + CSV EXPORT
-         ===================================================================== */
       function collectFullPayload() {
         var fields = {};
         FIELD_IDS.forEach(function (id) {
@@ -4657,7 +4653,7 @@
           rows.push(arr.map(csvEscape).join(","));
         };
 
-        pushRow(["BattenOps Free — Accounting & Estimate Summary"]);
+        pushRow(["BattenOps Free: Accounting & Estimate Summary"]);
         pushRow(["Exported At", new Date().toISOString()]);
         pushRow([]);
 
@@ -4730,9 +4726,6 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
 
-      /* =====================================================================
-         PRESETS, BUTTON ACTIONS & NATIVE DIALOG HANDLERS
-         ===================================================================== */
       function loadSampleBathJob(switchToEstimator) {
         Object.keys(SAMPLE_FIELDS).forEach(function (id) {
           if (el(id)) el(id).value = SAMPLE_FIELDS[id];
@@ -4763,7 +4756,7 @@
         state.coScriptCustom = false;
         renderMaterials();
         recalc();
-        showToast("45-Min Faucet preset loaded — $175 Min Floor active", "success");
+        showToast("45-Min Faucet preset loaded ($175 Min Floor active)", "success");
       }
 
       el("btnTopSample").addEventListener("click", function () {
@@ -4804,7 +4797,7 @@
           try {
             var parsed = JSON.parse(String(reader.result || ""));
             if (!applyPayload(parsed)) {
-              showToast("Invalid BattenOps JSON backup format.", "error");
+              showToast("Invalid BattenOps JSON backup format. Export a fresh backup and try again.", "error");
               return;
             }
             syncRateModeUI();
@@ -4814,7 +4807,7 @@
             switchTab(state.activeTab, false);
             showToast("JSON Restored successfully", "success");
           } catch (err) {
-            showToast("Could not parse JSON file. Check the backup and try again.", "error");
+            showToast("Could not parse JSON file. Select a valid .json backup exported from BattenOps Free.", "error");
           }
         };
         reader.readAsText(file);
@@ -4956,9 +4949,6 @@
         saveState();
       });
 
-      /* =====================================================================
-         BIND ALL INPUT LISTENERS & INITIALIZE APP
-         ===================================================================== */
       FIELD_IDS.forEach(function (id) {
         var node = el(id);
         if (!node) return;
