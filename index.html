@@ -1,0 +1,4947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="100% Free &amp; Offline US Handyman &amp; Contractor True-Profit Pricing Calculator, 2026 Labor Burden, 4-Mode US Sales Tax Engine &amp; Change Order Shield." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TradeProfit" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <title>TradeProfit Zero — US Handyman &amp; Contractor True-Profit Pricing Calculator</title>
+  <style>
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    :root {
+      --navy: #0F172A;
+      --navy-mid: #1E293B;
+      --navy-border: #334155;
+      --canvas: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #D8E0EA;
+      --border-input: #94A3B8;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --muted: #526071;
+      --blueprint: #1E5C8B;
+      --blueprint-dark: #16466B;
+      --blueprint-soft: #EAF3FA;
+      --blueprint-border: #B8D4E8;
+      --amber: #D97706;
+      --amber-hover: #B45309;
+      --amber-soft: #FEF3C7;
+      --amber-border: #F59E0B;
+      --amber-text: #92400E;
+      --green: #15803D;
+      --green-dark: #166534;
+      --green-soft: #DCFCE7;
+      --green-border: #86EFAC;
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --red-border: #FCA5A5;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--canvas);
+      color: var(--text);
+      line-height: 1.48;
+      overflow-x: clip;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100px;
+      inset-inline-start: 16px;
+      z-index: 100;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      inset-block-start: 12px;
+    }
+
+    /* Topbar (Modern Web Guidance responsive navbar: compact mobile popover -> .is-wide inline) */
+    .topbar {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--amber);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .topbar.is-measuring,
+    .topbar.is-measuring * {
+      transition: none !important;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6px 12px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--navy-mid);
+      border: 1.5px solid var(--navy-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: #FBBF24;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(30, 92, 139, 0.45);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #E0F2FE;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      margin-top: 1px;
+    }
+
+    /* Compact collapsed bar hides desktop badge + subtitle (moved into popover menu info header) */
+    .topbar:not(.is-wide) .brand .brand-pill,
+    .topbar:not(.is-wide) .brand .brand-sub {
+      display: none;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .menu-button {
+      anchor-name: --topbar-menu-btn;
+      min-width: 44px;
+      min-height: 44px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      background: var(--navy-mid);
+      border: 1.5px solid var(--navy-border);
+      color: #F8FAFC;
+    }
+
+    .menu-button:hover {
+      background: #293548;
+      border-color: #64748B;
+      color: #FFFFFF;
+    }
+
+    .menu-button svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .menu-info-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding-bottom: 10px;
+      margin-bottom: 2px;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .menu-info-sub {
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      line-height: 1.4;
+      white-space: normal;
+    }
+
+    /* Collapsed layout: native popover anchored below #btnTopMenu */
+    .topbar:not(.is-wide) .top-actions {
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4rem;
+      inset-block-start: anchor(--topbar-menu-btn bottom);
+      inset-inline-end: 0.75rem;
+      inline-size: min(86dvw, 19rem);
+      max-inline-size: calc(100dvw - 1.5rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 5rem);
+      margin: 0.5rem 0 0 0;
+      padding: 12px;
+      border: 1.5px solid var(--navy-border);
+      border-radius: var(--radius);
+      background: var(--navy);
+      color: #F8FAFC;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.45);
+      overflow: auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      z-index: 40;
+    }
+
+    .topbar:not(.is-wide) .top-actions::backdrop {
+      background: rgba(15, 23, 42, 0.28);
+    }
+
+    .topbar:not(.is-wide) .top-actions:is(:popover-open, .popover-fallback-open) {
+      display: flex;
+    }
+
+    .topbar:not(.is-wide) .top-actions:not(:is(:popover-open, .popover-fallback-open)) {
+      display: none;
+    }
+
+    .topbar:not(.is-wide) .top-actions .btn-top {
+      width: 100%;
+      justify-content: flex-start;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .topbar:not(.is-wide) .top-actions {
+        opacity: 0;
+        translate: 0 -6px;
+        transition: opacity 0.18s ease, translate 0.18s ease, overlay 0.18s ease, display 0.18s ease;
+        transition-behavior: allow-discrete;
+      }
+
+      .topbar:not(.is-wide) .top-actions:is(:popover-open, .popover-fallback-open) {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @starting-style {
+        .topbar:not(.is-wide) .top-actions:is(:popover-open, .popover-fallback-open) {
+          opacity: 0;
+          translate: 0 -6px;
+        }
+      }
+    }
+
+    /* Wide layout: inline desktop header when entire row fits cleanly */
+    .topbar.is-wide .topbar-inner {
+      padding: 12px 18px;
+      gap: 12px;
+    }
+
+    .topbar.is-wide .topbar-inner > *,
+    .topbar.is-wide .brand,
+    .topbar.is-wide .brand-text,
+    .topbar.is-wide .brand-sub,
+    .topbar.is-wide .top-actions .btn-top {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .topbar.is-wide .brand {
+      gap: 12px;
+    }
+
+    .topbar.is-wide .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+    }
+
+    .topbar.is-wide .brand-mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .topbar.is-wide .brand-title {
+      font-size: 1.15rem;
+    }
+
+    .topbar.is-wide .menu-button,
+    .topbar.is-wide .menu-info-header {
+      display: none;
+    }
+
+    .topbar.is-wide .top-actions {
+      position: static;
+      inset: auto;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      opacity: 1;
+      translate: none;
+    }
+
+    .topbar.is-wide .top-actions::backdrop {
+      display: none;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.25;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover, .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-input);
+    }
+
+    button svg, .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-top {
+      min-height: 38px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      background: var(--navy-mid);
+      border-color: var(--navy-border);
+      color: #F8FAFC;
+    }
+
+    .btn-top:hover {
+      background: #293548;
+      border-color: #64748B;
+      color: #FFFFFF;
+    }
+
+    .btn-top-danger {
+      color: #FCA5A5;
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    .btn-top-danger:hover {
+      background: rgba(185, 28, 28, 0.25);
+      border-color: #F87171;
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-hover);
+      border-color: var(--amber-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-blueprint {
+      background: var(--blueprint);
+      border-color: var(--blueprint);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .btn-blueprint:hover {
+      background: var(--blueprint-dark);
+      border-color: var(--blueprint-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-blueprint-soft {
+      background: var(--blueprint-soft);
+      border-color: var(--blueprint-border);
+      color: var(--blueprint-dark);
+      font-weight: 700;
+    }
+
+    .btn-blueprint-soft:hover {
+      background: #D9EAF7;
+      border-color: var(--blueprint);
+    }
+
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .btn-danger:hover {
+      background: #991B1B;
+      border-color: #991B1B;
+      color: #FFFFFF;
+    }
+
+    .btn-danger-ghost {
+      background: #FFFFFF;
+      border-color: var(--red-border);
+      color: var(--red);
+      min-width: 44px;
+      padding: 8px 10px;
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* iOS Safari Non-Standalone Banner */
+    .ios-banner {
+      background: var(--amber-soft);
+      border-bottom: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.84rem;
+    }
+
+    .ios-banner-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ios-banner-msg {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+    }
+
+    /* Accessible Tablist + Purely Visual Mobile Scroll Affordances */
+    .tabs-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tablist {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 3rem;
+      scrollbar-width: none;
+      --fade-size: 3rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      transition: --fade-start 0.18s ease, --fade-end 0.18s ease;
+    }
+
+    .tablist:dir(rtl) {
+      --fade-dir: left;
+      --fade-start-pos: 100%;
+      --fade-end-pos: 0;
+    }
+
+    .tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tablist.more-start {
+      --fade-start: var(--fade-size);
+    }
+
+    .tablist.more-end {
+      --fade-end: var(--fade-size);
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .tablist {
+        animation: reveal-fade-start linear both, hide-fade-end linear both;
+        animation-timeline: scroll(self inline);
+        animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+      }
+    }
+
+    @keyframes reveal-fade-start {
+      to {
+        --fade-start: var(--fade-size);
+      }
+    }
+
+    @keyframes hide-fade-end {
+      from {
+        --fade-end: var(--fade-size);
+      }
+    }
+
+    /* Compact purely visual 3-step scroll indicator strip (mobile/overflow only, zero text) */
+    .tab-scroll-dots {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 7px;
+      padding-bottom: 2px;
+    }
+
+    .tabs-bar.is-overflowing .tab-scroll-dots {
+      display: flex;
+    }
+
+    .tab-dot {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #64748B;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tab-dot.is-active {
+      width: 24px;
+      background: var(--amber);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tablist {
+        transition: none;
+      }
+      .tab-dot {
+        transition: none;
+      }
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: 1 0 auto;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--blueprint-soft);
+      color: var(--blueprint-dark);
+      border-color: var(--blueprint-border);
+    }
+
+    /* Non-color-alone selected indicator (WCAG 1.4.1 / Forced Colors safe) */
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 10px 0 10px;
+      border-block-end: 3px solid var(--amber);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tab-step {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--border);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-step {
+      background: var(--blueprint);
+      color: #FFFFFF;
+    }
+
+    /* Workspace 2-Column Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-main {
+      min-width: 0;
+    }
+
+    .panel-hud {
+      min-width: 0;
+    }
+
+    .hud-sticky {
+      position: sticky;
+      top: 82px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Forms */
+    fieldset.field-group {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    fieldset.field-group > legend {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blueprint);
+      margin-bottom: 10px;
+      padding: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .grid-2 .field, .grid-3 .field {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .field-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--blueprint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 0.94rem;
+      min-height: 44px;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"] {
+      font-variant-numeric: tabular-nums;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blueprint);
+    }
+
+    /* Modern post-interaction validation styling */
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--red);
+      background-color: #FFF5F5;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: block;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--blueprint);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-row label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Segmented Mode Toggle */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--canvas);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      min-height: 44px;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inline-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip-btn {
+      min-height: 28px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 999px;
+      background: var(--blueprint-soft);
+      border-color: var(--blueprint-border);
+      color: var(--blueprint-dark);
+    }
+
+    /* KPI Boxes */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+    }
+
+    .kpi-box.kpi-accent {
+      background: var(--blueprint-soft);
+      border-color: var(--blueprint-border);
+    }
+
+    .kpi-box.kpi-profit {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-box.kpi-accent .kpi-val {
+      color: var(--blueprint-dark);
+    }
+
+    .kpi-box.kpi-profit .kpi-val {
+      color: var(--green-dark);
+    }
+
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      line-height: 1.48;
+      margin-top: 12px;
+      border: 1px solid transparent;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout-info {
+      background: var(--blueprint-soft);
+      border-color: var(--blueprint-border);
+      color: var(--blueprint-dark);
+    }
+
+    .callout-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .callout-danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: #7F1D1D;
+    }
+
+    .callout-success {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-dark);
+    }
+
+    /* Preset strip */
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .preset-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Logo Upload Row */
+    .logo-upload-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px dashed var(--border-input);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      margin-top: 12px;
+    }
+
+    .logo-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-preview-img {
+      max-height: 42px;
+      max-width: 140px;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 3px;
+    }
+
+    /* Materials List */
+    .mat-head {
+      display: grid;
+      grid-template-columns: minmax(140px, 2.2fr) 105px 155px 96px 44px;
+      gap: 8px;
+      padding: 0 2px 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .mat-head span:nth-child(4) {
+      text-align: right;
+    }
+
+    .mat-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 2.2fr) 105px 155px 96px 44px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .mat-total-cell {
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: right;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      padding-inline-end: 4px;
+    }
+
+    /* Comparison Cards (Tab 3) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      border: 1.5px solid transparent;
+      font-size: 0.85rem;
+    }
+
+    .compare-card.bad {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: #7F1D1D;
+    }
+
+    .compare-card.good {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-dark);
+    }
+
+    .compare-head {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .compare-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.14);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compare-stat:last-child {
+      border-bottom: 0;
+      padding-top: 6px;
+      font-weight: 800;
+    }
+
+    .co-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Sticky Right Profit HUD */
+    .hud-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hud-hero {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 9px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .hud-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+
+    .hud-hero-price {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 6px 0 10px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    .hud-hero-sub {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+      border-top: 1px solid var(--navy-border);
+      padding-top: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-profit-val {
+      color: #86EFAC;
+      font-weight: 800;
+    }
+
+    .hud-margin-val {
+      color: #FCD34D;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-floor {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .badge-top25, .badge-healthy {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-below {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .nahb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .nahb-label {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .breakdown-table td {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text-secondary);
+    }
+
+    .breakdown-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .breakdown-table tr.row-strong td {
+      border-top: 1.5px solid var(--text);
+      border-bottom: 1.5px solid var(--text);
+      padding: 8px 0;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .hud-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .waitlist-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--blueprint-soft) 100%);
+      border: 1px solid var(--blueprint-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .waitlist-eyebrow {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blueprint);
+      margin-bottom: 4px;
+    }
+
+    .waitlist-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .waitlist-card p {
+      margin: 0 0 12px;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Native Modal Dialogs (Modern Web Guidance compliant) */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0;
+      max-width: min(680px, calc(100vw - 28px));
+      width: 100%;
+      max-height: min(86vh, 720px);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    }
+
+    dialog.dialog-sm {
+      max-width: min(440px, calc(100vw - 28px));
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .dialog-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    /* Responsive Data Table inside Waste Guide Dialog */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      container-type: inline-size;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+
+    .guide-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    .guide-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .guide-table tbody th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guide-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .guide-table tbody tr:last-child th,
+    .guide-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    @container (width < 520px) {
+      .guide-table,
+      .guide-table tbody,
+      .guide-table tr,
+      .guide-table th,
+      .guide-table td {
+        display: block;
+      }
+
+      .guide-table thead {
+        display: none;
+      }
+
+      .guide-table tbody tr {
+        border-bottom: 2px solid var(--border);
+        padding-bottom: 6px;
+      }
+
+      .guide-table tbody th {
+        background: var(--blueprint-soft);
+        color: var(--blueprint-dark);
+        border-bottom: 1px solid var(--blueprint-border);
+      }
+
+      .guide-table td {
+        border-bottom: 1px dashed var(--border);
+        padding: 7px 12px;
+      }
+
+      .guide-table td:nth-child(2)::before {
+        content: "Standard Layout: ";
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .guide-table td:nth-child(3)::before {
+        content: "Complex / Diagonal: ";
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .guide-table td:nth-child(4)::before {
+        content: "Ordering Rule: ";
+        font-weight: 700;
+        color: var(--text);
+      }
+    }
+
+    /* Toast Notification Region */
+    .toast-region {
+      position: fixed;
+      inset-block-end: 20px;
+      inset-inline-end: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--navy-border);
+      border-inline-start: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      animation: toastIn 0.2s ease-out;
+    }
+
+    .toast-item.toast-success {
+      border-inline-start-color: #22C55E;
+    }
+
+    .toast-item.toast-error {
+      border-inline-start-color: #F87171;
+    }
+
+    .toast-dismiss {
+      min-height: 30px;
+      min-width: 30px;
+      padding: 2px 7px;
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #E2E8F0;
+      font-size: 0.9rem;
+    }
+
+    .toast-dismiss:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-item {
+        animation: none;
+      }
+      button, .btn, input, select, textarea {
+        transition: none;
+      }
+    }
+
+    /* Footer */
+    .app-footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 18px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .hud-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      html {
+        scroll-padding-top: 66px;
+      }
+      .container {
+        padding: 14px 12px 44px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .grid-2, .grid-3, .compare-grid, .co-actions {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2 {
+        grid-column: span 1;
+      }
+      .mat-head {
+        display: none;
+      }
+      .mat-row {
+        grid-template-columns: 1fr 1fr;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px;
+        gap: 8px;
+      }
+      .mat-row .mat-name-input {
+        grid-column: 1 / -1;
+      }
+      .mat-row .mat-total-cell {
+        text-align: left;
+        align-self: center;
+      }
+      .mat-row .btn-danger-ghost {
+        justify-self: end;
+      }
+      .kpi-val {
+        font-size: 1.25rem;
+      }
+      .hud-hero-price {
+        font-size: 1.95rem;
+      }
+    }
+
+    @media (pointer: coarse) {
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        font-size: 1rem;
+        min-height: 48px;
+      }
+      button, .btn {
+        min-height: 46px;
+      }
+      .menu-button {
+        min-height: 44px;
+        height: 44px;
+        min-width: 44px;
+        width: 44px;
+      }
+    }
+
+    /* =====================================================================
+       CLIENT-SAFE US LETTER (8.5 x 11 in) PRINT PROPOSAL STYLESHEET
+       NEVER outputs internal cost, break-even rate, margin, markup, or profit
+       ===================================================================== */
+    .print-only {
+      display: none;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.55in;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 10pt;
+        line-height: 1.42;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .prop-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 18pt;
+        border-bottom: 2.5pt solid #0F172A;
+        padding-bottom: 12pt;
+        margin-bottom: 14pt;
+      }
+
+      .prop-brand {
+        display: flex;
+        align-items: flex-start;
+        gap: 12pt;
+        max-width: 60%;
+      }
+
+      .prop-logo {
+        max-height: 52pt;
+        max-width: 130pt;
+        object-fit: contain;
+        display: block;
+      }
+
+      .prop-biz-name {
+        font-size: 15pt;
+        font-weight: 800;
+        color: #0F172A;
+        line-height: 1.15;
+      }
+
+      .prop-biz-contact {
+        font-size: 9pt;
+        color: #475569;
+        margin-top: 3pt;
+      }
+
+      .prop-meta {
+        text-align: right;
+      }
+
+      .prop-doc-type {
+        margin: 0;
+        font-size: 14pt;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #1E5C8B;
+      }
+
+      .prop-meta-lines {
+        margin-top: 4pt;
+        font-size: 8.8pt;
+        color: #334155;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prop-box {
+        background: #F8FAFC;
+        border: 1pt solid #CBD5E1;
+        border-radius: 5pt;
+        padding: 10pt 12pt;
+        margin-bottom: 14pt;
+        break-inside: avoid;
+      }
+
+      .prop-box-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10pt;
+        margin-bottom: 8pt;
+      }
+
+      .prop-label {
+        font-size: 7.5pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #475569;
+        margin-bottom: 2pt;
+      }
+
+      .prop-value {
+        font-size: 10pt;
+        font-weight: 700;
+        color: #0F172A;
+      }
+
+      .prop-scope {
+        border-top: 0.75pt solid #CBD5E1;
+        padding-top: 8pt;
+        margin-top: 6pt;
+        font-size: 9.5pt;
+        color: #1E293B;
+        white-space: pre-line;
+      }
+
+      .prop-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12pt 0 14pt;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prop-table th {
+        background: #0F172A;
+        color: #FFFFFF;
+        text-align: left;
+        padding: 7pt 10pt;
+        font-size: 8.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .prop-table th:last-child,
+      .prop-table td:last-child {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .prop-table td {
+        padding: 9pt 10pt;
+        border-bottom: 0.75pt solid #CBD5E1;
+        font-size: 9.8pt;
+        color: #0F172A;
+      }
+
+      .prop-totals {
+        width: 54%;
+        margin-left: auto;
+        border-collapse: collapse;
+        break-inside: avoid;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prop-totals td {
+        padding: 5pt 8pt;
+        font-size: 9.8pt;
+        color: #1E293B;
+      }
+
+      .prop-totals td:last-child {
+        text-align: right;
+        font-weight: 700;
+      }
+
+      .prop-totals tr.grand td {
+        font-size: 12pt;
+        font-weight: 800;
+        color: #0F172A;
+        border-top: 2pt solid #0F172A;
+        padding-top: 8pt;
+      }
+
+      .prop-terms {
+        margin-top: 16pt;
+        padding-top: 10pt;
+        border-top: 1pt solid #CBD5E1;
+        font-size: 8.6pt;
+        color: #334155;
+        break-inside: avoid;
+      }
+
+      .prop-terms h2 {
+        margin: 0 0 6pt;
+        font-size: 9pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #0F172A;
+      }
+
+      .prop-terms ol {
+        margin: 0;
+        padding-left: 16pt;
+      }
+
+      .prop-terms li {
+        margin-bottom: 4pt;
+      }
+
+      .prop-tax-note {
+        margin-top: 8pt;
+        padding: 6pt 9pt;
+        background: #F8FAFC;
+        border-left: 2.5pt solid #1E5C8B;
+        font-size: 8.4pt;
+        color: #334155;
+      }
+
+      .prop-sigs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32pt;
+        margin-top: 34pt;
+        break-inside: avoid;
+      }
+
+      .sig-block {
+        display: flex;
+        flex-direction: column;
+        gap: 4pt;
+      }
+
+      .sig-line {
+        border-top: 1pt solid #0F172A;
+        padding-top: 4pt;
+        font-size: 8.5pt;
+        font-weight: 700;
+        color: #334155;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link no-print">Skip to calculator</a>
+
+  <header id="appTopbar" class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect x="3" y="3" width="22" height="22" rx="5" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="3 2" />
+            <path d="M14 6L22 14L14 22L6 14L14 6Z" fill="#1E5C8B" stroke="#FBBF24" stroke-width="1.8" />
+            <circle cx="14" cy="14" r="2.6" fill="#FBBF24" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="brand-title">TradeProfit <span>Zero</span></h1>
+            <span class="brand-pill">100% Offline &bull; 2026 US</span>
+          </div>
+          <div class="brand-sub">US Handyman &amp; Contractor True-Profit Pricing Calculator — No Login, No Subscription</div>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="App actions">
+        <button
+          type="button"
+          id="btnTopMenu"
+          class="menu-button"
+          popovertarget="topbarActionsMenu"
+          popovertargetaction="toggle"
+          aria-controls="topbarActionsMenu"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+
+        <div id="topbarActionsMenu" class="top-actions" popover="auto">
+          <div class="menu-info-header">
+            <span class="brand-pill">100% Offline &bull; 2026 US</span>
+            <div class="menu-info-sub">US Handyman &amp; Contractor True-Profit Pricing Calculator — No Login, No Subscription</div>
+          </div>
+          <button type="button" id="btnTopSample" class="btn-top" title="Load baseline Primary Bath remodel example">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Sample Job</span>
+          </button>
+          <button type="button" id="btnExportJson" class="btn-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Backup JSON</span>
+          </button>
+          <button type="button" id="btnImportJson" class="btn-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Restore JSON</span>
+          </button>
+          <button type="button" id="btnOfflineHelp" class="btn-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Offline &amp; Data</span>
+          </button>
+          <button type="button" id="btnReset" class="btn-top btn-top-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <input type="file" id="importJsonFile" accept=".json,application/json" class="visually-hidden no-print" aria-label="Choose JSON backup file to restore" />
+
+  <div id="iosBanner" class="ios-banner no-print hidden" role="region" aria-label="iOS Offline Tip">
+    <div class="ios-banner-inner">
+      <div class="ios-banner-msg">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span>On iPhone? Tap Share &rarr; Add to Home Screen to keep offline data safe past Safari's 7-day limit.</span>
+      </div>
+      <button type="button" id="btnDismissIos" class="btn-sm" aria-label="Dismiss iPhone offline tip">Dismiss</button>
+    </div>
+  </div>
+
+  <main id="main-content" class="container no-print">
+    <div class="tabs-bar" id="tabsBar">
+      <div class="tablist" id="mainTablist" role="tablist" aria-label="TradeProfit Zero workflow steps">
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-shoprate" data-tab="shoprate" aria-selected="true" tabindex="0">
+          <span class="tab-step">1</span>
+          <span>True Shop Rate &amp; Burden</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-estimator" data-tab="estimator" aria-selected="false" tabindex="-1">
+          <span class="tab-step">2</span>
+          <span>Job Estimate &amp; US Tax</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-changeorder" data-tab="changeorder" aria-selected="false" tabindex="-1">
+          <span class="tab-step">3</span>
+          <span>Scope Creep / Change Order</span>
+        </button>
+      </div>
+      <div class="tab-scroll-dots" aria-hidden="true">
+        <span class="tab-dot is-active" data-dot-tab="shoprate"></span>
+        <span class="tab-dot" data-dot-tab="estimator"></span>
+        <span class="tab-dot" data-dot-tab="changeorder"></span>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="panel-main" aria-label="Calculator inputs">
+        <!-- TAB 1: TRUE SHOP RATE & 2026 US LABOR BURDEN -->
+        <div id="panel-shoprate" role="tabpanel" aria-labelledby="tab-btn-shoprate">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Step 1: True Break-Even Hourly Cost (2026 US Standards)</h2>
+                <p class="card-desc">Calculate your real cost per billable hour before quoting a single job. Covers 2026 FICA cap ($184,500), unbillable drive/admin time, and overhead.</p>
+              </div>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Labor mode">
+              <button type="button" id="modeSolo" class="seg-btn" aria-pressed="true">Solo Owner-Operator</button>
+              <button type="button" id="modeW2" class="seg-btn" aria-pressed="false">W-2 Crew Technician</button>
+            </div>
+
+            <fieldset id="soloInputs" class="field-group">
+              <legend>Solo Owner-Operator Parameters</legend>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="soloAnnualPay">Desired Annual Pay ($)</label>
+                  <input type="number" id="soloAnnualPay" inputmode="decimal" min="0" step="1000" value="75000" data-error="err-soloAnnualPay" />
+                  <div id="err-soloAnnualPay" class="error-msg">Enter 0 or a positive dollar amount.</div>
+                </div>
+                <div class="field">
+                  <label for="soloSeTaxPct">SE Tax Reserve (%) <span class="field-badge" id="seTaxModeNote">Employer-equiv. half</span></label>
+                  <input type="number" id="soloSeTaxPct" inputmode="decimal" min="0" max="50" step="0.05" value="7.65" aria-describedby="hint-seTax" data-error="err-soloSeTaxPct" />
+                  <div id="err-soloSeTaxPct" class="error-msg">Enter a percentage between 0 and 50.</div>
+                  <div class="inline-chips">
+                    <button type="button" class="chip-btn" id="chipSe765">7.65% Employer-Equiv.</button>
+                    <button type="button" class="chip-btn" id="chipSe1413">14.13% Full Effective SE</button>
+                  </div>
+                  <span id="hint-seTax" class="field-hint">7.65% covers employer-half FICA; full US SE tax is ~14.13% (92.35% &times; 15.3%).</span>
+                </div>
+                <div class="field">
+                  <label for="soloOverhead">Annual Business Overhead ($)</label>
+                  <input type="number" id="soloOverhead" inputmode="decimal" min="0" step="500" value="18000" aria-describedby="hint-soloOh" data-error="err-soloOverhead" />
+                  <div id="err-soloOverhead" class="error-msg">Enter 0 or a positive dollar amount.</div>
+                  <span id="hint-soloOh" class="field-hint">Truck, fuel, GL insurance, tools, phone, licensing &amp; software.</span>
+                </div>
+                <div class="field">
+                  <label for="soloWorkWeeks">Working Weeks / Year</label>
+                  <input type="number" id="soloWorkWeeks" inputmode="numeric" min="1" max="52" step="1" value="48" data-error="err-soloWorkWeeks" />
+                  <div id="err-soloWorkWeeks" class="error-msg">Enter between 1 and 52 weeks.</div>
+                </div>
+                <div class="field">
+                  <label for="soloTotalHrsWk">Total Hours Worked / Week</label>
+                  <input type="number" id="soloTotalHrsWk" inputmode="decimal" min="1" max="100" step="1" value="45" data-error="err-soloTotalHrsWk" />
+                  <div id="err-soloTotalHrsWk" class="error-msg">Enter between 1 and 100 hours.</div>
+                </div>
+                <div class="field">
+                  <label for="soloBillableHrsWk">Billable Hours / Week</label>
+                  <input type="number" id="soloBillableHrsWk" inputmode="decimal" min="1" max="100" step="1" value="25" aria-describedby="hint-billHrs" data-error="err-soloBillableHrsWk" />
+                  <div id="err-soloBillableHrsWk" class="error-msg">Enter between 1 and 100 billable hours.</div>
+                  <span id="hint-billHrs" class="field-hint">Hands-on billed hours (excludes driving, estimates, supply runs &amp; admin).</span>
+                </div>
+                <div class="field col-span-2">
+                  <label for="soloTargetMargin">Target Net Profit Margin (%)</label>
+                  <input type="number" id="soloTargetMargin" inputmode="decimal" min="0" max="85" step="1" value="20" data-error="err-soloTargetMargin" />
+                  <div id="err-soloTargetMargin" class="error-msg">Enter between 0% and 85%.</div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset id="w2Inputs" class="field-group hidden">
+              <legend>2026 W-2 Crew Technician Burden Parameters</legend>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="w2BaseWage">Base Wage ($/hr)</label>
+                  <input type="number" id="w2BaseWage" inputmode="decimal" min="0" step="0.5" value="30" data-error="err-w2BaseWage" />
+                  <div id="err-w2BaseWage" class="error-msg">Enter 0 or higher.</div>
+                </div>
+                <div class="field">
+                  <label for="w2FicaPct">Employer FICA (%)</label>
+                  <input type="number" id="w2FicaPct" inputmode="decimal" min="0" max="20" step="0.05" value="7.65" aria-describedby="hint-w2Fica" data-error="err-w2FicaPct" />
+                  <div id="err-w2FicaPct" class="error-msg">Enter between 0% and 20%.</div>
+                  <span id="hint-w2Fica" class="field-hint">2026 SS cap $184,500 @ 6.2% + 1.45% Medicare.</span>
+                </div>
+                <div class="field">
+                  <label for="w2FutaAnnual">FUTA ($/yr)</label>
+                  <input type="number" id="w2FutaAnnual" inputmode="decimal" min="0" step="1" value="42" data-error="err-w2FutaAnnual" />
+                  <div id="err-w2FutaAnnual" class="error-msg">Enter 0 or higher.</div>
+                </div>
+                <div class="field">
+                  <label for="w2SutaPct">SUTA Rate (%)</label>
+                  <input type="number" id="w2SutaPct" inputmode="decimal" min="0" max="20" step="0.1" value="3.0" data-error="err-w2SutaPct" />
+                  <div id="err-w2SutaPct" class="error-msg">Enter between 0% and 20%.</div>
+                </div>
+                <div class="field">
+                  <label for="w2SutaBase">SUTA Wage Base ($)</label>
+                  <input type="number" id="w2SutaBase" inputmode="decimal" min="0" step="500" value="12000" data-error="err-w2SutaBase" />
+                  <div id="err-w2SutaBase" class="error-msg">Enter 0 or higher.</div>
+                </div>
+                <div class="field">
+                  <label for="w2WcPer100">Workers' Comp (/$100)</label>
+                  <input type="number" id="w2WcPer100" inputmode="decimal" min="0" step="0.5" value="10" data-error="err-w2WcPer100" />
+                  <div id="err-w2WcPer100" class="error-msg">Enter 0 or higher.</div>
+                </div>
+                <div class="field">
+                  <label for="w2GlPer100">GL Insurance (/$100)</label>
+                  <input type="number" id="w2GlPer100" inputmode="decimal" min="0" step="0.25" value="2" data-error="err-w2GlPer100" />
+                  <div id="err-w2GlPer100" class="error-msg">Enter 0 or higher.</div>
+                </div>
+                <div class="field">
+                  <label for="w2PtoDays">PTO + Holidays (Days/yr)</label>
+                  <input type="number" id="w2PtoDays" inputmode="numeric" min="0" max="100" step="1" value="15" data-error="err-w2PtoDays" />
+                  <div id="err-w2PtoDays" class="error-msg">Enter between 0 and 100 days.</div>
+                </div>
+                <div class="field">
+                  <label for="w2UnbillablePct">Unbillable / Drive (%)</label>
+                  <input type="number" id="w2UnbillablePct" inputmode="decimal" min="0" max="80" step="1" value="20" data-error="err-w2UnbillablePct" />
+                  <div id="err-w2UnbillablePct" class="error-msg">Enter between 0% and 80%.</div>
+                </div>
+                <div class="field">
+                  <label for="w2CompanyOhPerHr">Company Overhead ($/hr)</label>
+                  <input type="number" id="w2CompanyOhPerHr" inputmode="decimal" min="0" step="1" value="15" data-error="err-w2CompanyOhPerHr" />
+                  <div id="err-w2CompanyOhPerHr" class="error-msg">Enter 0 or higher.</div>
+                </div>
+                <div class="field">
+                  <label for="w2TargetMargin">Target Net Margin (%)</label>
+                  <input type="number" id="w2TargetMargin" inputmode="decimal" min="0" max="85" step="1" value="20" data-error="err-w2TargetMargin" />
+                  <div id="err-w2TargetMargin" class="error-msg">Enter between 0% and 85%.</div>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="kpi-grid" aria-live="polite">
+              <div class="kpi-box kpi-accent">
+                <div class="kpi-label" id="lblBreakEvenHr">Break-Even Cost / Hr</div>
+                <div class="kpi-val" id="outBreakEvenHr">$82.28</div>
+                <div class="kpi-sub" id="subBreakEvenHr">Includes pay, SE tax &amp; overhead</div>
+              </div>
+              <div class="kpi-box kpi-profit">
+                <div class="kpi-label">Target Billing Rate / Hr</div>
+                <div class="kpi-val" id="outTargetBillHr">$102.85</div>
+                <div class="kpi-sub" id="subTargetBillHr">At 20% net profit margin</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" id="lblUtilOrBurden">Billable Utilization</div>
+                <div class="kpi-val" id="outUtilPct">55.6%</div>
+                <div class="kpi-sub" id="subUtilOrBurden">25 billable of 45 worked hrs/wk</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Annual Billable Hours</div>
+                <div class="kpi-val" id="outBillableYr">1,200 hrs</div>
+                <div class="kpi-sub" id="subBillableYr">48 working weeks/yr</div>
+              </div>
+            </div>
+
+            <div id="rateAlertBox" class="callout callout-warn"></div>
+
+            <button type="button" id="btnApplyRate" class="btn-amber btn-block" style="margin-top: 16px;">
+              <span>Apply Break-Even Rate to Job Estimator &rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: JOB ESTIMATE, MATERIALS & 4-MODE US SALES TAX -->
+        <div id="panel-estimator" role="tabpanel" aria-labelledby="tab-btn-estimator" hidden>
+          <div class="preset-strip">
+            <span class="preset-label">Quick Presets</span>
+            <div class="preset-actions">
+              <button type="button" id="btnLoadSample" class="btn-blueprint-soft btn-sm">Load Sample Bath Job</button>
+              <button type="button" id="btnLoadFaucet" class="btn-sm">Test 45-Min Faucet ($175 Min Floor)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Proposal &amp; Client Details (Shown on Client-Safe PDF)</h2>
+                <p class="card-desc">Only business details, scope, and tax-compliant client pricing appear on the printed US Letter proposal.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="bizName">Business Name</label>
+                <input type="text" id="bizName" autocomplete="organization" value="Summit Home Repair LLC" />
+              </div>
+              <div class="field">
+                <label for="bizContact">Contact / License</label>
+                <input type="text" id="bizContact" value="(512) 555-0194 • Austin, TX" />
+              </div>
+              <div class="field">
+                <label for="proposalNumber">Proposal #</label>
+                <input type="text" id="proposalNumber" autocorrect="off" spellcheck="false" value="EST-2026-104" />
+              </div>
+              <div class="field">
+                <label for="validDays">Proposal Valid (Days)</label>
+                <input type="number" id="validDays" inputmode="numeric" min="1" max="365" value="30" data-error="err-validDays" />
+                <div id="err-validDays" class="error-msg">Enter between 1 and 365 days.</div>
+              </div>
+              <div class="field">
+                <label for="clientName">Client Name &amp; Address</label>
+                <input type="text" id="clientName" value="Sarah Jenkins — 412 Cedar Ridge Ln" />
+              </div>
+              <div class="field">
+                <label for="jobTitle">Project Title</label>
+                <input type="text" id="jobTitle" value="Primary Bath Vanity &amp; Porcelain Tile Refresh" />
+              </div>
+              <div class="field col-span-2">
+                <label for="jobScope">Scope of Work &amp; Exclusions</label>
+                <textarea id="jobScope" rows="3">Remove existing vanity and floor tile; prep subfloor, install client-approved porcelain floor tile and grout, set new 36&quot; vanity and faucet, reconnect drain and supply lines, and haul away job debris. Excludes unforeseen subfloor rot, hidden plumbing/electrical code upgrades, or permit fees.</textarea>
+              </div>
+            </div>
+
+            <div class="logo-upload-bar">
+              <div class="logo-preview-wrap">
+                <img id="logoPreview" class="logo-preview-img hidden" alt="Uploaded business logo preview" />
+                <div>
+                  <div style="font-size: 0.84rem; font-weight: 700; color: var(--text);">Business Logo (Optional — Printed Proposal Header)</div>
+                  <div id="logoStatusText" class="field-hint">Stored locally on your device only. PNG, JPG, WebP, or SVG.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="btnUploadLogo" class="btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span>Upload Logo</span>
+                </button>
+                <button type="button" id="btnRemoveLogo" class="btn-danger-ghost btn-sm hidden">Remove Logo</button>
+                <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="visually-hidden" aria-label="Upload business logo image" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Labor, Complexity &amp; Minimum Floor</h2>
+                <p class="card-desc">Protect small service calls with a trip fee and minimum job charge floor.</p>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="jobLaborHours">Estimated Labor Hours</label>
+                <input type="number" id="jobLaborHours" inputmode="decimal" min="0" step="0.25" value="14" data-error="err-jobLaborHours" />
+                <div id="err-jobLaborHours" class="error-msg">Enter 0 or higher.</div>
+              </div>
+              <div class="field">
+                <label for="jobLaborCostHr">Loaded Labor Cost ($/hr)</label>
+                <input type="number" id="jobLaborCostHr" inputmode="decimal" min="0" step="0.01" value="82.28" data-error="err-jobLaborCostHr" />
+                <div id="err-jobLaborCostHr" class="error-msg">Enter 0 or higher.</div>
+              </div>
+              <div class="field">
+                <label for="jobDifficulty">Complexity Multiplier</label>
+                <select id="jobDifficulty">
+                  <option value="1.00">1.00&times; Standard Access</option>
+                  <option value="1.15">1.15&times; Occupied Home</option>
+                  <option value="1.25">1.25&times; Pre-1980 / Older Home</option>
+                  <option value="1.40">1.40&times; Tight / Complex</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="jobTripFee">Trip / Service Call Fee ($)</label>
+                <input type="number" id="jobTripFee" inputmode="decimal" min="0" step="5" value="60" data-error="err-jobTripFee" />
+                <div id="err-jobTripFee" class="error-msg">Enter 0 or higher.</div>
+              </div>
+              <div class="field">
+                <label for="jobMinCharge">Minimum Job Floor ($)</label>
+                <input type="number" id="jobMinCharge" inputmode="decimal" min="0" step="5" value="175" data-error="err-jobMinCharge" />
+                <div id="err-jobMinCharge" class="error-msg">Enter 0 or higher.</div>
+              </div>
+              <div class="field">
+                <label for="jobContingency">Contingency Reserve (%)</label>
+                <input type="number" id="jobContingency" inputmode="decimal" min="0" max="30" step="1" value="5" data-error="err-jobContingency" />
+                <div id="err-jobContingency" class="error-msg">Enter between 0% and 30%.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Materials &amp; RSMeans Waste Factors</h2>
+                <p class="card-desc">Add cut/order waste per line item so tile, trim, and grout overages never eat your profit.</p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="btnWasteGuide" class="btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span>RSMeans Waste Guide</span>
+                </button>
+                <button type="button" id="btnAddMaterial" class="btn-blueprint btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Add Material</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mat-head" aria-hidden="true">
+              <span>Material / Supply Item</span>
+              <span>Base Cost ($)</span>
+              <span>Waste %</span>
+              <span>With Waste</span>
+              <span></span>
+            </div>
+            <div id="materialsList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Gross Margin Target &amp; 4-Mode US Contractor Sales Tax</h2>
+                <p class="card-desc">Uses true Gross Margin pricing: Price = Cost &divide; (1 &minus; Margin), never deceptive markup.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="jobTargetMargin">
+                  <span>Target Gross Margin (%)</span>
+                  <span id="dispEqMarkup" class="field-badge">= 53.85% Markup</span>
+                </label>
+                <input type="number" id="jobTargetMargin" inputmode="decimal" min="1" max="85" step="1" value="35" data-error="err-jobTargetMargin" />
+                <div id="err-jobTargetMargin" class="error-msg">Enter between 1% and 85%.</div>
+              </div>
+              <div class="field">
+                <label for="jobTaxRate">State / Local Sales Tax Rate (%)</label>
+                <input type="number" id="jobTaxRate" inputmode="decimal" min="0" max="20" step="0.05" value="8.25" data-error="err-jobTaxRate" />
+                <div id="err-jobTaxRate" class="error-msg">Enter between 0% and 20%.</div>
+              </div>
+              <div class="field col-span-2">
+                <label for="jobTaxMode">US Contractor Sales Tax Mode</label>
+                <select id="jobTaxMode">
+                  <option value="lump_sum_absorbed">Lump-Sum Real Property — Contractor Absorbs Supplier Tax (TX, CA, FL, NY Cap. Imp.)</option>
+                  <option value="materials_only">Separated Contract — Tax Materials Only (TX Separated, FL Retail+Install, CA T&amp;M)</option>
+                  <option value="materials_and_labor">Tax Materials + Labor (TX Commercial Repair, NY Repair &amp; Maintenance)</option>
+                  <option value="tax_exempt">Tax-Exempt / No Sales Tax (OR, NH, MT, DE, AK or Exempt Org)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="check-row" style="margin-top: 12px;">
+              <input type="checkbox" id="jobCardFeeToggle" />
+              <label for="jobCardFeeToggle">Include 2.9% + $0.30 Credit Card Processing Cushion</label>
+            </div>
+
+            <div id="taxModeHint" class="callout callout-info"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SCOPE CREEP / CHANGE ORDER SHIELD -->
+        <div id="panel-changeorder" role="tabpanel" aria-labelledby="tab-btn-changeorder" hidden>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Step 3: Scope Creep / Change Order Shield</h2>
+                <p class="card-desc">Never absorb "while you're here" extras for free. Price the add-on, see the margin impact, and get written approval before touching a tool.</p>
+              </div>
+            </div>
+
+            <div id="coBaselineBanner" class="callout callout-info" style="margin-top: 0; margin-bottom: 14px;"></div>
+
+            <div class="grid-2">
+              <div class="field col-span-2">
+                <label for="coDesc">Extra Scope Description</label>
+                <input type="text" id="coDesc" value="Replace water-damaged subfloor &amp; sister 2x8 joist behind vanity" />
+              </div>
+              <div class="field">
+                <label for="coHours">Extra Labor Hours</label>
+                <input type="number" id="coHours" inputmode="decimal" min="0" step="0.25" value="4" data-error="err-coHours" />
+                <div id="err-coHours" class="error-msg">Enter 0 or higher.</div>
+              </div>
+              <div class="field">
+                <label for="coMatCost">Extra Materials ($)</label>
+                <input type="number" id="coMatCost" inputmode="decimal" min="0" step="5" value="185" data-error="err-coMatCost" />
+                <div id="err-coMatCost" class="error-msg">Enter 0 or higher.</div>
+              </div>
+              <div class="field">
+                <label for="coMatWaste">Extra Material Waste (%)</label>
+                <input type="number" id="coMatWaste" inputmode="decimal" min="0" max="50" step="1" value="10" data-error="err-coMatWaste" />
+                <div id="err-coMatWaste" class="error-msg">Enter between 0% and 50%.</div>
+              </div>
+              <div class="field">
+                <label for="coTargetMargin">Change Order Target Margin (%)</label>
+                <input type="number" id="coTargetMargin" inputmode="decimal" min="1" max="85" step="1" value="40" data-error="err-coTargetMargin" />
+                <div id="err-coTargetMargin" class="error-msg">Enter between 1% and 85%.</div>
+              </div>
+              <div class="field col-span-2">
+                <label for="coDelayDays">Schedule Delay (Business Days)</label>
+                <input type="number" id="coDelayDays" inputmode="numeric" min="0" max="60" step="1" value="1" data-error="err-coDelayDays" />
+                <div id="err-coDelayDays" class="error-msg">Enter between 0 and 60 days.</div>
+              </div>
+            </div>
+
+            <div class="compare-grid" aria-live="polite">
+              <div class="compare-card bad">
+                <div class="compare-head">If Eaten Free (Scope Creep)</div>
+                <div class="compare-stat"><span>True Extra Cost</span><strong id="coTrueCost">$576.88</strong></div>
+                <div class="compare-stat"><span>Remaining Job Profit</span><strong id="coFreeProfit">$1,084.20</strong></div>
+                <div class="compare-stat"><span>Margin Collapse</span><strong id="coFreeMargin">35.0% &rarr; 22.8%</strong></div>
+              </div>
+
+              <div class="compare-card good">
+                <div class="compare-head">With Signed Change Order</div>
+                <div class="compare-stat"><span>Change Order Add-On</span><strong id="coBilledPrice">+$961.47</strong></div>
+                <div class="compare-stat"><span>Revised Project Total</span><strong id="coRevisedTotal">$5,707.42</strong></div>
+                <div class="compare-stat"><span>Protected Project Margin</span><strong id="coProtectedMargin">35.8%</strong></div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 16px;">
+              <label for="coScriptText">
+                <span>Client SMS / Email Written Approval Script</span>
+                <button type="button" id="btnResetCoScript" class="chip-btn">Regenerate Script</button>
+              </label>
+              <textarea id="coScriptText" rows="7" class="font-mono" style="font-size: 0.82rem;"></textarea>
+            </div>
+
+            <div class="co-actions">
+              <button type="button" id="btnCopyScript" class="btn-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy Approval Script</span>
+              </button>
+              <button type="button" id="btnPrintCoPdf" class="btn-blueprint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>Print Change Order Addendum PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STICKY RIGHT PROFIT HUD -->
+      <aside class="panel-hud" aria-label="Live profit dashboard">
+        <div class="hud-sticky">
+          <div class="hud-card">
+            <div class="hud-hero" aria-live="polite">
+              <div class="hud-hero-top">
+                <span>Recommended Client Quote</span>
+                <span id="hudMinBadge" class="badge badge-floor hidden">MIN FLOOR</span>
+              </div>
+              <div class="hud-hero-price" id="hudGrandTotal">$4,745.95</div>
+              <div class="hud-hero-sub">
+                <span>Gross Profit: <strong id="hudProfit" class="hud-profit-val">$1,661.08</strong></span>
+                <span>Gross Margin: <strong id="hudMarginPct" class="hud-margin-val">35.0%</strong></span>
+              </div>
+            </div>
+
+            <div class="nahb-row">
+              <span class="nahb-label">NAHB 2026 Benchmark</span>
+              <span id="nahbBadge" class="badge badge-healthy">Healthy (29.9–36.9%)</span>
+            </div>
+
+            <table class="breakdown-table" aria-label="Internal cost and pricing breakdown">
+              <tbody>
+                <tr><td>Loaded Labor Cost</td><td id="hudLaborCost">$1,151.92</td></tr>
+                <tr><td>Materials (+Waste)</td><td id="hudMatCost">$1,594.50</td></tr>
+                <tr id="rowSuppTax"><td>Supplier Tax (Absorbed)</td><td id="hudSuppTax">$131.55</td></tr>
+                <tr><td>Trip / Service Call Fee</td><td id="hudTripCost">$60.00</td></tr>
+                <tr><td id="lblContRow">Contingency (5%)</td><td id="hudContCost">$146.90</td></tr>
+                <tr class="row-strong"><td>Total True Cost</td><td id="hudTotalCost">$3,084.87</td></tr>
+                <tr><td>Pre-Tax Price</td><td id="hudPreTax">$4,745.95</td></tr>
+                <tr id="rowCardFee" class="hidden"><td>Card Cushion (2.9% + $0.30)</td><td id="hudCardFee">$0.00</td></tr>
+                <tr><td>Customer Sales Tax</td><td id="hudCustTax">$0.00</td></tr>
+                <tr><td>Effective Markup</td><td id="hudMarkupPct">53.8%</td></tr>
+              </tbody>
+            </table>
+
+            <div id="bleedBox" class="callout callout-danger" style="margin-top: 6px;"></div>
+
+            <div class="hud-actions">
+              <button type="button" id="btnPrintPdf" class="btn-amber btn-block">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>Print / Save Client-Safe Proposal PDF</span>
+              </button>
+              <button type="button" id="btnExportCsv" class="btn-blueprint-soft btn-block">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                <span>Export CSV Summary</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="waitlist-card">
+            <div class="waitlist-eyebrow">No-Subscription Contractor Toolkit</div>
+            <h3>Full Offline Command Suite ($0/mo Forever)</h3>
+            <p>Want 60+ trade Price Book presets, unlimited local proposal history, Budget vs. Actual job costing, and 15 field SOPs? Lock in $19 founder access.</p>
+            <a id="waitlistLink" class="btn btn-blueprint btn-block" href="https://tally.so/r/bZOyNZ?source=app" target="_blank" rel="noopener noreferrer">
+              <span>Join Early Access — $19 Founder Pricing &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    <div><strong>TradeProfit Zero</strong> &bull; 100% client-side offline HTML/PWA calculator. Your rates and estimates never leave your device.</div>
+    <div>2026 US tax &amp; labor burden estimates are for job-costing guidance; confirm state rules with your CPA.</div>
+  </footer>
+
+  <!-- NATIVE MODAL 1: RESET CONFIRMATION -->
+  <dialog id="dialogReset" class="dialog-sm" aria-labelledby="dialogResetTitle">
+    <div class="dialog-head">
+      <h1 id="dialogResetTitle" class="dialog-title">Reset All Calculator Inputs?</h1>
+    </div>
+    <div class="dialog-body">
+      <p style="margin: 0;">This clears your current estimate details, material rows, Change Order fields, and uploaded logo back to clean starter defaults. You can reload the Sample Bath Job or restore a JSON backup at any time.</p>
+    </div>
+    <form method="dialog" class="dialog-foot">
+      <button type="submit" value="cancel" autofocus>Cancel</button>
+      <button type="submit" value="confirm" class="btn-danger">Reset Inputs</button>
+    </form>
+  </dialog>
+
+  <!-- NATIVE MODAL 2: RSMEANS WASTE GUIDE -->
+  <dialog id="dialogWasteGuide" closedby="any" aria-labelledby="dialogWasteTitle">
+    <div class="dialog-head">
+      <h1 id="dialogWasteTitle" class="dialog-title">RSMeans &amp; Manufacturer Material Waste Guide</h1>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn-sm" aria-label="Close waste guide" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p style="margin-top: 0;">Add waste to net measured quantities <strong>before</strong> ordering and round up to full boxes, sheets, or gallons.</p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="dialogWasteTitle">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th scope="col">Trade / Material</th>
+              <th scope="col">Standard Layout</th>
+              <th scope="col">Complex / Diagonal</th>
+              <th scope="col">Ordering &amp; Field Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Drywall</th>
+              <td class="tabular-nums">5%–10%</td>
+              <td class="tabular-nums">10%–15% (small rooms)</td>
+              <td>RSMeans: Do not deduct door or window openings under 32 sq ft.</td>
+            </tr>
+            <tr>
+              <th scope="row">Ceramic / Porcelain / Stone Tile</th>
+              <td class="tabular-nums">10%</td>
+              <td class="tabular-nums">15%–20% (diagonal / herringbone)</td>
+              <td>Add waste to net area, then round up to full dye-lot cartons.</td>
+            </tr>
+            <tr>
+              <th scope="row">Laminate / LVT / LVP Flooring</th>
+              <td class="tabular-nums">10%</td>
+              <td class="tabular-nums">15% (diagonal layout)</td>
+              <td>Manufacturer standard (e.g., Pergo): 10% straight, 15% diagonal.</td>
+            </tr>
+            <tr>
+              <th scope="row">Framing Lumber</th>
+              <td class="tabular-nums">5%–10%</td>
+              <td class="tabular-nums">10%–12% (cut-up framing)</td>
+              <td>Account for standard 2-ft lumber length increments and culling.</td>
+            </tr>
+            <tr>
+              <th scope="row">Baseboard / Casing / Trim</th>
+              <td class="tabular-nums">12%</td>
+              <td class="tabular-nums">15% (coped / mitered corners)</td>
+              <td>Allow extra linear feet for miter returns and outside corner joints.</td>
+            </tr>
+            <tr>
+              <th scope="row">Asphalt Roofing Shingles</th>
+              <td class="tabular-nums">10% (gable)</td>
+              <td class="tabular-nums">15%–20% (hip / valleys)</td>
+              <td>Covers starter course, ridge caps, and valley cutoffs.</td>
+            </tr>
+            <tr>
+              <th scope="row">Paint / Thinset / Grout</th>
+              <td class="tabular-nums">5%–10% paint</td>
+              <td class="tabular-nums">10%–15% paint &bull; 10%–20% grout</td>
+              <td>Accounts for bucket heel loss, roller absorption, and touch-ups.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <form method="dialog" class="dialog-foot">
+      <button type="submit" value="close" class="btn-blueprint">Done</button>
+    </form>
+  </dialog>
+
+  <!-- NATIVE MODAL 3: OFFLINE & DATA SAFETY HELP -->
+  <dialog id="dialogOfflineHelp" closedby="any" aria-labelledby="dialogOfflineTitle">
+    <div class="dialog-head">
+      <h1 id="dialogOfflineTitle" class="dialog-title">Offline Storage &amp; Device Safety Guide</h1>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn-sm" aria-label="Close offline guide" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div class="callout callout-info" style="margin-top: 0;">
+        <div class="callout-title">Local Auto-Save Status</div>
+        <div id="storageStatusDetail">All data is stored locally in your browser (localStorage). Nothing is uploaded to any server.</div>
+      </div>
+      <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">Desktop (Windows / Mac — Flight Mode Ready)</h2>
+      <p style="margin: 0 0 10px;">This app is a single self-contained HTML file with zero external scripts or fonts. Double-click <code>index.html</code> offline in Chrome, Edge, or Safari and it runs identically with full PDF print and CSV/JSON export.</p>
+      <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">iPhone / iPad (iOS Safari 7-Day Rule)</h2>
+      <p style="margin: 0 0 10px;">Apple WebKit may clear browser storage for regular Safari tabs after 7 days of inactivity, and iOS Files Quick Look sandboxes local <code>.html</code> files. When using the HTTPS version on iPhone, tap <strong>Share &rarr; Add to Home Screen</strong> to install as an offline PWA with durable storage.</p>
+      <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">Best Practice: Periodic JSON Backups</h2>
+      <p style="margin: 0;">Use <strong>Backup JSON</strong> in the top bar after finalizing your Shop Rate or a major job to save a portable backup file you can restore on any computer or phone.</p>
+    </div>
+    <form method="dialog" class="dialog-foot">
+      <button type="submit" value="close" class="btn-blueprint">Got It</button>
+    </form>
+  </dialog>
+
+  <!-- ACCESSIBLE TOAST REGION & LIVE ANNOUNCERS -->
+  <div id="toastRegion" class="toast-region no-print" role="region" aria-label="Notifications"></div>
+  <div id="toastLiveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="formErrorAnnouncer" class="visually-hidden" aria-live="polite"></div>
+
+  <!-- CLIENT-SAFE US LETTER PRINT VIEW (Project Proposal OR Change Order Addendum) -->
+  <section id="printProposal" class="print-only" aria-label="Printable client proposal">
+    <div class="prop-header">
+      <div class="prop-brand">
+        <img id="pLogo" class="prop-logo hidden" alt="Contractor logo" />
+        <div>
+          <div id="pBizName" class="prop-biz-name"></div>
+          <div id="pBizContact" class="prop-biz-contact"></div>
+        </div>
+      </div>
+      <div class="prop-meta">
+        <h1 id="pDocType" class="prop-doc-type">PROJECT PROPOSAL</h1>
+        <div id="pMetaLines" class="prop-meta-lines"></div>
+      </div>
+    </div>
+
+    <div class="prop-box">
+      <div class="prop-box-grid">
+        <div>
+          <div class="prop-label">Prepared For</div>
+          <div id="pClientName" class="prop-value"></div>
+        </div>
+        <div>
+          <div class="prop-label">Project</div>
+          <div id="pJobTitle" class="prop-value"></div>
+        </div>
+      </div>
+      <div id="pScopeLabel" class="prop-label" style="margin-top: 6pt;">Scope of Work &amp; Exclusions</div>
+      <div id="pJobScope" class="prop-scope"></div>
+    </div>
+
+    <table class="prop-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody id="pLineItems"></tbody>
+    </table>
+
+    <table class="prop-totals">
+      <tbody id="pTotals"></tbody>
+    </table>
+
+    <div class="prop-terms">
+      <h2 id="pTermsHeading">Terms &amp; Authorization</h2>
+      <ol id="pTermsList"></ol>
+      <div id="pTaxFootnote" class="prop-tax-note"></div>
+    </div>
+
+    <div class="prop-sigs">
+      <div class="sig-block">
+        <div class="sig-line">Client Signature &amp; Date</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-line">Contractor Signature &amp; Date</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PURE DETERMINISTIC INTEGER-CENTS CALCULATION ENGINE (ZERO DOM DEPENDENCIES) -->
+  <script id="tradeprofit-engine">
+    (function (root) {
+      "use strict";
+
+      var CONFIG = {
+        appName: "TradeProfit Zero",
+        schemaVersion: 1,
+        storageKey: "tradeprofit_zero_v1_state",
+        waitlistUrl: "https://tally.so/r/bZOyNZ",
+        ssWageCap2026: 184500,
+        seEffectiveFactor: 0.9235 * 0.153,
+        cardFeeRate: 0.029,
+        cardFeeFlatCents: 30,
+        annualJobsBenchmark: 40
+      };
+
+      var DEFAULT_MATERIALS = [
+        { id: 1, name: "Porcelain Floor Tile", cost: 600, waste: 12 },
+        { id: 2, name: '36" Vanity & Faucet Assembly', cost: 750, waste: 0 },
+        { id: 3, name: "Thinset, Grout, Trim & Sundries", cost: 150, waste: 15 }
+      ];
+
+      function clampNum(val, min, max, fallback) {
+        var n = parseFloat(val);
+        if (!Number.isFinite(n)) n = fallback;
+        if (typeof min === "number" && n < min) n = min;
+        if (typeof max === "number" && n > max) n = max;
+        return n;
+      }
+
+      function toCents(dollars) {
+        var n = parseFloat(dollars);
+        if (!Number.isFinite(n)) return 0;
+        return Math.round(n * 100);
+      }
+
+      function formatUSD(cents) {
+        var c = Math.round(Number(cents) || 0);
+        var sign = c < 0 ? "-" : "";
+        return sign + "$" + (Math.abs(c) / 100).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function getNahbBenchmark(grossMarginPct) {
+        if (grossMarginPct < 20) {
+          return { tier: "danger", label: "Danger (<20%)" };
+        }
+        if (grossMarginPct < 29.9) {
+          return { tier: "below", label: "Below NAHB Avg (20–29.8%)" };
+        }
+        if (grossMarginPct < 37) {
+          return { tier: "healthy", label: "Healthy (NAHB 29.9–36.9%)" };
+        }
+        return { tier: "top25", label: "Top 25% Remodeler (≥37%)" };
+      }
+
+      function calcSoloRate(params) {
+        var p = params || {};
+        var annualPay = clampNum(p.annualPay, 0, 10000000, 75000);
+        var seTaxPct = clampNum(p.seTaxPct, 0, 50, 7.65);
+        var annualOverhead = clampNum(p.annualOverhead, 0, 10000000, 18000);
+        var workWeeks = clampNum(p.workWeeks, 1, 52, 48);
+        var totalHrsWk = clampNum(p.totalHrsWk, 1, 120, 45);
+        var billableHrsWk = clampNum(p.billableHrsWk, 1, 120, 25);
+        var targetNetMarginPct = clampNum(p.targetNetMarginPct, 0, 85, 20);
+
+        var billableHrsYr = Math.max(1, workWeeks * billableHrsWk);
+        var totalWorkedHrsYr = Math.max(1, workWeeks * totalHrsWk);
+        var utilizationPct = (billableHrsWk / totalHrsWk) * 100;
+
+        var annualPayCents = toCents(annualPay);
+        var seTaxCents = Math.round(annualPayCents * (seTaxPct / 100));
+        var overheadCents = toCents(annualOverhead);
+        var totalAnnualCostCents = annualPayCents + seTaxCents + overheadCents;
+
+        var breakEvenRateCents = Math.round(totalAnnualCostCents / billableHrsYr);
+        var marginDivisor = 1 - (targetNetMarginPct / 100);
+        var targetBillRateCents = Math.round(totalAnnualCostCents / (billableHrsYr * marginDivisor));
+
+        // Rookie 2,080-Hr Trap: divides desired pay by 2,080 hrs, adds margin, omits overhead & unbillable time
+        var rookieBaseHr = annualPay / 2080;
+        var rookieBillRate = rookieBaseHr / marginDivisor;
+        var rookieBillRateCents = toCents(rookieBillRate);
+        var rookieGrossRevCents = Math.round(rookieBillRate * billableHrsYr * 100);
+        var rookiePreTaxCents = rookieGrossRevCents - overheadCents;
+        var rookieTakeHomeCents = rookiePreTaxCents > 0
+          ? Math.round(rookiePreTaxCents * (1 - CONFIG.seEffectiveFactor))
+          : rookiePreTaxCents;
+        var rookieEffectiveHrCents = Math.round(rookieTakeHomeCents / totalWorkedHrsYr);
+
+        return {
+          billableHrsYr: billableHrsYr,
+          totalWorkedHrsYr: totalWorkedHrsYr,
+          utilizationPct: utilizationPct,
+          annualPayCents: annualPayCents,
+          seTaxCents: seTaxCents,
+          overheadCents: overheadCents,
+          totalAnnualCostCents: totalAnnualCostCents,
+          breakEvenRateCents: breakEvenRateCents,
+          targetBillRateCents: targetBillRateCents,
+          rookieBillRateCents: rookieBillRateCents,
+          rookieGrossRevCents: rookieGrossRevCents,
+          rookieTakeHomeCents: rookieTakeHomeCents,
+          rookieEffectiveHrCents: rookieEffectiveHrCents
+        };
+      }
+
+      function calcW2Rate(params) {
+        var p = params || {};
+        var baseWage = clampNum(p.baseWage, 0, 1000, 30);
+        var ficaPct = clampNum(p.ficaPct, 0, 20, 7.65);
+        var futaAnnual = clampNum(p.futaAnnual, 0, 5000, 42);
+        var sutaPct = clampNum(p.sutaPct, 0, 20, 3.0);
+        var sutaBase = clampNum(p.sutaBase, 0, 200000, 12000);
+        var wcPer100 = clampNum(p.wcPer100, 0, 100, 10);
+        var glPer100 = clampNum(p.glPer100, 0, 100, 2);
+        var ptoDays = clampNum(p.ptoDays, 0, 120, 15);
+        var unbillablePct = clampNum(p.unbillablePct, 0, 80, 20);
+        var companyOhPerHr = clampNum(p.companyOhPerHr, 0, 1000, 15);
+        var targetNetMarginPct = clampNum(p.targetNetMarginPct, 0, 85, 20);
+
+        var grossAnnual = baseWage * 2080;
+        var ssPortionPct = Math.min(ficaPct, 6.2);
+        var medPortionPct = Math.max(0, ficaPct - 6.2);
+        var fica = Math.min(grossAnnual, CONFIG.ssWageCap2026) * (ssPortionPct / 100) + grossAnnual * (medPortionPct / 100);
+        var futa = grossAnnual > 0 ? Math.min(futaAnnual, grossAnnual * 0.006) : 0;
+        var suta = Math.min(grossAnnual, sutaBase) * (sutaPct / 100);
+        var wc = (grossAnnual / 100) * wcPer100;
+        var gl = (grossAnnual / 100) * glPer100;
+
+        var grossAnnualCents = toCents(grossAnnual);
+        var ficaCents = toCents(fica);
+        var futaCents = toCents(futa);
+        var sutaCents = toCents(suta);
+        var wcCents = toCents(wc);
+        var glCents = toCents(gl);
+        var totalAnnualTechCents = grossAnnualCents + ficaCents + futaCents + sutaCents + wcCents + glCents;
+
+        var availableHrsYr = Math.max(1, 2080 - ptoDays * 8);
+        var billableHrsYr = Math.max(1, availableHrsYr * (1 - unbillablePct / 100));
+
+        var loadedCostExact = (totalAnnualTechCents / 100) / billableHrsYr;
+        var loadedCostCents = Math.round(totalAnnualTechCents / billableHrsYr);
+        var burdenPct = baseWage > 0 ? ((loadedCostExact / baseWage) - 1) * 100 : 0;
+
+        var companyOhCents = toCents(companyOhPerHr);
+        var breakEvenExact = loadedCostExact + companyOhPerHr;
+        var breakEvenRateCents = Math.round(breakEvenExact * 100);
+        var marginDivisor = 1 - (targetNetMarginPct / 100);
+        var targetBillRateCents = Math.round((breakEvenExact / marginDivisor) * 100);
+
+        return {
+          grossAnnualCents: grossAnnualCents,
+          ficaCents: ficaCents,
+          futaCents: futaCents,
+          sutaCents: sutaCents,
+          wcCents: wcCents,
+          glCents: glCents,
+          totalAnnualTechCents: totalAnnualTechCents,
+          availableHrsYr: availableHrsYr,
+          billableHrsYr: billableHrsYr,
+          loadedCostCents: loadedCostCents,
+          burdenPct: burdenPct,
+          companyOhCents: companyOhCents,
+          breakEvenRateCents: breakEvenRateCents,
+          targetBillRateCents: targetBillRateCents
+        };
+      }
+
+      function calcJobEstimate(params) {
+        var p = params || {};
+        var laborHours = clampNum(p.laborHours, 0, 100000, 14);
+        var laborRateCents = typeof p.laborRateCents === "number"
+          ? Math.max(0, Math.round(p.laborRateCents))
+          : toCents(clampNum(p.laborCostHr, 0, 10000, 82.28));
+        var difficulty = clampNum(p.difficulty, 0.5, 5, 1.0);
+        var tripFeeCents = typeof p.tripFeeCents === "number"
+          ? Math.max(0, Math.round(p.tripFeeCents))
+          : toCents(clampNum(p.tripFee, 0, 100000, 60));
+        var minChargeCents = typeof p.minChargeCents === "number"
+          ? Math.max(0, Math.round(p.minChargeCents))
+          : toCents(clampNum(p.minCharge, 0, 100000, 175));
+        var targetMarginPct = clampNum(p.targetMarginPct, 0, 85, 35);
+        var contingencyPct = clampNum(p.contingencyPct, 0, 50, 5);
+        var taxRatePct = clampNum(p.taxRatePct, 0, 25, 8.25);
+        var validTaxModes = ["lump_sum_absorbed", "materials_only", "materials_and_labor", "tax_exempt"];
+        var taxMode = validTaxModes.indexOf(p.taxMode) !== -1 ? p.taxMode : "lump_sum_absorbed";
+        var cardFeeEnabled = Boolean(p.cardFeeEnabled);
+
+        var rawMaterials = Array.isArray(p.materials) ? p.materials : DEFAULT_MATERIALS;
+        var materialRows = rawMaterials.map(function (m) {
+          var baseCostCents = toCents(clampNum(m && m.cost, 0, 10000000, 0));
+          var wastePct = clampNum(m && m.waste, 0, 100, 0);
+          var totalCostCents = Math.round(baseCostCents * (1 + wastePct / 100));
+          return {
+            name: String((m && m.name) || ""),
+            baseCostCents: baseCostCents,
+            wastePct: wastePct,
+            totalCostCents: totalCostCents
+          };
+        });
+
+        var laborCostCents = Math.round(laborHours * difficulty * laborRateCents);
+        var materialsCents = materialRows.reduce(function (sum, row) {
+          return sum + row.totalCostCents;
+        }, 0);
+        var supplierTaxCents = taxMode === "lump_sum_absorbed"
+          ? Math.round(materialsCents * (taxRatePct / 100))
+          : 0;
+
+        var directCostCents = laborCostCents + materialsCents + supplierTaxCents + tripFeeCents;
+        var contingencyCents = Math.round(directCostCents * (contingencyPct / 100));
+        var totalCostCents = directCostCents + contingencyCents;
+
+        var preTaxNetCents = totalCostCents > 0
+          ? Math.round(totalCostCents / (1 - targetMarginPct / 100))
+          : 0;
+        var minFloorApplied = false;
+        if (minChargeCents > 0 && preTaxNetCents < minChargeCents) {
+          preTaxNetCents = minChargeCents;
+          minFloorApplied = true;
+        }
+
+        var cardFeeCents = cardFeeEnabled && preTaxNetCents > 0
+          ? Math.round(preTaxNetCents * CONFIG.cardFeeRate) + CONFIG.cardFeeFlatCents
+          : 0;
+        var preTaxClientCents = preTaxNetCents + cardFeeCents;
+
+        // Proportional marked-up materials share for Separated Contracts
+        var materialsLoadedCents = Math.round(materialsCents * (1 + contingencyPct / 100));
+        var materialsSellCents = totalCostCents > 0
+          ? Math.round(preTaxClientCents * (materialsLoadedCents / totalCostCents))
+          : 0;
+        if (materialsSellCents < materialsCents) {
+          materialsSellCents = Math.min(preTaxClientCents, materialsCents);
+        }
+        var laborSellCents = preTaxClientCents - materialsSellCents;
+
+        var customerTaxCents = 0;
+        if (taxMode === "materials_only") {
+          customerTaxCents = Math.round(materialsSellCents * (taxRatePct / 100));
+        } else if (taxMode === "materials_and_labor") {
+          customerTaxCents = Math.round(preTaxClientCents * (taxRatePct / 100));
+        }
+
+        var grandTotalCents = preTaxClientCents + customerTaxCents;
+        var grossProfitCents = preTaxNetCents - totalCostCents;
+        var grossMarginPct = preTaxNetCents > 0 ? (grossProfitCents / preTaxNetCents) * 100 : 0;
+        var effectiveMarkupPct = totalCostCents > 0 ? (grossProfitCents / totalCostCents) * 100 : 0;
+        var equivalentMarkupPct = targetMarginPct < 100
+          ? (targetMarginPct / (100 - targetMarginPct)) * 100
+          : 0;
+
+        var wrongMarkupSellCents = Math.round(totalCostCents * (1 + targetMarginPct / 100));
+        var markupTrapSavedCents = minFloorApplied
+          ? 0
+          : Math.max(0, preTaxNetCents - wrongMarkupSellCents);
+        var markupTrapAnnualSavedCents = markupTrapSavedCents * CONFIG.annualJobsBenchmark;
+
+        return {
+          laborHours: laborHours,
+          difficulty: difficulty,
+          laborRateCents: laborRateCents,
+          laborCostCents: laborCostCents,
+          materialRows: materialRows,
+          materialsCents: materialsCents,
+          supplierTaxCents: supplierTaxCents,
+          tripFeeCents: tripFeeCents,
+          directCostCents: directCostCents,
+          contingencyPct: contingencyPct,
+          contingencyCents: contingencyCents,
+          totalCostCents: totalCostCents,
+          targetMarginPct: targetMarginPct,
+          preTaxNetCents: preTaxNetCents,
+          minChargeCents: minChargeCents,
+          minFloorApplied: minFloorApplied,
+          cardFeeEnabled: cardFeeEnabled,
+          cardFeeCents: cardFeeCents,
+          preTaxClientCents: preTaxClientCents,
+          materialsLoadedCents: materialsLoadedCents,
+          materialsSellCents: materialsSellCents,
+          laborSellCents: laborSellCents,
+          taxMode: taxMode,
+          taxRatePct: taxRatePct,
+          customerTaxCents: customerTaxCents,
+          grandTotalCents: grandTotalCents,
+          grossProfitCents: grossProfitCents,
+          grossMarginPct: grossMarginPct,
+          effectiveMarkupPct: effectiveMarkupPct,
+          equivalentMarkupPct: equivalentMarkupPct,
+          wrongMarkupSellCents: wrongMarkupSellCents,
+          markupTrapSavedCents: markupTrapSavedCents,
+          markupTrapAnnualSavedCents: markupTrapAnnualSavedCents,
+          nahbBenchmark: getNahbBenchmark(grossMarginPct)
+        };
+      }
+
+      function calcChangeOrder(baseline, params) {
+        var base = baseline || calcJobEstimate();
+        var p = params || {};
+        var extraHours = clampNum(p.extraHours, 0, 10000, 4);
+        var extraMatCost = clampNum(p.extraMatCost, 0, 10000000, 185);
+        var extraWastePct = clampNum(p.extraWastePct, 0, 100, 10);
+        var coTargetMarginPct = clampNum(p.coTargetMarginPct, 1, 85, 40);
+        var delayDays = clampNum(p.delayDays, 0, 365, 1);
+
+        var coLaborCents = Math.round(extraHours * base.laborRateCents);
+        var coMatCents = Math.round(toCents(extraMatCost) * (1 + extraWastePct / 100));
+        var coSupplierTaxCents = base.taxMode === "lump_sum_absorbed"
+          ? Math.round(coMatCents * (base.taxRatePct / 100))
+          : 0;
+        var coDirectCents = coLaborCents + coMatCents + coSupplierTaxCents;
+        var coContCents = Math.round(coDirectCents * (base.contingencyPct / 100));
+        var coTotalCostCents = coDirectCents + coContCents;
+
+        // If eaten free (Scope Creep)
+        var freeTotalCostCents = base.totalCostCents + coTotalCostCents;
+        var freeProfitCents = base.preTaxNetCents - freeTotalCostCents;
+        var freeMarginPct = base.preTaxNetCents > 0
+          ? (freeProfitCents / base.preTaxNetCents) * 100
+          : 0;
+
+        // With Signed Change Order
+        var coPreTaxNetCents = coTotalCostCents > 0
+          ? Math.round(coTotalCostCents / (1 - coTargetMarginPct / 100))
+          : 0;
+        var coCardFeeCents = base.cardFeeEnabled && coPreTaxNetCents > 0
+          ? Math.round(coPreTaxNetCents * CONFIG.cardFeeRate) + CONFIG.cardFeeFlatCents
+          : 0;
+        var coPreTaxClientCents = coPreTaxNetCents + coCardFeeCents;
+
+        var coMatLoadedCents = Math.round(coMatCents * (1 + base.contingencyPct / 100));
+        var coMatSellCents = coTotalCostCents > 0
+          ? Math.round(coPreTaxClientCents * (coMatLoadedCents / coTotalCostCents))
+          : 0;
+        if (coMatSellCents < coMatCents) {
+          coMatSellCents = Math.min(coPreTaxClientCents, coMatCents);
+        }
+        var coLaborSellCents = coPreTaxClientCents - coMatSellCents;
+
+        var coCustomerTaxCents = 0;
+        if (base.taxMode === "materials_only") {
+          coCustomerTaxCents = Math.round(coMatSellCents * (base.taxRatePct / 100));
+        } else if (base.taxMode === "materials_and_labor") {
+          coCustomerTaxCents = Math.round(coPreTaxClientCents * (base.taxRatePct / 100));
+        }
+
+        var coClientPriceCents = coPreTaxClientCents + coCustomerTaxCents;
+        var revisedTotalCents = base.grandTotalCents + coClientPriceCents;
+        var revisedPreTaxCents = base.preTaxNetCents + coPreTaxNetCents;
+        var revisedProfitCents = revisedPreTaxCents - freeTotalCostCents;
+        var protectedMarginPct = revisedPreTaxCents > 0
+          ? (revisedProfitCents / revisedPreTaxCents) * 100
+          : 0;
+
+        return {
+          extraHours: extraHours,
+          extraMatCost: extraMatCost,
+          extraWastePct: extraWastePct,
+          coTargetMarginPct: coTargetMarginPct,
+          delayDays: delayDays,
+          coLaborCents: coLaborCents,
+          coMatCents: coMatCents,
+          coSupplierTaxCents: coSupplierTaxCents,
+          coDirectCents: coDirectCents,
+          coContCents: coContCents,
+          coTotalCostCents: coTotalCostCents,
+          freeTotalCostCents: freeTotalCostCents,
+          freeProfitCents: freeProfitCents,
+          freeMarginPct: freeMarginPct,
+          coPreTaxNetCents: coPreTaxNetCents,
+          coCardFeeCents: coCardFeeCents,
+          coPreTaxClientCents: coPreTaxClientCents,
+          coMatSellCents: coMatSellCents,
+          coLaborSellCents: coLaborSellCents,
+          coCustomerTaxCents: coCustomerTaxCents,
+          coClientPriceCents: coClientPriceCents,
+          revisedTotalCents: revisedTotalCents,
+          revisedPreTaxCents: revisedPreTaxCents,
+          revisedProfitCents: revisedProfitCents,
+          protectedMarginPct: protectedMarginPct
+        };
+      }
+
+      var engine = {
+        CONFIG: CONFIG,
+        DEFAULT_MATERIALS: DEFAULT_MATERIALS,
+        toCents: toCents,
+        formatUSD: formatUSD,
+        getNahbBenchmark: getNahbBenchmark,
+        calcSoloRate: calcSoloRate,
+        calcW2Rate: calcW2Rate,
+        calcJobEstimate: calcJobEstimate,
+        calcChangeOrder: calcChangeOrder
+      };
+
+      root.TradeProfitEngine = engine;
+    })(typeof window !== "undefined" ? window : globalThis);
+  </script>
+
+  <!-- UI CONTROLLER, PERSISTENCE, PRINT ENGINE, CSV/JSON EXPORT & ACCESSIBILITY -->
+  <script id="tradeprofit-app">
+    (function () {
+      "use strict";
+      if (typeof document === "undefined" || typeof window === "undefined") return;
+
+      var Engine = window.TradeProfitEngine;
+      var CONFIG = Engine.CONFIG;
+      var fmt = Engine.formatUSD;
+      var toCents = Engine.toCents;
+
+      var WASTE_OPTIONS = [
+        { v: 0, l: "0% — Fixtures / Units" },
+        { v: 5, l: "5% — Lumber / Drywall" },
+        { v: 10, l: "10% — Straight Tile / LVP" },
+        { v: 12, l: "12% — Tile / Trim / Paint" },
+        { v: 15, l: "15% — Grout / Trim / Shingles" },
+        { v: 18, l: "18% — Diagonal Tile" },
+        { v: 20, l: "20% — Complex / Herringbone" }
+      ];
+
+      var FIELD_IDS = [
+        "soloAnnualPay", "soloSeTaxPct", "soloOverhead", "soloWorkWeeks",
+        "soloTotalHrsWk", "soloBillableHrsWk", "soloTargetMargin",
+        "w2BaseWage", "w2FicaPct", "w2FutaAnnual", "w2SutaPct", "w2SutaBase",
+        "w2WcPer100", "w2GlPer100", "w2PtoDays", "w2UnbillablePct",
+        "w2CompanyOhPerHr", "w2TargetMargin",
+        "bizName", "bizContact", "proposalNumber", "validDays",
+        "clientName", "jobTitle", "jobScope",
+        "jobLaborHours", "jobLaborCostHr", "jobDifficulty", "jobTripFee",
+        "jobMinCharge", "jobTargetMargin", "jobContingency", "jobTaxMode", "jobTaxRate",
+        "coDesc", "coHours", "coMatCost", "coMatWaste", "coTargetMargin", "coDelayDays"
+      ];
+
+      var SAMPLE_FIELDS = {
+        soloAnnualPay: "75000",
+        soloSeTaxPct: "7.65",
+        soloOverhead: "18000",
+        soloWorkWeeks: "48",
+        soloTotalHrsWk: "45",
+        soloBillableHrsWk: "25",
+        soloTargetMargin: "20",
+        w2BaseWage: "30",
+        w2FicaPct: "7.65",
+        w2FutaAnnual: "42",
+        w2SutaPct: "3.0",
+        w2SutaBase: "12000",
+        w2WcPer100: "10",
+        w2GlPer100: "2",
+        w2PtoDays: "15",
+        w2UnbillablePct: "20",
+        w2CompanyOhPerHr: "15",
+        w2TargetMargin: "20",
+        bizName: "Summit Home Repair LLC",
+        bizContact: "(512) 555-0194 • Austin, TX",
+        proposalNumber: "EST-2026-104",
+        validDays: "30",
+        clientName: "Sarah Jenkins — 412 Cedar Ridge Ln",
+        jobTitle: "Primary Bath Vanity & Porcelain Tile Refresh",
+        jobScope: 'Remove existing vanity and floor tile; prep subfloor, install client-approved porcelain floor tile and grout, set new 36" vanity and faucet, reconnect drain and supply lines, and haul away job debris. Excludes unforeseen subfloor rot, hidden plumbing/electrical code upgrades, or permit fees.',
+        jobLaborHours: "14",
+        jobLaborCostHr: "82.28",
+        jobDifficulty: "1.00",
+        jobTripFee: "60",
+        jobMinCharge: "175",
+        jobTargetMargin: "35",
+        jobContingency: "5",
+        jobTaxMode: "lump_sum_absorbed",
+        jobTaxRate: "8.25",
+        coDesc: "Replace water-damaged subfloor & sister 2x8 joist behind vanity",
+        coHours: "4",
+        coMatCost: "185",
+        coMatWaste: "10",
+        coTargetMargin: "40",
+        coDelayDays: "1"
+      };
+
+      var state = {
+        activeTab: "shoprate",
+        rateMode: "solo",
+        materials: cloneDefaultMaterials(),
+        nextMatId: 4,
+        logoDataUrl: "",
+        coScriptCustom: false,
+        iosBannerDismissed: false,
+        lastSavedAt: ""
+      };
+
+      var latestRate = null;
+      var latestEstimate = null;
+      var latestCo = null;
+      var activePrintMode = "proposal";
+      var persistenceGranted = null;
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function cloneDefaultMaterials() {
+        return Engine.DEFAULT_MATERIALS.map(function (m) {
+          return { id: m.id, name: m.name, cost: m.cost, waste: m.waste };
+        });
+      }
+
+      function numVal(id) {
+        var node = el(id);
+        return Math.max(0, parseFloat(node ? node.value : 0) || 0);
+      }
+
+      /* =====================================================================
+         TOAST NOTIFICATIONS & ACCESSIBLE ANNOUNCEMENTS
+         ===================================================================== */
+      function showToast(message, type) {
+        var region = el("toastRegion");
+        var announcer = el("toastLiveAnnouncer");
+        if (!region) return;
+
+        // Avoid obscuring behind an open modal dialog
+        var openModal = document.querySelector("dialog[open]");
+        if (openModal) {
+          openModal.addEventListener("close", function onModalClose() {
+            openModal.removeEventListener("close", onModalClose);
+            showToast(message, type);
+          });
+          return;
+        }
+
+        // Keep toast stack lean (max 3 visible)
+        while (region.children.length >= 3) {
+          region.removeChild(region.firstElementChild);
+        }
+
+        var item = document.createElement("div");
+        item.className = "toast-item" + (type === "error" ? " toast-error" : type === "success" ? " toast-success" : "");
+
+        var textSpan = document.createElement("span");
+        textSpan.textContent = message;
+
+        var closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "toast-dismiss";
+        closeBtn.setAttribute("aria-label", "Dismiss notification");
+        closeBtn.textContent = "\u00D7";
+
+        var timerId = null;
+        var removeToast = function () {
+          if (timerId) clearTimeout(timerId);
+          if (item.parentNode) item.parentNode.removeChild(item);
+        };
+
+        var startTimer = function () {
+          if (timerId) clearTimeout(timerId);
+          timerId = setTimeout(function () {
+            if (!item.contains(document.activeElement)) {
+              removeToast();
+            }
+          }, 3400);
+        };
+
+        closeBtn.addEventListener("click", removeToast);
+        item.addEventListener("mouseenter", function () { if (timerId) clearTimeout(timerId); });
+        item.addEventListener("mouseleave", startTimer);
+        item.addEventListener("focusin", function () { if (timerId) clearTimeout(timerId); });
+        item.addEventListener("focusout", startTimer);
+
+        item.appendChild(textSpan);
+        item.appendChild(closeBtn);
+        region.appendChild(item);
+        startTimer();
+
+        if (typeof document.ariaNotify === "function") {
+          try { document.ariaNotify(message); } catch (e) { /* ignore */ }
+        } else if (announcer) {
+          announcer.textContent = "";
+          setTimeout(function () { announcer.textContent = message; }, 40);
+        }
+      }
+
+      /* =====================================================================
+         ACCESSIBLE POST-INTERACTION VALIDATION (MODERN WEB GUIDANCE)
+         ===================================================================== */
+      function initAccessibleValidation() {
+        var supportsUserInvalid = typeof CSS !== "undefined" && CSS.supports && CSS.supports("selector(:user-invalid)");
+        var dirtyState = new WeakMap();
+        var flagged = new WeakSet();
+        var announced = new WeakSet();
+        var announceTimer = null;
+        var announcer = el("formErrorAnnouncer");
+
+        function linkError(input, shown) {
+          var errorId = input.dataset ? input.dataset.error : "";
+          if (!errorId) return;
+          var ids = (input.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) {
+            return id && id !== errorId;
+          });
+          if (shown) ids.push(errorId);
+          if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
+          else input.removeAttribute("aria-describedby");
+        }
+
+        function announceFieldError(input) {
+          if (!announcer || !input.dataset || !input.dataset.error) return;
+          var errEl = el(input.dataset.error);
+          if (!errEl) return;
+          var labelText = input.labels && input.labels[0] ? input.labels[0].textContent.trim() + ": " : "";
+          clearTimeout(announceTimer);
+          announcer.textContent = "";
+          announceTimer = setTimeout(function () {
+            announcer.textContent = labelText + errEl.textContent.trim();
+          }, 350);
+        }
+
+        function syncControl(input, shouldAnnounce) {
+          if (!input || !input.matches || !input.matches("input, select, textarea")) return;
+          var isInvalid = false;
+          if (supportsUserInvalid) {
+            isInvalid = input.matches(":user-invalid");
+          } else {
+            var ds = dirtyState.get(input);
+            isInvalid = Boolean(ds && ds.hasInteracted && ds.hasBlurred && !input.validity.valid);
+            input.classList.toggle("user-invalid-fallback", isInvalid);
+          }
+
+          if (isInvalid) {
+            if (shouldAnnounce && !announced.has(input)) {
+              announceFieldError(input);
+              announced.add(input);
+            }
+            input.setAttribute("aria-invalid", "true");
+            linkError(input, true);
+            flagged.add(input);
+          } else if (flagged.has(input) || input.getAttribute("aria-invalid") !== "true") {
+            input.setAttribute("aria-invalid", "false");
+            linkError(input, false);
+            flagged.delete(input);
+            announced.delete(input);
+          }
+        }
+
+        document.querySelectorAll("input, select, textarea").forEach(function (ctrl) {
+          ctrl.setAttribute("aria-invalid", "false");
+        });
+
+        document.addEventListener("blur", function (e) {
+          var t = e.target;
+          if (!t || !t.matches || !t.matches("input, select, textarea")) return;
+          var ds = dirtyState.get(t) || { hasInteracted: false, hasBlurred: false };
+          ds.hasBlurred = true;
+          dirtyState.set(t, ds);
+          syncControl(t, true);
+        }, true);
+
+        document.addEventListener("input", function (e) {
+          var t = e.target;
+          if (!t || !t.matches || !t.matches("input, select, textarea")) return;
+          var ds = dirtyState.get(t) || { hasInteracted: false, hasBlurred: false };
+          ds.hasInteracted = true;
+          dirtyState.set(t, ds);
+          syncControl(t, false);
+        });
+
+        document.addEventListener("change", function (e) {
+          var t = e.target;
+          if (!t || !t.matches || !t.matches("input, select, textarea")) return;
+          var ds = dirtyState.get(t) || { hasInteracted: false, hasBlurred: false };
+          ds.hasInteracted = true;
+          ds.hasBlurred = true;
+          dirtyState.set(t, ds);
+          syncControl(t, true);
+        }, true);
+      }
+
+      /* =====================================================================
+         NATIVE <dialog> LIGHT-DISMISS FALLBACK FOR SAFARI
+         ===================================================================== */
+      function initDialogEnhancements() {
+        if (!("closedBy" in HTMLDialogElement.prototype)) {
+          var isOutside = function (e, dialog) {
+            var r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          document.querySelectorAll('dialog[closedby="any"]').forEach(function (dialog) {
+            var pressedOutside = false;
+            dialog.addEventListener("pointerdown", function (e) {
+              pressedOutside = isOutside(e, dialog);
+            });
+            dialog.addEventListener("pointerup", function (e) {
+              if (pressedOutside && isOutside(e, dialog)) {
+                dialog.close();
+              }
+              pressedOutside = false;
+            });
+          });
+        }
+      }
+
+      /* =====================================================================
+         RESPONSIVE TOPBAR + POPOVER MENU (MODERN WEB GUIDANCE NAVBAR)
+         ===================================================================== */
+      var closeTopbarMenu = function () {};
+
+      function initResponsiveTopbar() {
+        var header = el("appTopbar");
+        var inner = header ? header.querySelector(".topbar-inner") : null;
+        var menuBtn = el("btnTopMenu");
+        var menu = el("topbarActionsMenu");
+        if (!header || !inner || !menuBtn || !menu) return;
+
+        var supportsPopover = Object.hasOwn
+          ? Object.hasOwn(HTMLElement.prototype, "popover")
+          : ("popover" in HTMLElement.prototype);
+        var lastCollapsedWidth = 0;
+        var lastWideWidth = -1;
+        var lastWideMenuWidth = -1;
+
+        function isMenuOpen() {
+          if (supportsPopover) {
+            try { return menu.matches(":popover-open"); } catch (e) { return false; }
+          }
+          return menu.classList.contains("popover-fallback-open");
+        }
+
+        function closeMenu() {
+          if (header.classList.contains("is-wide")) return;
+          if (supportsPopover) {
+            if (isMenuOpen() && typeof menu.hidePopover === "function") {
+              try { menu.hidePopover(); } catch (e) { /* ignore */ }
+            }
+          } else {
+            menu.classList.remove("popover-fallback-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        }
+
+        function openMenu() {
+          if (header.classList.contains("is-wide")) return;
+          if (supportsPopover) {
+            if (!isMenuOpen() && typeof menu.showPopover === "function") {
+              try { menu.showPopover(); } catch (e) { /* ignore */ }
+            }
+          } else {
+            menu.classList.add("popover-fallback-open");
+            menuBtn.setAttribute("aria-expanded", "true");
+          }
+        }
+
+        closeTopbarMenu = closeMenu;
+
+        function syncTopbarLayout(forceMeasure) {
+          var currentlyWide = header.classList.contains("is-wide");
+          var currentWidth = header.clientWidth;
+
+          if (!forceMeasure) {
+            if (!currentlyWide && currentWidth <= lastCollapsedWidth) {
+              return;
+            }
+            if (currentlyWide && currentWidth === lastWideWidth && menu.scrollWidth === lastWideMenuWidth) {
+              return;
+            }
+          }
+
+          var wasOpen = !currentlyWide && isMenuOpen();
+
+          header.classList.add("is-measuring");
+          if (supportsPopover) {
+            menu.removeAttribute("popover");
+          } else {
+            menu.classList.remove("popover-fallback-open");
+          }
+          header.classList.add("is-wide");
+
+          var fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+
+          if (fitsInline) {
+            header.classList.add("is-wide");
+            menuBtn.setAttribute("aria-expanded", "false");
+            lastCollapsedWidth = 0;
+            lastWideWidth = currentWidth;
+            lastWideMenuWidth = menu.scrollWidth;
+          } else {
+            header.classList.remove("is-wide");
+            lastCollapsedWidth = currentWidth;
+            lastWideWidth = -1;
+            lastWideMenuWidth = -1;
+            if (supportsPopover) {
+              menu.setAttribute("popover", "auto");
+            }
+            if (wasOpen) {
+              openMenu();
+            } else {
+              menuBtn.setAttribute("aria-expanded", "false");
+            }
+          }
+
+          requestAnimationFrame(function () {
+            header.classList.remove("is-measuring");
+          });
+        }
+
+        if (supportsPopover) {
+          menu.addEventListener("toggle", function (e) {
+            menuBtn.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
+          });
+        } else {
+          menu.removeAttribute("popover");
+          menuBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (isMenuOpen()) closeMenu();
+            else openMenu();
+          });
+          document.addEventListener("click", function (e) {
+            if (isMenuOpen() && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+              closeMenu();
+            }
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && isMenuOpen()) {
+              closeMenu();
+              menuBtn.focus();
+            }
+          });
+        }
+
+        // Capture-phase auto-close on menu so popover closes BEFORE modal/download button handlers run
+        menu.addEventListener("click", function (e) {
+          if (e.target && e.target.closest && e.target.closest("button")) {
+            closeMenu();
+          }
+        }, true);
+
+        if (typeof ResizeObserver === "function") {
+          var ro = new ResizeObserver(function () {
+            syncTopbarLayout(false);
+          });
+          ro.observe(header);
+          ro.observe(menu);
+        } else {
+          window.addEventListener("resize", function () {
+            syncTopbarLayout(false);
+          });
+        }
+
+        syncTopbarLayout(true);
+      }
+
+      /* =====================================================================
+         ARIA TABLIST WITH KEYBOARD NAVIGATION & VISUAL SCROLL AFFORDANCES
+         ===================================================================== */
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn[role="tab"]'));
+      var tabDots = Array.prototype.slice.call(document.querySelectorAll(".tab-dot[data-dot-tab]"));
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+
+      function updateTabDots(preferredTabName) {
+        var list = el("mainTablist");
+        var activeName = preferredTabName || state.activeTab;
+
+        if (!preferredTabName && list && list.scrollWidth > list.clientWidth + 2) {
+          var maxLeft = Math.max(1, list.scrollWidth - list.clientWidth);
+          var sl = list.scrollLeft;
+          var selectedBtn = tabButtons.find(function (b) { return b.dataset.tab === state.activeTab; });
+          var selectedVisible = false;
+          if (selectedBtn) {
+            var leftEdge = selectedBtn.offsetLeft;
+            var rightEdge = leftEdge + selectedBtn.offsetWidth;
+            selectedVisible = leftEdge >= sl - 6 && rightEdge <= sl + list.clientWidth + 6;
+          }
+          if (!selectedVisible) {
+            if (sl <= 2) {
+              activeName = tabButtons[0].dataset.tab;
+            } else if (sl >= maxLeft - 2) {
+              activeName = tabButtons[tabButtons.length - 1].dataset.tab;
+            } else {
+              var viewportCenter = sl + list.clientWidth / 2;
+              var closestTab = tabButtons[0];
+              var minDist = Infinity;
+              tabButtons.forEach(function (b) {
+                var c = b.offsetLeft + b.offsetWidth / 2;
+                var d = Math.abs(c - viewportCenter);
+                if (d < minDist) {
+                  minDist = d;
+                  closestTab = b;
+                }
+              });
+              activeName = closestTab.dataset.tab;
+            }
+          }
+        }
+
+        tabDots.forEach(function (dot) {
+          dot.classList.toggle("is-active", dot.dataset.dotTab === activeName);
+        });
+      }
+
+      function syncTabScrollAffordances() {
+        var bar = el("tabsBar");
+        var list = el("mainTablist");
+        if (!bar || !list) return;
+
+        var hasOverflow = list.scrollWidth > list.clientWidth + 2;
+        var moreStart = hasOverflow && list.scrollLeft > 2;
+        var moreEnd = hasOverflow && (list.scrollLeft + list.clientWidth < list.scrollWidth - 2);
+
+        bar.classList.toggle("is-overflowing", hasOverflow);
+        bar.classList.toggle("more-start", moreStart);
+        bar.classList.toggle("more-end", moreEnd);
+        bar.dataset.scrollLeft = moreStart ? "true" : "false";
+        bar.dataset.scrollRight = moreEnd ? "true" : "false";
+
+        list.classList.toggle("more-start", moreStart);
+        list.classList.toggle("more-end", moreEnd);
+        list.dataset.scrollLeft = moreStart ? "true" : "false";
+        list.dataset.scrollRight = moreEnd ? "true" : "false";
+
+        updateTabDots();
+      }
+
+      function scrollTabIntoViewHorizontal(tabBtn, smooth) {
+        var list = el("mainTablist");
+        if (!list || !tabBtn) return;
+        if (list.scrollWidth <= list.clientWidth + 2) return;
+
+        var targetLeft = tabBtn.offsetLeft - (list.clientWidth - tabBtn.offsetWidth) / 2;
+        var maxLeft = Math.max(0, list.scrollWidth - list.clientWidth);
+        var clamped = Math.max(0, Math.min(maxLeft, targetLeft));
+
+        if (typeof list.scrollTo === "function") {
+          list.scrollTo({
+            left: clamped,
+            behavior: smooth && !prefersReducedMotion() ? "smooth" : "auto"
+          });
+        } else {
+          list.scrollLeft = clamped;
+        }
+        syncTabScrollAffordances();
+      }
+
+      function initTablistScrollAffordances() {
+        var list = el("mainTablist");
+        if (!list) return;
+
+        if (typeof IntersectionObserver === "function" && tabButtons.length >= 2) {
+          var firstTab = tabButtons[0];
+          var lastTab = tabButtons[tabButtons.length - 1];
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              var bar = el("tabsBar");
+              if (!bar) return;
+              var clipped = entry.intersectionRatio < 1;
+              if (entry.target === firstTab) {
+                list.classList.toggle("more-start", clipped);
+                bar.classList.toggle("more-start", clipped);
+              } else if (entry.target === lastTab) {
+                list.classList.toggle("more-end", clipped);
+                bar.classList.toggle("more-end", clipped);
+              }
+            });
+            syncTabScrollAffordances();
+          }, { root: list, threshold: 1, rootMargin: "1px" });
+
+          io.observe(firstTab);
+          io.observe(lastTab);
+        }
+
+        list.addEventListener("scroll", syncTabScrollAffordances, { passive: true });
+
+        if (typeof ResizeObserver === "function") {
+          var tabRo = new ResizeObserver(syncTabScrollAffordances);
+          tabRo.observe(list);
+        } else {
+          window.addEventListener("resize", syncTabScrollAffordances);
+        }
+
+        syncTabScrollAffordances();
+      }
+
+      function switchTab(tabName, moveFocus) {
+        var validTabs = ["shoprate", "estimator", "changeorder"];
+        if (validTabs.indexOf(tabName) === -1) tabName = "shoprate";
+        state.activeTab = tabName;
+
+        var activeBtn = null;
+        tabButtons.forEach(function (btn) {
+          var selected = btn.dataset.tab === tabName;
+          btn.setAttribute("aria-selected", selected ? "true" : "false");
+          btn.tabIndex = selected ? 0 : -1;
+          if (selected) {
+            activeBtn = btn;
+            if (moveFocus) btn.focus();
+          }
+        });
+
+        validTabs.forEach(function (name) {
+          var panel = el("panel-" + name);
+          if (panel) panel.hidden = name !== tabName;
+        });
+
+        if (activeBtn) {
+          scrollTabIntoViewHorizontal(activeBtn, Boolean(moveFocus || document.readyState === "complete"));
+        }
+        updateTabDots(tabName);
+        saveState();
+      }
+
+      tabButtons.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.dataset.tab, false);
+        });
+        btn.addEventListener("keydown", function (e) {
+          var nextIdx = -1;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = tabButtons.length - 1;
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            switchTab(tabButtons[nextIdx].dataset.tab, true);
+          }
+        });
+      });
+
+      /* =====================================================================
+         RATE MODE TOGGLE (SOLO vs W-2)
+         ===================================================================== */
+      function syncRateModeUI() {
+        var isSolo = state.rateMode === "solo";
+        el("modeSolo").setAttribute("aria-pressed", isSolo ? "true" : "false");
+        el("modeW2").setAttribute("aria-pressed", isSolo ? "false" : "true");
+        el("soloInputs").classList.toggle("hidden", !isSolo);
+        el("w2Inputs").classList.toggle("hidden", isSolo);
+      }
+
+      el("modeSolo").addEventListener("click", function () {
+        state.rateMode = "solo";
+        syncRateModeUI();
+        recalc();
+      });
+
+      el("modeW2").addEventListener("click", function () {
+        state.rateMode = "w2";
+        syncRateModeUI();
+        recalc();
+      });
+
+      el("chipSe765").addEventListener("click", function () {
+        el("soloSeTaxPct").value = "7.65";
+        recalc();
+        showToast("SE Tax Reserve set to 7.65% (employer-equivalent half)", "success");
+      });
+
+      el("chipSe1413").addEventListener("click", function () {
+        el("soloSeTaxPct").value = "14.13";
+        recalc();
+        showToast("SE Tax Reserve set to 14.13% (full effective SE tax)", "success");
+      });
+
+      /* =====================================================================
+         DYNAMIC MATERIALS LIST
+         ===================================================================== */
+      function renderMaterials() {
+        var container = el("materialsList");
+        container.textContent = "";
+
+        if (!state.materials.length) {
+          var empty = document.createElement("div");
+          empty.className = "callout callout-info";
+          empty.style.marginTop = "0";
+          empty.textContent = "No material items added yet. Click '+ Add Material' to include job supplies and waste factors.";
+          container.appendChild(empty);
+          return;
+        }
+
+        state.materials.forEach(function (mat, index) {
+          var row = document.createElement("div");
+          row.className = "mat-row";
+
+          var nameInput = document.createElement("input");
+          nameInput.type = "text";
+          nameInput.className = "mat-name-input";
+          nameInput.value = mat.name;
+          nameInput.placeholder = "Material description";
+          nameInput.setAttribute("aria-label", "Material " + (index + 1) + " description");
+
+          var costInput = document.createElement("input");
+          costInput.type = "number";
+          costInput.inputMode = "decimal";
+          costInput.min = "0";
+          costInput.step = "1";
+          costInput.value = String(mat.cost);
+          costInput.setAttribute("aria-label", "Material " + (index + 1) + " base cost in dollars");
+
+          var wasteSelect = document.createElement("select");
+          wasteSelect.setAttribute("aria-label", "Material " + (index + 1) + " waste percentage");
+          WASTE_OPTIONS.forEach(function (opt) {
+            var o = document.createElement("option");
+            o.value = String(opt.v);
+            o.textContent = opt.l;
+            if (Number(mat.waste) === opt.v) o.selected = true;
+            wasteSelect.appendChild(o);
+          });
+
+          var totalCell = document.createElement("div");
+          totalCell.className = "mat-total-cell";
+          totalCell.textContent = fmt(Math.round(toCents(mat.cost) * (1 + (Number(mat.waste) || 0) / 100)));
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger-ghost";
+          delBtn.setAttribute("aria-label", "Remove " + (mat.name || "material item " + (index + 1)));
+          delBtn.textContent = "\u00D7";
+
+          nameInput.addEventListener("input", function () {
+            mat.name = nameInput.value;
+            delBtn.setAttribute("aria-label", "Remove " + (mat.name || "material item " + (index + 1)));
+            saveState();
+            updatePrintDocument(activePrintMode);
+          });
+
+          costInput.addEventListener("input", function () {
+            mat.cost = Math.max(0, parseFloat(costInput.value) || 0);
+            totalCell.textContent = fmt(Math.round(toCents(mat.cost) * (1 + (Number(mat.waste) || 0) / 100)));
+            recalc();
+          });
+
+          wasteSelect.addEventListener("change", function () {
+            mat.waste = parseFloat(wasteSelect.value) || 0;
+            totalCell.textContent = fmt(Math.round(toCents(mat.cost) * (1 + mat.waste / 100)));
+            recalc();
+          });
+
+          delBtn.addEventListener("click", function () {
+            state.materials = state.materials.filter(function (x) { return x.id !== mat.id; });
+            renderMaterials();
+            recalc();
+          });
+
+          row.appendChild(nameInput);
+          row.appendChild(costInput);
+          row.appendChild(wasteSelect);
+          row.appendChild(totalCell);
+          row.appendChild(delBtn);
+          container.appendChild(row);
+        });
+      }
+
+      el("btnAddMaterial").addEventListener("click", function () {
+        state.materials.push({
+          id: state.nextMatId++,
+          name: "Job Supplies / Fasteners",
+          cost: 50,
+          waste: 10
+        });
+        renderMaterials();
+        recalc();
+      });
+
+      /* =====================================================================
+         LOGO UPLOAD (CLIENT-SIDE CANVAS RESIZE FOR COMPACT LOCALSTORAGE)
+         ===================================================================== */
+      function syncLogoUI() {
+        var preview = el("logoPreview");
+        var removeBtn = el("btnRemoveLogo");
+        var statusText = el("logoStatusText");
+        if (state.logoDataUrl) {
+          preview.src = state.logoDataUrl;
+          preview.classList.remove("hidden");
+          removeBtn.classList.remove("hidden");
+          statusText.textContent = "Logo active — appears automatically on printed proposals & change orders.";
+        } else {
+          preview.removeAttribute("src");
+          preview.classList.add("hidden");
+          removeBtn.classList.add("hidden");
+          statusText.textContent = "Stored locally on your device only. PNG, JPG, WebP, or SVG.";
+        }
+      }
+
+      el("btnUploadLogo").addEventListener("click", function () {
+        el("logoFileInput").click();
+      });
+
+      el("btnRemoveLogo").addEventListener("click", function () {
+        state.logoDataUrl = "";
+        el("logoFileInput").value = "";
+        syncLogoUI();
+        saveState();
+        updatePrintDocument(activePrintMode);
+        showToast("Logo removed");
+      });
+
+      el("logoFileInput").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type || !file.type.startsWith("image/")) {
+          showToast("Please select a PNG, JPG, WebP, or SVG image.", "error");
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var rawDataUrl = String(reader.result || "");
+          if (file.type === "image/svg+xml" && rawDataUrl.length < 40000) {
+            state.logoDataUrl = rawDataUrl;
+            syncLogoUI();
+            saveState();
+            updatePrintDocument(activePrintMode);
+            showToast("Logo uploaded", "success");
+            return;
+          }
+          var img = new Image();
+          img.onload = function () {
+            var maxW = 320;
+            var maxH = 110;
+            var scale = Math.min(1, maxW / (img.width || maxW), maxH / (img.height || maxH));
+            var w = Math.max(1, Math.round((img.width || maxW) * scale));
+            var h = Math.max(1, Math.round((img.height || maxH) * scale));
+            var canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext("2d");
+            if (ctx) {
+              ctx.clearRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              state.logoDataUrl = canvas.toDataURL("image/png");
+            } else {
+              state.logoDataUrl = rawDataUrl;
+            }
+            syncLogoUI();
+            saveState();
+            updatePrintDocument(activePrintMode);
+            showToast("Logo uploaded & optimized for PDF print", "success");
+          };
+          img.onerror = function () {
+            showToast("Could not read that image file.", "error");
+          };
+          img.src = rawDataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      /* =====================================================================
+         CORE RECALCULATION & UI RENDERING
+         ===================================================================== */
+      function buildChangeOrderScript(coRes, baseRes) {
+        var client = (el("clientName").value || "there").split("—")[0].split("-")[0].trim() || "there";
+        var project = el("jobTitle").value.trim() || "your project";
+        var desc = el("coDesc").value.trim() || "additional work outside original scope";
+        var delay = coRes.delayDays;
+        var delayLine = delay > 0
+          ? "• Schedule Impact: +" + delay + " business " + (delay === 1 ? "day" : "days")
+          : "• Schedule Impact: No delay to target completion";
+
+        return [
+          "Hi " + client + ", quick update on " + project + ":",
+          "",
+          "While on site today, we uncovered an item outside our original written scope:",
+          desc,
+          "",
+          "• Change Order Cost: " + fmt(coRes.coClientPriceCents),
+          "• Revised Project Total: " + fmt(coRes.revisedTotalCents),
+          delayLine,
+          "",
+          'Please reply "APPROVED" to authorize this Change Order before we proceed with the additional work. Thank you!'
+        ].join("\n");
+      }
+
+      function recalc() {
+        // 1. Shop Rate (Tab 1)
+        if (state.rateMode === "solo") {
+          var soloParams = {
+            annualPay: numVal("soloAnnualPay"),
+            seTaxPct: numVal("soloSeTaxPct"),
+            annualOverhead: numVal("soloOverhead"),
+            workWeeks: numVal("soloWorkWeeks"),
+            totalHrsWk: numVal("soloTotalHrsWk"),
+            billableHrsWk: numVal("soloBillableHrsWk"),
+            targetNetMarginPct: numVal("soloTargetMargin")
+          };
+          latestRate = Engine.calcSoloRate(soloParams);
+
+          var sePct = soloParams.seTaxPct;
+          el("seTaxModeNote").textContent = Math.abs(sePct - 14.13) < 0.05
+            ? "Full effective SE tax"
+            : Math.abs(sePct - 7.65) < 0.05
+              ? "Employer-equiv. half"
+              : sePct.toFixed(2) + "% custom";
+
+          el("lblBreakEvenHr").textContent = "Break-Even Cost / Hr";
+          el("outBreakEvenHr").textContent = fmt(latestRate.breakEvenRateCents);
+          el("subBreakEvenHr").textContent = "Covers " + fmt(latestRate.totalAnnualCostCents) + "/yr total cost";
+
+          el("outTargetBillHr").textContent = fmt(latestRate.targetBillRateCents);
+          el("subTargetBillHr").textContent = "At " + Math.min(85, soloParams.targetNetMarginPct).toFixed(0) + "% target net margin";
+
+          el("lblUtilOrBurden").textContent = "Billable Utilization";
+          el("outUtilPct").textContent = latestRate.utilizationPct.toFixed(1) + "%";
+          el("subUtilOrBurden").textContent = soloParams.billableHrsWk + " billable of " + soloParams.totalHrsWk + " worked hrs/wk";
+
+          el("outBillableYr").textContent = Math.round(latestRate.billableHrsYr).toLocaleString("en-US") + " hrs";
+          el("subBillableYr").textContent = soloParams.workWeeks + " working weeks/yr";
+
+          var alertBox = el("rateAlertBox");
+          alertBox.className = "callout callout-warn";
+          alertBox.textContent = "";
+          var titleEl = document.createElement("div");
+          titleEl.className = "callout-title";
+          titleEl.textContent = "Rookie 2,080-Hr Trap Warning";
+          var bodyEl = document.createElement("div");
+          bodyEl.className = "tabular-nums";
+          var takeHomeWhole = (latestRate.rookieTakeHomeCents < 0 ? "-" : "") + "$" + Math.round(Math.abs(latestRate.rookieTakeHomeCents) / 100).toLocaleString("en-US");
+          bodyEl.textContent =
+            "Dividing " + fmt(latestRate.annualPayCents) + " by 2,080 hrs and adding " +
+            Math.min(85, soloParams.targetNetMarginPct).toFixed(0) + "% margin produces a naive rate of " +
+            fmt(latestRate.rookieBillRateCents) + "/hr. Over your real " +
+            Math.round(latestRate.billableHrsYr).toLocaleString("en-US") + " billable hrs—after " +
+            fmt(latestRate.overheadCents) + " overhead and 14.13% SE tax—your real take-home collapses to ~" +
+            takeHomeWhole + "/yr (" + fmt(latestRate.rookieEffectiveHrCents) + "/worked hr).";
+          alertBox.appendChild(titleEl);
+          alertBox.appendChild(bodyEl);
+        } else {
+          var w2Params = {
+            baseWage: numVal("w2BaseWage"),
+            ficaPct: numVal("w2FicaPct"),
+            futaAnnual: numVal("w2FutaAnnual"),
+            sutaPct: numVal("w2SutaPct"),
+            sutaBase: numVal("w2SutaBase"),
+            wcPer100: numVal("w2WcPer100"),
+            glPer100: numVal("w2GlPer100"),
+            ptoDays: numVal("w2PtoDays"),
+            unbillablePct: numVal("w2UnbillablePct"),
+            companyOhPerHr: numVal("w2CompanyOhPerHr"),
+            targetNetMarginPct: numVal("w2TargetMargin")
+          };
+          latestRate = Engine.calcW2Rate(w2Params);
+
+          el("lblBreakEvenHr").textContent = "Break-Even w/ Overhead";
+          el("outBreakEvenHr").textContent = fmt(latestRate.breakEvenRateCents);
+          el("subBreakEvenHr").textContent = "Loaded tech " + fmt(latestRate.loadedCostCents) + " + " + fmt(latestRate.companyOhCents) + " OH";
+
+          el("outTargetBillHr").textContent = fmt(latestRate.targetBillRateCents);
+          el("subTargetBillHr").textContent = "At " + Math.min(85, w2Params.targetNetMarginPct).toFixed(0) + "% target net margin";
+
+          el("lblUtilOrBurden").textContent = "W-2 Labor Burden";
+          el("outUtilPct").textContent = "+" + latestRate.burdenPct.toFixed(1) + "%";
+          el("subUtilOrBurden").textContent = "Loaded Cost: " + fmt(latestRate.loadedCostCents) + "/billable hr";
+
+          el("outBillableYr").textContent = Math.round(latestRate.billableHrsYr).toLocaleString("en-US") + " hrs";
+          el("subBillableYr").textContent = Math.round(latestRate.availableHrsYr).toLocaleString("en-US") + " avail. hrs less " + w2Params.unbillablePct + "% unbillable";
+
+          var w2Box = el("rateAlertBox");
+          w2Box.className = "callout callout-info";
+          w2Box.textContent = "";
+          var w2Title = document.createElement("div");
+          w2Title.className = "callout-title";
+          w2Title.textContent = "2026 W-2 Payroll Burden Breakdown";
+          var w2Body = document.createElement("div");
+          w2Body.className = "tabular-nums";
+          w2Body.textContent =
+            "Annual Tech Cost " + fmt(latestRate.totalAnnualTechCents) +
+            " (Wages " + fmt(latestRate.grossAnnualCents) +
+            " + FICA " + fmt(latestRate.ficaCents) +
+            " + FUTA " + fmt(latestRate.futaCents) +
+            " + SUTA " + fmt(latestRate.sutaCents) +
+            " + WC " + fmt(latestRate.wcCents) +
+            " + GL " + fmt(latestRate.glCents) +
+            ") \u00F7 " + Math.round(latestRate.billableHrsYr).toLocaleString("en-US") +
+            " billable hrs = " + fmt(latestRate.loadedCostCents) +
+            "/billable hr (+" + latestRate.burdenPct.toFixed(1) + "% burden) before " +
+            fmt(latestRate.companyOhCents) + "/hr company overhead.";
+          w2Box.appendChild(w2Title);
+          w2Box.appendChild(w2Body);
+        }
+
+        // 2. Job Estimate (Tab 2)
+        var est = Engine.calcJobEstimate({
+          laborHours: numVal("jobLaborHours"),
+          laborCostHr: numVal("jobLaborCostHr"),
+          difficulty: parseFloat(el("jobDifficulty").value) || 1.0,
+          tripFee: numVal("jobTripFee"),
+          minCharge: numVal("jobMinCharge"),
+          materials: state.materials,
+          targetMarginPct: numVal("jobTargetMargin"),
+          contingencyPct: numVal("jobContingency"),
+          taxMode: el("jobTaxMode").value,
+          taxRatePct: numVal("jobTaxRate"),
+          cardFeeEnabled: el("jobCardFeeToggle").checked
+        });
+        latestEstimate = est;
+
+        el("dispEqMarkup").textContent = "= " + est.equivalentMarkupPct.toFixed(2) + "% Markup";
+
+        // Sticky Profit HUD
+        el("hudGrandTotal").textContent = fmt(est.grandTotalCents);
+        el("hudMinBadge").classList.toggle("hidden", !est.minFloorApplied);
+        el("hudProfit").textContent = fmt(est.grossProfitCents);
+        el("hudMarginPct").textContent = est.grossMarginPct.toFixed(1) + "%";
+
+        var nahb = el("nahbBadge");
+        nahb.textContent = est.nahbBenchmark.label;
+        nahb.className = "badge badge-" + est.nahbBenchmark.tier;
+
+        el("hudLaborCost").textContent = fmt(est.laborCostCents);
+        el("hudMatCost").textContent = fmt(est.materialsCents);
+        el("rowSuppTax").classList.toggle("hidden", est.supplierTaxCents === 0);
+        el("hudSuppTax").textContent = fmt(est.supplierTaxCents);
+        el("hudTripCost").textContent = fmt(est.tripFeeCents);
+        el("lblContRow").textContent = "Contingency (" + est.contingencyPct + "%)";
+        el("hudContCost").textContent = fmt(est.contingencyCents);
+        el("hudTotalCost").textContent = fmt(est.totalCostCents);
+        el("hudPreTax").textContent = fmt(est.preTaxClientCents);
+        el("rowCardFee").classList.toggle("hidden", !est.cardFeeEnabled);
+        el("hudCardFee").textContent = fmt(est.cardFeeCents);
+        el("hudCustTax").textContent = fmt(est.customerTaxCents);
+        el("hudMarkupPct").textContent = est.effectiveMarkupPct.toFixed(1) + "%";
+
+        var bleedBox = el("bleedBox");
+        if (est.markupTrapSavedCents > 0 && !est.minFloorApplied) {
+          bleedBox.classList.remove("hidden");
+          bleedBox.textContent = "";
+          var bt = document.createElement("div");
+          bt.className = "callout-title";
+          bt.textContent = "Markup vs. Margin Trap Shield";
+          var bd = document.createElement("div");
+          bd.className = "tabular-nums";
+          bd.textContent =
+            "Applying " + est.targetMarginPct + "% markup instead of " + est.targetMarginPct +
+            "% gross margin would drop this quote to " + fmt(est.wrongMarkupSellCents) +
+            ". Protected profit: " + fmt(est.markupTrapSavedCents) + " this job (" +
+            fmt(est.markupTrapAnnualSavedCents) + "/yr across " + CONFIG.annualJobsBenchmark + " jobs).";
+          bleedBox.appendChild(bt);
+          bleedBox.appendChild(bd);
+        } else {
+          bleedBox.classList.add("hidden");
+        }
+
+        // Dynamic US Sales Tax Guidance Callout
+        var taxHint = el("taxModeHint");
+        var taxGuidance = {
+          lump_sum_absorbed: {
+            title: "Lump-Sum Real Property Contract (TX Pub. 94-116/94-157, CA Reg. 1521, FL Rule 12A-1.051, NY ST-124)",
+            body: "Supplier sales tax (" + fmt(est.supplierTaxCents) + " @ " + est.taxRatePct + "%) is absorbed into job cost before margin. Customer sales tax is $0.00 and your printed PDF shows one lump-sum project total (never prints \"sales tax included\" per Texas law)."
+          },
+          materials_only: {
+            title: "Separated Contract — Tax Materials Only (TX Separated Pub. 94-157, FL Retail+Install, CA T&M)",
+            body: "Purchase incorporated materials tax-free using a Resale Certificate ($0.00 supplier tax). Customer sales tax (" + fmt(est.customerTaxCents) + " @ " + est.taxRatePct + "%) is itemized on the marked-up materials share (" + fmt(est.materialsSellCents) + "); labor (" + fmt(est.laborSellCents) + ") is untaxed."
+          },
+          materials_and_labor: {
+            title: "Taxable Materials + Labor (TX Commercial Repair, NY Repair & Maintenance TB-ST-129)",
+            body: "Customer sales tax (" + fmt(est.customerTaxCents) + " @ " + est.taxRatePct + "%) applies to the entire pre-tax project total (" + fmt(est.preTaxClientCents) + "). Buy incorporated materials tax-free for resale (e.g., NY TB-ST-130 / Resale Certificate)."
+          },
+          tax_exempt: {
+            title: "Tax-Exempt / Non-Sales-Tax Jurisdiction (OR, NH, MT, DE, AK or Exempt Organization)",
+            body: "Both supplier and customer sales tax are $0.00. Retain a signed exemption certificate on file when working for schools, churches, or government entities."
+          }
+        };
+        var activeTaxGuide = taxGuidance[est.taxMode] || taxGuidance.lump_sum_absorbed;
+        taxHint.textContent = "";
+        var tTitle = document.createElement("div");
+        tTitle.className = "callout-title";
+        tTitle.textContent = activeTaxGuide.title;
+        var tBody = document.createElement("div");
+        tBody.className = "tabular-nums";
+        tBody.textContent = activeTaxGuide.body;
+        taxHint.appendChild(tTitle);
+        taxHint.appendChild(tBody);
+
+        // 3. Scope Creep / Change Order Shield (Tab 3)
+        var co = Engine.calcChangeOrder(est, {
+          extraHours: numVal("coHours"),
+          extraMatCost: numVal("coMatCost"),
+          extraWastePct: numVal("coMatWaste"),
+          coTargetMarginPct: numVal("coTargetMargin"),
+          delayDays: numVal("coDelayDays")
+        });
+        latestCo = co;
+
+        var coBanner = el("coBaselineBanner");
+        coBanner.textContent =
+          "Active Baseline (" + (el("proposalNumber").value.trim() || "Estimate") + "): Quote " +
+          fmt(est.grandTotalCents) + " | True Cost " + fmt(est.totalCostCents) +
+          " | Gross Profit " + fmt(est.grossProfitCents) + " (" + est.grossMarginPct.toFixed(1) + "% GM)";
+
+        el("coTrueCost").textContent = fmt(co.coTotalCostCents);
+        el("coFreeProfit").textContent = fmt(co.freeProfitCents);
+        el("coFreeMargin").textContent = est.grossMarginPct.toFixed(1) + "% \u2192 " + co.freeMarginPct.toFixed(1) + "%";
+
+        el("coBilledPrice").textContent = "+" + fmt(co.coClientPriceCents);
+        el("coRevisedTotal").textContent = fmt(co.revisedTotalCents);
+        el("coProtectedMargin").textContent = co.protectedMarginPct.toFixed(1) + "%";
+
+        if (!state.coScriptCustom) {
+          el("coScriptText").value = buildChangeOrderScript(co, est);
+        }
+
+        // Sync client-safe print DOM so Ctrl+P or print emulation is always up to date
+        updatePrintDocument(activePrintMode);
+        saveState();
+      }
+
+      /* =====================================================================
+         CLIENT-SAFE PRINT PROPOSAL / CHANGE ORDER GENERATOR
+         NEVER renders internal labor cost, break-even rate, margin, markup,
+         supplier tax absorbed, or profit!
+         ===================================================================== */
+      function appendRow(tbody, label, amountText, rowClass) {
+        var tr = document.createElement("tr");
+        if (rowClass) tr.className = rowClass;
+        var td1 = document.createElement("td");
+        td1.textContent = label;
+        var td2 = document.createElement("td");
+        td2.textContent = amountText;
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tbody.appendChild(tr);
+      }
+
+      function updatePrintDocument(mode) {
+        if (!latestEstimate || !latestCo) return;
+        var isCo = mode === "changeorder";
+        var est = latestEstimate;
+        var co = latestCo;
+
+        var pLogo = el("pLogo");
+        if (state.logoDataUrl) {
+          pLogo.src = state.logoDataUrl;
+          pLogo.classList.remove("hidden");
+        } else {
+          pLogo.removeAttribute("src");
+          pLogo.classList.add("hidden");
+        }
+
+        el("pBizName").textContent = el("bizName").value.trim() || "Contractor Proposal";
+        el("pBizContact").textContent = el("bizContact").value.trim();
+
+        var propNum = el("proposalNumber").value.trim() || "EST-2026-104";
+        var validDays = Math.max(1, Math.round(numVal("validDays") || 30));
+        var today = new Date();
+        var validUntil = new Date(today.getTime() + validDays * 86400000);
+        var dateOpts = { year: "numeric", month: "short", day: "numeric" };
+
+        el("pDocType").textContent = isCo ? "CHANGE ORDER ADDENDUM" : "PROJECT PROPOSAL";
+        el("pMetaLines").textContent = "";
+        var metaLines = isCo
+          ? [
+              "Reference Proposal: " + propNum + " (CO #1)",
+              "Issued: " + today.toLocaleDateString("en-US", dateOpts),
+              "Schedule Adjustment: " + (co.delayDays > 0 ? "+" + co.delayDays + " business " + (co.delayDays === 1 ? "day" : "days") : "No schedule delay")
+            ]
+          : [
+              "Proposal #: " + propNum,
+              "Issued: " + today.toLocaleDateString("en-US", dateOpts),
+              "Valid Until: " + validUntil.toLocaleDateString("en-US", dateOpts)
+            ];
+        metaLines.forEach(function (line) {
+          var div = document.createElement("div");
+          div.textContent = line;
+          el("pMetaLines").appendChild(div);
+        });
+
+        el("pClientName").textContent = el("clientName").value.trim() || "Client";
+        el("pJobTitle").textContent = el("jobTitle").value.trim() || "Residential Improvement Project";
+        el("pScopeLabel").textContent = isCo ? "Additional Scope of Work (Change Order)" : "Scope of Work & Exclusions";
+        el("pJobScope").textContent = isCo
+          ? (el("coDesc").value.trim() || "Additional work requested/discovered outside original contract scope.")
+          : (el("jobScope").value.trim() || "Work performed per agreed specifications.");
+
+        var lineItems = el("pLineItems");
+        var totals = el("pTotals");
+        lineItems.textContent = "";
+        totals.textContent = "";
+
+        var taxFootnote = "";
+        var titleStr = el("jobTitle").value.trim() || "Project";
+
+        if (!isCo) {
+          if (est.taxMode === "lump_sum_absorbed") {
+            appendRow(lineItems, titleStr + " — Lump-Sum Project Contract (Labor, Materials & Supervision)", fmt(est.grandTotalCents));
+            appendRow(totals, "Total Project Investment", fmt(est.grandTotalCents), "grand");
+            // CRITICAL TEXAS RULE: Never write "sales tax included" on lump-sum contracts
+            taxFootnote = "Lump-sum real property improvement contract covering all specified labor, incorporated materials, and project supervision.";
+          } else if (est.taxMode === "materials_only") {
+            appendRow(lineItems, "Incorporated Materials & Project Supplies", fmt(est.materialsSellCents));
+            appendRow(lineItems, "Labor, Installation & Project Supervision", fmt(est.laborSellCents));
+            appendRow(totals, "Project Subtotal", fmt(est.preTaxClientCents));
+            appendRow(totals, "Sales Tax on Materials (" + est.taxRatePct + "%)", fmt(est.customerTaxCents));
+            appendRow(totals, "Total Project Investment", fmt(est.grandTotalCents), "grand");
+            taxFootnote = "Separated contract: applicable state/local sales tax is itemized on incorporated materials only; residential installation labor is untaxed.";
+          } else if (est.taxMode === "materials_and_labor") {
+            appendRow(lineItems, titleStr + " — Labor, Materials & Installation", fmt(est.preTaxClientCents));
+            appendRow(totals, "Project Subtotal", fmt(est.preTaxClientCents));
+            appendRow(totals, "Sales Tax (" + est.taxRatePct + "%)", fmt(est.customerTaxCents));
+            appendRow(totals, "Total Project Investment", fmt(est.grandTotalCents), "grand");
+            taxFootnote = "Applicable state and local sales tax is applied to taxable labor and materials.";
+          } else {
+            appendRow(lineItems, titleStr + " — Labor, Materials & Installation", fmt(est.preTaxClientCents));
+            appendRow(totals, "Project Subtotal", fmt(est.preTaxClientCents));
+            appendRow(totals, "Sales Tax", "$0.00");
+            appendRow(totals, "Total Project Investment", fmt(est.grandTotalCents), "grand");
+            taxFootnote = "Tax-Exempt / No Sales Tax Charged. Valid exemption certificate or non-sales-tax jurisdiction applies.";
+          }
+        } else {
+          var coDescShort = el("coDesc").value.trim() || "Change Order Scope Addition";
+          if (est.taxMode === "lump_sum_absorbed") {
+            appendRow(lineItems, "Change Order #1 (Lump-Sum Addition): " + coDescShort, fmt(co.coClientPriceCents));
+            appendRow(totals, "Original Contract Amount", fmt(est.grandTotalCents));
+            appendRow(totals, "This Change Order Addition", fmt(co.coClientPriceCents));
+            appendRow(totals, "Revised Contract Total", fmt(co.revisedTotalCents), "grand");
+            taxFootnote = "Lump-sum real property Change Order addendum covering all specified additional labor, materials, and supervision.";
+          } else if (est.taxMode === "materials_only") {
+            appendRow(lineItems, "Change Order Materials & Supplies — " + coDescShort, fmt(co.coMatSellCents));
+            appendRow(lineItems, "Change Order Labor & Installation", fmt(co.coLaborSellCents));
+            appendRow(totals, "Original Contract Amount", fmt(est.grandTotalCents));
+            appendRow(totals, "Change Order Subtotal", fmt(co.coPreTaxClientCents));
+            appendRow(totals, "Sales Tax on CO Materials (" + est.taxRatePct + "%)", fmt(co.coCustomerTaxCents));
+            appendRow(totals, "Revised Contract Total", fmt(co.revisedTotalCents), "grand");
+            taxFootnote = "Separated Change Order: applicable sales tax is itemized on additional incorporated materials only.";
+          } else if (est.taxMode === "materials_and_labor") {
+            appendRow(lineItems, "Change Order #1 — " + coDescShort, fmt(co.coPreTaxClientCents));
+            appendRow(totals, "Original Contract Amount", fmt(est.grandTotalCents));
+            appendRow(totals, "Change Order Subtotal", fmt(co.coPreTaxClientCents));
+            appendRow(totals, "Sales Tax (" + est.taxRatePct + "%)", fmt(co.coCustomerTaxCents));
+            appendRow(totals, "Revised Contract Total", fmt(co.revisedTotalCents), "grand");
+            taxFootnote = "Applicable state and local sales tax is applied to taxable Change Order labor and materials.";
+          } else {
+            appendRow(lineItems, "Change Order #1 — " + coDescShort, fmt(co.coPreTaxClientCents));
+            appendRow(totals, "Original Contract Amount", fmt(est.grandTotalCents));
+            appendRow(totals, "Change Order Addition", fmt(co.coPreTaxClientCents));
+            appendRow(totals, "Sales Tax", "$0.00");
+            appendRow(totals, "Revised Contract Total", fmt(co.revisedTotalCents), "grand");
+            taxFootnote = "Tax-Exempt / No Sales Tax Charged on this Change Order addendum.";
+          }
+        }
+
+        var termsList = el("pTermsList");
+        termsList.textContent = "";
+        var terms = isCo
+          ? [
+              "This Change Order modifies the original agreement referenced above; all other original contract terms remain in full force.",
+              "Work described in this Change Order will begin only after written signature or documented written approval from the Client.",
+              "Payment for this Change Order is due upon completion of the added work or with the next scheduled project draw."
+            ]
+          : [
+              "Payment Schedule: 50% deposit due upon acceptance to schedule work and procure materials; remaining 50% balance due upon substantial completion.",
+              "Change Orders: Any concealed conditions, code upgrades, or client-requested additions outside this written scope require a signed written Change Order prior to proceeding.",
+              "Validity: This proposal is valid for " + validDays + " days from the issue date above. Material market fluctuations after expiration may require re-pricing."
+            ];
+        terms.forEach(function (t) {
+          var li = document.createElement("li");
+          li.textContent = t;
+          termsList.appendChild(li);
+        });
+
+        el("pTaxFootnote").textContent = taxFootnote;
+      }
+
+      /* =====================================================================
+         LOCALSTORAGE PERSISTENCE + JSON BACKUP/RESTORE + CSV EXPORT
+         ===================================================================== */
+      function collectFullPayload() {
+        var fields = {};
+        FIELD_IDS.forEach(function (id) {
+          var node = el(id);
+          if (node) fields[id] = node.value;
+        });
+        return {
+          schemaVersion: CONFIG.schemaVersion,
+          app: CONFIG.appName,
+          savedAt: new Date().toISOString(),
+          activeTab: state.activeTab,
+          rateMode: state.rateMode,
+          fields: fields,
+          checkboxes: {
+            jobCardFeeToggle: Boolean(el("jobCardFeeToggle").checked)
+          },
+          materials: state.materials.map(function (m) {
+            return { id: m.id, name: m.name, cost: m.cost, waste: m.waste };
+          }),
+          nextMatId: state.nextMatId,
+          logoDataUrl: state.logoDataUrl || "",
+          coScriptCustom: Boolean(state.coScriptCustom),
+          coScriptText: state.coScriptCustom ? el("coScriptText").value : "",
+          iosBannerDismissed: Boolean(state.iosBannerDismissed)
+        };
+      }
+
+      function saveState() {
+        try {
+          var payload = collectFullPayload();
+          state.lastSavedAt = payload.savedAt;
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify(payload));
+        } catch (e) {
+          // Storage quota exceeded or private mode; degrade silently
+        }
+      }
+
+      function applyPayload(data) {
+        if (!data || typeof data !== "object") return false;
+
+        // Support both current schema and legacy { state: { ... } } backup format
+        var hasValidShape = Boolean(
+          (data.fields && typeof data.fields === "object") ||
+          Array.isArray(data.materials) ||
+          (data.state && typeof data.state === "object" && Array.isArray(data.state.materials))
+        );
+        if (!hasValidShape) return false;
+
+        if (data.fields && typeof data.fields === "object") {
+          FIELD_IDS.forEach(function (id) {
+            if (Object.prototype.hasOwnProperty.call(data.fields, id) && el(id)) {
+              el(id).value = String(data.fields[id]);
+            }
+          });
+        }
+
+        if (data.checkboxes && typeof data.checkboxes === "object") {
+          if (typeof data.checkboxes.jobCardFeeToggle === "boolean") {
+            el("jobCardFeeToggle").checked = data.checkboxes.jobCardFeeToggle;
+          }
+        }
+
+        var incomingRateMode = data.rateMode || (data.state && data.state.rateMode);
+        if (incomingRateMode === "solo" || incomingRateMode === "w2") {
+          state.rateMode = incomingRateMode;
+        }
+
+        var incomingMats = Array.isArray(data.materials)
+          ? data.materials
+          : (data.state && Array.isArray(data.state.materials) ? data.state.materials : null);
+        if (incomingMats) {
+          var nextId = 1;
+          state.materials = incomingMats
+            .filter(function (m) { return m && typeof m === "object"; })
+            .map(function (m) {
+              var id = Number.isInteger(m.id) && m.id > 0 ? m.id : nextId;
+              if (id >= nextId) nextId = id + 1;
+              return {
+                id: id,
+                name: String(m.name || ""),
+                cost: Math.max(0, parseFloat(m.cost) || 0),
+                waste: Math.max(0, Math.min(100, parseFloat(m.waste) || 0))
+              };
+            });
+          state.nextMatId = Math.max(nextId, Number(data.nextMatId) || nextId);
+        }
+
+        if (typeof data.logoDataUrl === "string") {
+          state.logoDataUrl = data.logoDataUrl.startsWith("data:image/") ? data.logoDataUrl : "";
+        }
+
+        if (typeof data.coScriptCustom === "boolean") {
+          state.coScriptCustom = data.coScriptCustom;
+          if (data.coScriptCustom && typeof data.coScriptText === "string") {
+            el("coScriptText").value = data.coScriptText;
+          }
+        }
+
+        if (typeof data.iosBannerDismissed === "boolean") {
+          state.iosBannerDismissed = data.iosBannerDismissed;
+        }
+
+        if (data.activeTab === "shoprate" || data.activeTab === "estimator" || data.activeTab === "changeorder") {
+          state.activeTab = data.activeTab;
+        }
+
+        if (typeof data.savedAt === "string") {
+          state.lastSavedAt = data.savedAt;
+        }
+
+        return true;
+      }
+
+      function loadStateFromStorage() {
+        try {
+          var raw = localStorage.getItem(CONFIG.storageKey);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          applyPayload(parsed);
+        } catch (e) {
+          // Ignore malformed storage
+        }
+      }
+
+      function csvEscape(val) {
+        var str = String(val === null || val === undefined ? "" : val);
+        if (/[",\r\n]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      function buildCsvReport() {
+        var est = latestEstimate;
+        var co = latestCo;
+        var rows = [];
+        var pushRow = function (arr) {
+          rows.push(arr.map(csvEscape).join(","));
+        };
+
+        pushRow(["TradeProfit Zero — Accounting & Estimate Summary"]);
+        pushRow(["Exported At", new Date().toISOString()]);
+        pushRow([]);
+
+        pushRow(["PROPOSAL METADATA", "Value"]);
+        pushRow(["Business Name", el("bizName").value.trim()]);
+        pushRow(["Contact / License", el("bizContact").value.trim()]);
+        pushRow(["Proposal #", el("proposalNumber").value.trim()]);
+        pushRow(["Client", el("clientName").value.trim()]);
+        pushRow(["Project Title", el("jobTitle").value.trim()]);
+        pushRow(["Valid Days", el("validDays").value]);
+        pushRow(["US Sales Tax Mode", est.taxMode]);
+        pushRow(["Sales Tax Rate (%)", est.taxRatePct.toFixed(2) + "%"]);
+        pushRow([]);
+
+        pushRow(["MATERIAL LINE ITEMS", "Base Cost ($)", "Waste (%)", "Total With Waste ($)"]);
+        est.materialRows.forEach(function (m) {
+          pushRow([
+            m.name || "Material Item",
+            (m.baseCostCents / 100).toFixed(2),
+            m.wastePct.toFixed(1) + "%",
+            (m.totalCostCents / 100).toFixed(2)
+          ]);
+        });
+        pushRow([]);
+
+        pushRow(["JOB COST & PRICING SUMMARY", "Amount"]);
+        pushRow(["Labor Hours", est.laborHours]);
+        pushRow(["Complexity Multiplier", est.difficulty.toFixed(2) + "x"]);
+        pushRow(["Loaded Labor Cost ($/hr)", (est.laborRateCents / 100).toFixed(2)]);
+        pushRow(["Total Loaded Labor Cost", fmt(est.laborCostCents)]);
+        pushRow(["Total Materials (+Waste)", fmt(est.materialsCents)]);
+        pushRow(["Supplier Sales Tax (Absorbed)", fmt(est.supplierTaxCents)]);
+        pushRow(["Trip / Service Call Fee", fmt(est.tripFeeCents)]);
+        pushRow(["Contingency (" + est.contingencyPct + "%)", fmt(est.contingencyCents)]);
+        pushRow(["Total True Job Cost", fmt(est.totalCostCents)]);
+        pushRow(["Pre-Tax Client Price", fmt(est.preTaxClientCents)]);
+        pushRow(["Card Processing Cushion", fmt(est.cardFeeCents)]);
+        pushRow(["Customer Sales Tax", fmt(est.customerTaxCents)]);
+        pushRow(["Recommended Client Quote (Grand Total)", fmt(est.grandTotalCents)]);
+        pushRow(["Minimum Floor Applied", est.minFloorApplied ? "YES" : "NO"]);
+        pushRow(["Gross Profit", fmt(est.grossProfitCents)]);
+        pushRow(["Gross Margin (%)", est.grossMarginPct.toFixed(1) + "%"]);
+        pushRow(["Effective Markup (%)", est.effectiveMarkupPct.toFixed(1) + "%"]);
+        pushRow(["Markup Trap Saved This Job", fmt(est.markupTrapSavedCents)]);
+        pushRow([]);
+
+        pushRow(["CHANGE ORDER / SCOPE CREEP SUMMARY", "Amount"]);
+        pushRow(["Extra Scope Description", el("coDesc").value.trim()]);
+        pushRow(["Extra Labor Hours", co.extraHours]);
+        pushRow(["Extra Materials (+Waste)", fmt(co.coMatCents)]);
+        pushRow(["Change Order True Cost", fmt(co.coTotalCostCents)]);
+        pushRow(["Change Order Client Add-On", fmt(co.coClientPriceCents)]);
+        pushRow(["Revised Project Total", fmt(co.revisedTotalCents)]);
+        pushRow(["Margin If Eaten Free (%)", co.freeMarginPct.toFixed(1) + "%"]);
+        pushRow(["Protected Margin With Signed CO (%)", co.protectedMarginPct.toFixed(1) + "%"]);
+        pushRow(["Schedule Delay (Business Days)", co.delayDays]);
+
+        return rows.join("\r\n");
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        var blob = new Blob([content], { type: mimeType });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      /* =====================================================================
+         PRESETS, BUTTON ACTIONS & NATIVE DIALOG HANDLERS
+         ===================================================================== */
+      function loadSampleBathJob(switchToEstimator) {
+        Object.keys(SAMPLE_FIELDS).forEach(function (id) {
+          if (el(id)) el(id).value = SAMPLE_FIELDS[id];
+        });
+        el("jobCardFeeToggle").checked = false;
+        state.rateMode = "solo";
+        state.materials = cloneDefaultMaterials();
+        state.nextMatId = 4;
+        state.coScriptCustom = false;
+        syncRateModeUI();
+        renderMaterials();
+        recalc();
+        if (switchToEstimator) switchTab("estimator", false);
+        showToast("Sample Bath Remodel job loaded", "success");
+      }
+
+      function loadFaucetMinFloorPreset() {
+        el("jobTitle").value = "Kitchen Faucet Cartridge Replacement";
+        el("jobScope").value = "Shut off water supply, disassemble kitchen faucet handle, replace worn ceramic cartridge and O-ring seal kit, reassemble, and leak-test hot/cold lines.";
+        el("jobLaborHours").value = "0.75";
+        el("jobDifficulty").value = "1.00";
+        el("jobTripFee").value = "0";
+        el("jobMinCharge").value = "175";
+        state.materials = [
+          { id: 1, name: "Faucet Cartridge & Seal Kit", cost: 25, waste: 0 }
+        ];
+        state.nextMatId = 2;
+        state.coScriptCustom = false;
+        renderMaterials();
+        recalc();
+        showToast("45-Min Faucet preset loaded — $175 Min Floor active", "success");
+      }
+
+      el("btnTopSample").addEventListener("click", function () {
+        loadSampleBathJob(true);
+      });
+
+      el("btnLoadSample").addEventListener("click", function () {
+        loadSampleBathJob(false);
+      });
+
+      el("btnLoadFaucet").addEventListener("click", loadFaucetMinFloorPreset);
+
+      el("btnApplyRate").addEventListener("click", function () {
+        if (!latestRate) recalc();
+        var rateStr = (latestRate.breakEvenRateCents / 100).toFixed(2);
+        el("jobLaborCostHr").value = rateStr;
+        recalc();
+        switchTab("estimator", false);
+        showToast("Applied $" + rateStr + "/hr break-even rate to Job Estimator", "success");
+      });
+
+      el("btnExportJson").addEventListener("click", function () {
+        var payload = collectFullPayload();
+        var dateTag = new Date().toISOString().slice(0, 10);
+        triggerDownload("tradeprofit-zero-backup-" + dateTag + ".json", JSON.stringify(payload, null, 2), "application/json");
+        showToast("JSON Backup exported", "success");
+      });
+
+      el("btnImportJson").addEventListener("click", function () {
+        el("importJsonFile").click();
+      });
+
+      el("importJsonFile").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || ""));
+            if (!applyPayload(parsed)) {
+              showToast("Invalid TradeProfit JSON backup format.", "error");
+              return;
+            }
+            syncRateModeUI();
+            syncLogoUI();
+            renderMaterials();
+            recalc();
+            switchTab(state.activeTab, false);
+            showToast("JSON Restored successfully", "success");
+          } catch (err) {
+            showToast("Could not parse JSON file. Check the backup and try again.", "error");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      el("btnExportCsv").addEventListener("click", function () {
+        recalc();
+        var slug = (el("proposalNumber").value.trim() || "estimate").replace(/[^a-zA-Z0-9_-]+/g, "-");
+        triggerDownload("tradeprofit-" + slug + ".csv", buildCsvReport(), "text/csv;charset=utf-8");
+        showToast("CSV Exported", "success");
+      });
+
+      // Print Project Proposal PDF
+      el("btnPrintPdf").addEventListener("click", function () {
+        activePrintMode = "proposal";
+        recalc();
+        window.print();
+      });
+
+      // Print Change Order Addendum PDF
+      el("btnPrintCoPdf").addEventListener("click", function () {
+        activePrintMode = "changeorder";
+        recalc();
+        window.print();
+      });
+
+      window.addEventListener("afterprint", function () {
+        activePrintMode = "proposal";
+        updatePrintDocument("proposal");
+      });
+
+      // Change Order Script copy & custom edit handling
+      el("coScriptText").addEventListener("input", function () {
+        state.coScriptCustom = true;
+        saveState();
+      });
+
+      el("btnResetCoScript").addEventListener("click", function () {
+        state.coScriptCustom = false;
+        recalc();
+        showToast("Approval script regenerated from current numbers");
+      });
+
+      el("btnCopyScript").addEventListener("click", function () {
+        var text = el("coScriptText").value;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Copied! Approval script ready to paste", "success");
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = el("coScriptText");
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Copied! Approval script ready to paste", "success");
+        } catch (err) {
+          showToast("Select and copy the script text manually.", "error");
+        }
+      }
+
+      // Native Dialog 1: Reset Confirmation
+      var dialogReset = el("dialogReset");
+      el("btnReset").addEventListener("click", function () {
+        dialogReset.showModal();
+      });
+      dialogReset.addEventListener("close", function () {
+        var choice = dialogReset.returnValue;
+        dialogReset.returnValue = "";
+        if (choice !== "confirm") return;
+
+        el("clientName").value = "";
+        el("jobTitle").value = "";
+        el("jobScope").value = "";
+        el("proposalNumber").value = "EST-2026-001";
+        el("jobLaborHours").value = "0";
+        el("jobTripFee").value = "0";
+        el("jobCardFeeToggle").checked = false;
+        el("coDesc").value = "";
+        el("coHours").value = "0";
+        el("coMatCost").value = "0";
+        el("coDelayDays").value = "0";
+        state.materials = [{ id: 1, name: "Job Materials", cost: 0, waste: 10 }];
+        state.nextMatId = 2;
+        state.logoDataUrl = "";
+        state.coScriptCustom = false;
+        el("logoFileInput").value = "";
+        syncLogoUI();
+        renderMaterials();
+        recalc();
+        showToast("Inputs reset to blank starter estimate");
+      });
+
+      // Native Dialog 2: RSMeans Waste Guide
+      var dialogWasteGuide = el("dialogWasteGuide");
+      el("btnWasteGuide").addEventListener("click", function () {
+        dialogWasteGuide.showModal();
+      });
+      dialogWasteGuide.addEventListener("close", function () {
+        dialogWasteGuide.returnValue = "";
+      });
+
+      // Native Dialog 3: Offline & Data Help
+      var dialogOfflineHelp = el("dialogOfflineHelp");
+      el("btnOfflineHelp").addEventListener("click", function () {
+        var detail = el("storageStatusDetail");
+        var persistStr = persistenceGranted === true
+          ? "Browser persistent storage: GRANTED."
+          : persistenceGranted === false
+            ? "Browser persistent storage: standard (add to Home Screen on iOS or export periodic JSON backups)."
+            : "Local browser storage active (file:// or standard mode).";
+        var savedStr = state.lastSavedAt ? " Last saved: " + new Date(state.lastSavedAt).toLocaleTimeString("en-US") + "." : "";
+        detail.textContent = persistStr + savedStr + " Zero network calls required.";
+        dialogOfflineHelp.showModal();
+      });
+      dialogOfflineHelp.addEventListener("close", function () {
+        dialogOfflineHelp.returnValue = "";
+      });
+
+      // Dismissible iOS Safari Non-Standalone Banner
+      function initIosBanner() {
+        var ua = navigator.userAgent || "";
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var isStandalone = Boolean(window.navigator.standalone || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
+        if (isIOS && !isStandalone && !state.iosBannerDismissed) {
+          el("iosBanner").classList.remove("hidden");
+        }
+      }
+
+      el("btnDismissIos").addEventListener("click", function () {
+        state.iosBannerDismissed = true;
+        el("iosBanner").classList.add("hidden");
+        saveState();
+      });
+
+      /* =====================================================================
+         BIND ALL INPUT LISTENERS & INITIALIZE APP
+         ===================================================================== */
+      FIELD_IDS.forEach(function (id) {
+        var node = el(id);
+        if (!node) return;
+        node.addEventListener("input", recalc);
+        node.addEventListener("change", recalc);
+      });
+      el("jobCardFeeToggle").addEventListener("change", recalc);
+
+      // Set waitlist URL from CONFIG with automatic ?source= channel attribution
+      function resolveAttributionSource() {
+        var SOURCE_KEY = "tradeprofit_zero_source";
+        var cleanSource = "";
+        try {
+          var rawParam = new URLSearchParams(window.location.search).get("source");
+          if (typeof rawParam === "string") {
+            cleanSource = rawParam.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+          }
+        } catch (e) { /* ignore */ }
+
+        if (cleanSource) {
+          try {
+            sessionStorage.setItem(SOURCE_KEY, cleanSource);
+          } catch (e) { /* ignore in strict privacy / file:// */ }
+          return cleanSource;
+        }
+
+        try {
+          var stored = sessionStorage.getItem(SOURCE_KEY);
+          if (typeof stored === "string") {
+            var cleanStored = stored.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+            if (cleanStored) return cleanStored;
+          }
+        } catch (e) { /* ignore */ }
+
+        return "app";
+      }
+
+      var waitlistLink = el("waitlistLink");
+      if (waitlistLink && CONFIG.waitlistUrl) {
+        var attributionSource = resolveAttributionSource();
+        var querySep = CONFIG.waitlistUrl.indexOf("?") === -1 ? "?" : "&";
+        waitlistLink.href = CONFIG.waitlistUrl + querySep + "source=" + encodeURIComponent(attributionSource);
+      }
+
+      // Request persistent storage gracefully
+      if (navigator.storage && typeof navigator.storage.persist === "function") {
+        navigator.storage.persist().then(function (granted) {
+          persistenceGranted = granted;
+        }).catch(function () {});
+      }
+
+      // Register Service Worker only on HTTPS or localhost (never breaks file://)
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+
+      // Boot sequence
+      loadStateFromStorage();
+      initResponsiveTopbar();
+      initTablistScrollAffordances();
+      initDialogEnhancements();
+      initAccessibleValidation();
+      syncRateModeUI();
+      syncLogoUI();
+      renderMaterials();
+      switchTab(state.activeTab, false);
+      recalc();
+      syncTabScrollAffordances();
+      initIosBanner();
+    })();
+  </script>
+  <!-- CLOUDFLARE WEB ANALYTICS KODUNU HEMEN AŞAĞIYA YAPIŞTIR -->
+</body>
+</html>
