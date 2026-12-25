@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tradeprofit-zero-v1';
+const CACHE_NAME = 'battenops-free-v3';
 
 const ASSETS = [
   './',

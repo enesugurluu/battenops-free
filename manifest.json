@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "TradeProfit Zero — Contractor Pricing Calculator",
-  "short_name": "TradeProfit",
-  "description": "100% Free & Offline US Handyman & Contractor True-Profit Pricing Calculator, 4-Mode US Tax Engine & Change Order Shield.",
+  "name": "BattenOps Free — Contractor Pricing Calculator",
+  "short_name": "BattenOps",
+  "description": "Batten Down Your Margins. 100% Free & Offline US Handyman & Contractor True-Profit Rate & Quote Calculator, 4-Mode US Tax Engine & Change Order Shield.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F6F8FB",
+  "background_color": "#F4F6F9",
   "theme_color": "#0F172A",
   "lang": "en-US",
   "categories": [

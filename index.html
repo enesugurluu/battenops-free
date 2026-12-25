@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F172A" />
-  <meta name="description" content="100% Free &amp; Offline US Handyman &amp; Contractor True-Profit Pricing Calculator, 2026 Labor Burden, 4-Mode US Sales Tax Engine &amp; Change Order Shield." />
+  <meta name="description" content="Batten Down Your Margins. 100% Free &amp; Offline US Handyman &amp; Contractor True-Profit Rate &amp; Quote Calculator, 2026 Labor Burden, 4-Mode US Sales Tax Engine &amp; Change Order Shield." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="TradeProfit" />
+  <meta name="apple-mobile-web-app-title" content="BattenOps" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
-  <title>TradeProfit Zero — US Handyman &amp; Contractor True-Profit Pricing Calculator</title>
+  <title>BattenOps™ Free — US Handyman &amp; Contractor True-Profit Rate &amp; Quote Calculator</title>
   <style>
     @property --fade-start {
       syntax: "<length>";
@@ -29,36 +29,39 @@
       --navy: #0F172A;
       --navy-mid: #1E293B;
       --navy-border: #334155;
+      --orange: #F2541B;
+      --orange-hover: #DC440E;
+      --orange-bright: #FF6B2C;
+      --orange-soft: #FFF3EE;
+      --orange-border: #FDBA9A;
+      --orange-text: #9A3412;
+      --slate: #475569;
       --canvas: #F4F6F9;
       --surface: #FFFFFF;
       --surface-alt: #F8FAFC;
-      --border: #D8E0EA;
+      --border: #DDE3EC;
       --border-input: #94A3B8;
       --text: #0F172A;
       --text-secondary: #334155;
-      --muted: #526071;
-      --blueprint: #1E5C8B;
-      --blueprint-dark: #16466B;
-      --blueprint-soft: #EAF3FA;
-      --blueprint-border: #B8D4E8;
-      --amber: #D97706;
-      --amber-hover: #B45309;
-      --amber-soft: #FEF3C7;
-      --amber-border: #F59E0B;
-      --amber-text: #92400E;
+      --muted: #475569;
+      --blueprint: #0F172A;
+      --blueprint-dark: #1E293B;
+      --blueprint-soft: #F1F5F9;
+      --blueprint-border: #CBD5E1;
       --green: #15803D;
       --green-dark: #166534;
       --green-soft: #DCFCE7;
       --green-border: #86EFAC;
-      --red: #B91C1C;
+      --red: #C5221F;
       --red-soft: #FEE2E2;
       --red-border: #FCA5A5;
       --radius: 10px;
       --radius-sm: 7px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --font-display: "Montserrat", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
 
     *, *::before, *::after {
@@ -106,8 +109,14 @@
 
     /* Focus rings */
     :focus-visible {
-      outline: 3px solid var(--amber);
+      outline: 3px solid var(--orange);
       outline-offset: 2px;
+    }
+
+    .topbar :focus-visible,
+    .hud-hero :focus-visible,
+    .toast-item :focus-visible {
+      outline-color: var(--orange-bright);
     }
 
     /* Skip link */
@@ -116,7 +125,7 @@
       inset-block-start: -100px;
       inset-inline-start: 16px;
       z-index: 100;
-      background: var(--amber);
+      background: var(--orange);
       color: #FFFFFF;
       font-weight: 700;
       padding: 10px 16px;
@@ -131,7 +140,7 @@
     .topbar {
       background-color: var(--navy);
       color: #FFFFFF;
-      border-bottom: 3px solid var(--amber);
+      border-bottom: 3px solid var(--orange);
       position: sticky;
       top: 0;
       z-index: 30;
@@ -170,11 +179,13 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      padding: 4px;
     }
 
     .brand-mark svg {
-      width: 20px;
-      height: 20px;
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .brand-text {
@@ -190,15 +201,47 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #FFFFFF;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
     }
 
-    .brand-title span {
-      color: #FBBF24;
+    .brand-word-batten {
+      color: #FFFFFF;
+    }
+
+    .brand-word-ops {
+      color: var(--orange-bright);
+    }
+
+    .brand-tm {
+      font-family: var(--font-sans);
+      font-size: 0.56em;
+      font-weight: 700;
+      vertical-align: super;
+      align-self: flex-start;
+      margin-inline-start: 1px;
+      color: #94A3B8;
+    }
+
+    .brand-free-tag {
+      display: inline-flex;
+      align-items: center;
+      margin-inline-start: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: rgba(255, 107, 44, 0.16);
+      border: 1px solid rgba(255, 107, 44, 0.45);
+      color: var(--orange-bright);
     }
 
     .brand-pill {
@@ -211,9 +254,9 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: rgba(30, 92, 139, 0.45);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      color: #E0F2FE;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      color: #E2E8F0;
       white-space: nowrap;
     }
 
@@ -365,11 +408,12 @@
       width: 40px;
       height: 40px;
       border-radius: 9px;
+      padding: 5px;
     }
 
     .topbar.is-wide .brand-mark svg {
-      width: 24px;
-      height: 24px;
+      width: 100%;
+      height: 100%;
     }
 
     .topbar.is-wide .brand-title {
@@ -466,42 +510,44 @@
       color: #FFFFFF;
     }
 
+    .btn-primary,
     .btn-amber {
-      background: var(--amber);
-      border-color: var(--amber);
+      background: var(--orange);
+      border-color: var(--orange);
       color: #FFFFFF;
       font-weight: 700;
     }
 
+    .btn-primary:hover,
     .btn-amber:hover {
-      background: var(--amber-hover);
-      border-color: var(--amber-hover);
+      background: var(--orange-hover);
+      border-color: var(--orange-hover);
       color: #FFFFFF;
     }
 
     .btn-blueprint {
-      background: var(--blueprint);
-      border-color: var(--blueprint);
+      background: var(--navy);
+      border-color: var(--navy);
       color: #FFFFFF;
       font-weight: 700;
     }
 
     .btn-blueprint:hover {
-      background: var(--blueprint-dark);
-      border-color: var(--blueprint-dark);
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
       color: #FFFFFF;
     }
 
     .btn-blueprint-soft {
       background: var(--blueprint-soft);
       border-color: var(--blueprint-border);
-      color: var(--blueprint-dark);
+      color: var(--navy);
       font-weight: 700;
     }
 
     .btn-blueprint-soft:hover {
-      background: #D9EAF7;
-      border-color: var(--blueprint);
+      background: #E2E8F0;
+      border-color: var(--border-input);
     }
 
     .btn-green {
@@ -555,9 +601,9 @@
 
     /* iOS Safari Non-Standalone Banner */
     .ios-banner {
-      background: var(--amber-soft);
-      border-bottom: 1px solid var(--amber-border);
-      color: var(--amber-text);
+      background: var(--orange-soft);
+      border-bottom: 1px solid var(--orange-border);
+      color: var(--orange-text);
       font-size: 0.84rem;
     }
 
@@ -676,7 +722,7 @@
 
     .tab-dot.is-active {
       width: 24px;
-      background: var(--amber);
+      background: var(--orange);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -710,9 +756,9 @@
     }
 
     .tab-btn[aria-selected="true"] {
-      background: var(--blueprint-soft);
-      color: var(--blueprint-dark);
-      border-color: var(--blueprint-border);
+      background: var(--surface-alt);
+      color: var(--navy);
+      border-color: var(--border);
     }
 
     /* Non-color-alone selected indicator (WCAG 1.4.1 / Forced Colors safe) */
@@ -720,7 +766,7 @@
       content: "";
       position: absolute;
       inset: auto 10px 0 10px;
-      border-block-end: 3px solid var(--amber);
+      border-block-end: 3px solid var(--orange);
       border-radius: 3px 3px 0 0;
     }
 
@@ -737,7 +783,7 @@
     }
 
     .tab-btn[aria-selected="true"] .tab-step {
-      background: var(--blueprint);
+      background: var(--navy);
       color: #FFFFFF;
     }
 
@@ -790,7 +836,8 @@
 
     .card-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-family: var(--font-display);
+      font-size: 1.03rem;
       font-weight: 800;
       letter-spacing: -0.015em;
       color: var(--text);
@@ -810,11 +857,12 @@
     }
 
     fieldset.field-group > legend {
-      font-size: 0.78rem;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--blueprint);
+      letter-spacing: 0.06em;
+      color: var(--slate);
       margin-bottom: 10px;
       padding: 0;
     }
@@ -865,9 +913,10 @@
     }
 
     .field-badge {
+      font-family: var(--font-mono);
       font-size: 0.73rem;
       font-weight: 700;
-      color: var(--blueprint);
+      color: var(--orange);
       font-variant-numeric: tabular-nums;
     }
 
@@ -937,7 +986,7 @@
       width: 20px;
       height: 20px;
       margin: 0;
-      accent-color: var(--blueprint);
+      accent-color: var(--orange);
       flex-shrink: 0;
       cursor: pointer;
     }
@@ -1028,15 +1077,16 @@
     }
 
     .kpi-val {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 700;
       color: var(--text);
       margin-top: 3px;
       font-variant-numeric: tabular-nums;
     }
 
     .kpi-box.kpi-accent .kpi-val {
-      color: var(--blueprint-dark);
+      color: var(--navy);
     }
 
     .kpi-box.kpi-profit .kpi-val {
@@ -1069,26 +1119,30 @@
     }
 
     .callout-info {
-      background: var(--blueprint-soft);
-      border-color: var(--blueprint-border);
-      color: var(--blueprint-dark);
+      background: var(--surface-alt);
+      border-color: var(--border);
+      border-inline-start: 3.5px solid var(--navy);
+      color: var(--text);
     }
 
     .callout-warn {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber-text);
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      border-inline-start: 3.5px solid var(--orange);
+      color: var(--orange-text);
     }
 
     .callout-danger {
       background: var(--red-soft);
       border-color: var(--red-border);
+      border-inline-start: 3.5px solid var(--red);
       color: #7F1D1D;
     }
 
     .callout-success {
       background: var(--green-soft);
       border-color: var(--green-border);
+      border-inline-start: 3.5px solid var(--green);
       color: var(--green-dark);
     }
 
@@ -1180,8 +1234,9 @@
     }
 
     .mat-total-cell {
-      font-weight: 800;
-      font-size: 0.9rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
       text-align: right;
       color: var(--text);
       font-variant-numeric: tabular-nums;
@@ -1239,6 +1294,10 @@
       font-weight: 800;
     }
 
+    .compare-stat strong {
+      font-family: var(--font-mono);
+    }
+
     .co-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1276,8 +1335,9 @@
     }
 
     .hud-hero-price {
-      font-size: 2.25rem;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 2.18rem;
+      font-weight: 700;
       letter-spacing: -0.025em;
       margin: 6px 0 10px;
       line-height: 1.1;
@@ -1297,13 +1357,15 @@
     }
 
     .hud-profit-val {
+      font-family: var(--font-mono);
       color: #86EFAC;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .hud-margin-val {
-      color: #FCD34D;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--orange-bright);
+      font-weight: 700;
     }
 
     .badge {
@@ -1317,7 +1379,7 @@
     }
 
     .badge-floor {
-      background: var(--amber);
+      background: var(--orange);
       color: #FFFFFF;
     }
 
@@ -1328,9 +1390,9 @@
     }
 
     .badge-below {
-      background: var(--amber-soft);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
+      background: var(--orange-soft);
+      color: var(--orange-text);
+      border: 1px solid var(--orange-border);
     }
 
     .badge-danger {
@@ -1372,8 +1434,9 @@
     }
 
     .breakdown-table td:last-child {
+      font-family: var(--font-mono);
       text-align: right;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text);
     }
 
@@ -1393,24 +1456,27 @@
     }
 
     .waitlist-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--blueprint-soft) 100%);
-      border: 1px solid var(--blueprint-border);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--orange-soft) 100%);
+      border: 1px solid var(--orange-border);
+      border-top: 3px solid var(--navy);
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
     }
 
     .waitlist-eyebrow {
+      font-family: var(--font-display);
       font-size: 0.69rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--blueprint);
+      color: var(--orange);
       margin-bottom: 4px;
     }
 
     .waitlist-card h3 {
       margin: 0 0 6px;
+      font-family: var(--font-display);
       font-size: 0.96rem;
       font-weight: 800;
       color: var(--text);
@@ -1468,6 +1534,7 @@
 
     .dialog-title {
       margin: 0;
+      font-family: var(--font-display);
       font-size: 1.05rem;
       font-weight: 800;
       color: var(--text);
@@ -1611,7 +1678,7 @@
       background: var(--navy);
       color: #FFFFFF;
       border: 1px solid var(--navy-border);
-      border-inline-start: 4px solid var(--amber);
+      border-inline-start: 4px solid var(--orange);
       border-radius: var(--radius-sm);
       padding: 11px 14px;
       font-size: 0.85rem;
@@ -1800,6 +1867,7 @@
       }
 
       .prop-biz-name {
+        font-family: var(--font-display);
         font-size: 15pt;
         font-weight: 800;
         color: #0F172A;
@@ -1818,10 +1886,11 @@
 
       .prop-doc-type {
         margin: 0;
+        font-family: var(--font-display);
         font-size: 14pt;
         font-weight: 800;
         letter-spacing: 0.04em;
-        color: #1E5C8B;
+        color: #0F172A;
       }
 
       .prop-meta-lines {
@@ -1889,8 +1958,13 @@
         letter-spacing: 0.04em;
       }
 
-      .prop-table th:last-child,
+      .prop-table th:last-child {
+        text-align: right;
+        white-space: nowrap;
+      }
+
       .prop-table td:last-child {
+        font-family: var(--font-mono);
         text-align: right;
         white-space: nowrap;
       }
@@ -1917,6 +1991,7 @@
       }
 
       .prop-totals td:last-child {
+        font-family: var(--font-mono);
         text-align: right;
         font-weight: 700;
       }
@@ -1960,7 +2035,7 @@
         margin-top: 8pt;
         padding: 6pt 9pt;
         background: #F8FAFC;
-        border-left: 2.5pt solid #1E5C8B;
+        border-left: 2.5pt solid #0F172A;
         font-size: 8.4pt;
         color: #334155;
       }
@@ -1996,18 +2071,26 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-            <rect x="3" y="3" width="22" height="22" rx="5" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="3 2" />
-            <path d="M14 6L22 14L14 22L6 14L14 6Z" fill="#1E5C8B" stroke="#FBBF24" stroke-width="1.8" />
-            <circle cx="14" cy="14" r="2.6" fill="#FBBF24" />
+          <svg viewBox="0 0 256 256" width="28" height="28" fill="none">
+            <path fill="#F8FAFC" d="M 52 20 H 160 L 206 66 H 178 L 152 40 H 72 Z" />
+            <path fill="#F8FAFC" d="M 44 28 L 64 48 V 122 L 44 142 Z" />
+            <path fill="#F8FAFC" d="M 44 156 L 114 86 L 144 116 H 116 L 114 114 L 44 184 Z" />
+            <path fill="#F8FAFC" d="M 44 198 L 64 178 V 208 L 44 228 Z" />
+            <path fill="#F8FAFC" d="M 52 236 H 160 L 210 186 V 166 L 178 134 L 164 148 L 190 174 V 178 L 152 216 H 72 Z" />
+            <path fill="#F8FAFC" d="M 157 155 L 178 176 L 165 189 L 144 168 Z" />
+            <path fill="#FF6B2C" d="M 82 50 H 146 L 162 66 L 149 79 L 138 68 H 100 Z" />
+            <path fill="#FF6B2C" d="M 74 56 L 92 74 V 94 L 74 112 Z" />
+            <path fill="#FF6B2C" d="M 74 168 L 92 150 V 182 L 74 200 Z" />
+            <path fill="#FF6B2C" d="M 82 206 H 146 L 158 194 L 145 181 L 138 188 H 100 Z" />
+            <path fill="#FF6B2C" d="M 116 126 H 145 L 181 90 H 152 L 166 76 H 208 V 118 L 194 132 V 103 L 153 144 H 98 Z" />
           </svg>
         </div>
         <div class="brand-text">
           <div class="brand-title-row">
-            <h1 class="brand-title">TradeProfit <span>Zero</span></h1>
+            <h1 class="brand-title"><span class="brand-word-batten">BATTEN</span><span class="brand-word-ops">OPS</span><sup class="brand-tm">&trade;</sup><span class="brand-free-tag">FREE</span></h1>
             <span class="brand-pill">100% Offline &bull; 2026 US</span>
           </div>
-          <div class="brand-sub">US Handyman &amp; Contractor True-Profit Pricing Calculator — No Login, No Subscription</div>
+          <div class="brand-sub">Batten Down Your Margins — True-Profit Rate &amp; Quote Calculator &bull; No Login, No Subscription</div>
         </div>
       </div>
 
@@ -2032,7 +2115,7 @@
         <div id="topbarActionsMenu" class="top-actions" popover="auto">
           <div class="menu-info-header">
             <span class="brand-pill">100% Offline &bull; 2026 US</span>
-            <div class="menu-info-sub">US Handyman &amp; Contractor True-Profit Pricing Calculator — No Login, No Subscription</div>
+            <div class="menu-info-sub">Batten Down Your Margins — True-Profit Rate &amp; Quote Calculator &bull; No Login, No Subscription</div>
           </div>
           <button type="button" id="btnTopSample" class="btn-top" title="Load baseline Primary Bath remodel example">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -2073,7 +2156,7 @@
 
   <main id="main-content" class="container no-print">
     <div class="tabs-bar" id="tabsBar">
-      <div class="tablist" id="mainTablist" role="tablist" aria-label="TradeProfit Zero workflow steps">
+      <div class="tablist" id="mainTablist" role="tablist" aria-label="BattenOps Free workflow steps">
         <button type="button" class="tab-btn" role="tab" id="tab-btn-shoprate" data-tab="shoprate" aria-selected="true" tabindex="0">
           <span class="tab-step">1</span>
           <span>True Shop Rate &amp; Burden</span>
@@ -2570,11 +2653,11 @@
           </div>
 
           <div class="waitlist-card">
-            <div class="waitlist-eyebrow">No-Subscription Contractor Toolkit</div>
-            <h3>Full Offline Command Suite ($0/mo Forever)</h3>
-            <p>Want 60+ trade Price Book presets, unlimited local proposal history, Budget vs. Actual job costing, and 15 field SOPs? Lock in $19 founder access.</p>
-            <a id="waitlistLink" class="btn btn-blueprint btn-block" href="https://tally.so/r/bZOyNZ?source=app" target="_blank" rel="noopener noreferrer">
-              <span>Join Early Access — $19 Founder Pricing &rarr;</span>
+            <div class="waitlist-eyebrow">Batten Down Your Margins. Zero Subscriptions.</div>
+            <h3>BattenOps&trade; Command Suite ($0/mo Forever)</h3>
+            <p>Unlock <strong>BattenOps Quote Studio</strong> (60+ Price Book &amp; logo PDFs), <strong>Change Order Shield</strong> (Budget vs. Actual), and <strong>Field SOP Vault</strong> (15 human-written SOPs) — $19 Founder Access.</p>
+            <a id="waitlistLink" class="btn btn-primary btn-block" href="https://tally.so/r/bZOyNZ?source=app" target="_blank" rel="noopener noreferrer">
+              <span>Join Waitlist — $19 Founder Access &rarr;</span>
             </a>
           </div>
         </div>
@@ -2583,7 +2666,7 @@
   </main>
 
   <footer class="app-footer no-print">
-    <div><strong>TradeProfit Zero</strong> &bull; 100% client-side offline HTML/PWA calculator. Your rates and estimates never leave your device.</div>
+    <div><strong>BattenOps&trade; Free</strong> &mdash; Offline Contractor Command Tools &bull; 100% Local Data, Zero Subscriptions.</div>
     <div>2026 US tax &amp; labor burden estimates are for job-costing guidance; confirm state rules with your CPA.</div>
   </footer>
 
@@ -2687,7 +2770,7 @@
         <div id="storageStatusDetail">All data is stored locally in your browser (localStorage). Nothing is uploaded to any server.</div>
       </div>
       <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">Desktop (Windows / Mac — Flight Mode Ready)</h2>
-      <p style="margin: 0 0 10px;">This app is a single self-contained HTML file with zero external scripts or fonts. Double-click <code>index.html</code> offline in Chrome, Edge, or Safari and it runs identically with full PDF print and CSV/JSON export.</p>
+      <p style="margin: 0 0 10px;">BattenOps&trade; Free is a single self-contained HTML file with no external framework or font dependencies. Double-click <code>index.html</code> offline in Chrome, Edge, or Safari and it runs identically with full PDF print and CSV/JSON export.</p>
       <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">iPhone / iPad (iOS Safari 7-Day Rule)</h2>
       <p style="margin: 0 0 10px;">Apple WebKit may clear browser storage for regular Safari tabs after 7 days of inactivity, and iOS Files Quick Look sandboxes local <code>.html</code> files. When using the HTTPS version on iPhone, tap <strong>Share &rarr; Add to Home Screen</strong> to install as an offline PWA with durable storage.</p>
       <h2 style="font-size: 0.94rem; margin: 14px 0 6px; color: var(--text);">Best Practice: Periodic JSON Backups</h2>
@@ -2765,14 +2848,17 @@
   </section>
 
   <!-- PURE DETERMINISTIC INTEGER-CENTS CALCULATION ENGINE (ZERO DOM DEPENDENCIES) -->
-  <script id="tradeprofit-engine">
+  <script id="battenops-engine">
     (function (root) {
       "use strict";
 
       var CONFIG = {
-        appName: "TradeProfit Zero",
+        appName: "BattenOps Free",
         schemaVersion: 1,
-        storageKey: "tradeprofit_zero_v1_state",
+        storageKey: "battenops_free_v1_state",
+        legacyStorageKey: "tradeprofit_zero_v1_state",
+        sourceStorageKey: "battenops_free_source",
+        legacySourceStorageKey: "tradeprofit_zero_source",
         waitlistUrl: "https://tally.so/r/bZOyNZ",
         ssWageCap2026: 184500,
         seEffectiveFactor: 0.9235 * 0.153,
@@ -3163,17 +3249,20 @@
         calcChangeOrder: calcChangeOrder
       };
 
-      root.TradeProfitEngine = engine;
+      root.BattenOpsEngine = engine;
+      if (typeof globalThis !== "undefined") {
+        globalThis.BattenOpsEngine = engine;
+      }
     })(typeof window !== "undefined" ? window : globalThis);
   </script>
 
   <!-- UI CONTROLLER, PERSISTENCE, PRINT ENGINE, CSV/JSON EXPORT & ACCESSIBILITY -->
-  <script id="tradeprofit-app">
+  <script id="battenops-app">
     (function () {
       "use strict";
       if (typeof document === "undefined" || typeof window === "undefined") return;
 
-      var Engine = window.TradeProfitEngine;
+      var Engine = window.BattenOpsEngine;
       var CONFIG = Engine.CONFIG;
       var fmt = Engine.formatUSD;
       var toCents = Engine.toCents;
@@ -4541,6 +4630,9 @@
       function loadStateFromStorage() {
         try {
           var raw = localStorage.getItem(CONFIG.storageKey);
+          if (!raw && CONFIG.legacyStorageKey) {
+            raw = localStorage.getItem(CONFIG.legacyStorageKey);
+          }
           if (!raw) return;
           var parsed = JSON.parse(raw);
           applyPayload(parsed);
@@ -4565,7 +4657,7 @@
           rows.push(arr.map(csvEscape).join(","));
         };
 
-        pushRow(["TradeProfit Zero — Accounting & Estimate Summary"]);
+        pushRow(["BattenOps Free — Accounting & Estimate Summary"]);
         pushRow(["Exported At", new Date().toISOString()]);
         pushRow([]);
 
@@ -4695,8 +4787,7 @@
 
       el("btnExportJson").addEventListener("click", function () {
         var payload = collectFullPayload();
-        var dateTag = new Date().toISOString().slice(0, 10);
-        triggerDownload("tradeprofit-zero-backup-" + dateTag + ".json", JSON.stringify(payload, null, 2), "application/json");
+        triggerDownload("battenops-free-backup.json", JSON.stringify(payload, null, 2), "application/json");
         showToast("JSON Backup exported", "success");
       });
 
@@ -4713,7 +4804,7 @@
           try {
             var parsed = JSON.parse(String(reader.result || ""));
             if (!applyPayload(parsed)) {
-              showToast("Invalid TradeProfit JSON backup format.", "error");
+              showToast("Invalid BattenOps JSON backup format.", "error");
               return;
             }
             syncRateModeUI();
@@ -4731,8 +4822,7 @@
 
       el("btnExportCsv").addEventListener("click", function () {
         recalc();
-        var slug = (el("proposalNumber").value.trim() || "estimate").replace(/[^a-zA-Z0-9_-]+/g, "-");
-        triggerDownload("tradeprofit-" + slug + ".csv", buildCsvReport(), "text/csv;charset=utf-8");
+        triggerDownload("battenops-estimate-summary.csv", buildCsvReport(), "text/csv;charset=utf-8");
         showToast("CSV Exported", "success");
       });
 
@@ -4879,7 +4969,8 @@
 
       // Set waitlist URL from CONFIG with automatic ?source= channel attribution
       function resolveAttributionSource() {
-        var SOURCE_KEY = "tradeprofit_zero_source";
+        var SOURCE_KEY = CONFIG.sourceStorageKey || "battenops_free_source";
+        var LEGACY_SOURCE_KEY = CONFIG.legacySourceStorageKey || "tradeprofit_zero_source";
         var cleanSource = "";
         try {
           var rawParam = new URLSearchParams(window.location.search).get("source");
@@ -4896,10 +4987,13 @@
         }
 
         try {
-          var stored = sessionStorage.getItem(SOURCE_KEY);
+          var stored = sessionStorage.getItem(SOURCE_KEY) || sessionStorage.getItem(LEGACY_SOURCE_KEY);
           if (typeof stored === "string") {
             var cleanStored = stored.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
-            if (cleanStored) return cleanStored;
+            if (cleanStored) {
+              try { sessionStorage.setItem(SOURCE_KEY, cleanStored); } catch (e) { /* ignore */ }
+              return cleanStored;
+            }
           }
         } catch (e) { /* ignore */ }
 
