@@ -12,6 +12,12 @@
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <title>BattenOps™ Free: US Handyman &amp; Contractor True-Profit Rate &amp; Quote Calculator</title>
+  <link rel="canonical" href="https://battenops.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BattenOps" />
+  <meta property="og:url" content="https://battenops.com/" />
+  <meta property="og:title" content="BattenOps Free: Offline Handyman Pricing &amp; Quote Calculator" />
+  <meta property="og:description" content="100% free, zero-login offline pricing calculator, 4-mode US sales tax engine, Change Order shield, and client-safe PDF proposals for solo handymen." />
   <style>
     @property --fade-start {
       syntax: "<length>";
@@ -1879,18 +1885,33 @@
     }
 
     /* Footer */
-    .app-footer {
+    .app-footer.footer-note {
       max-width: 1280px;
-      margin: 0 auto;
-      padding: 16px 18px 28px;
+      margin: 28px auto 0;
+      padding: 18px 18px 28px;
       border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
+      text-align: center;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--slate);
+    }
+
+    .app-footer.footer-note strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .footer-contact-link {
+      color: var(--slate);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-contact-link:hover,
+    .footer-contact-link:focus-visible {
+      color: var(--navy);
+      text-decoration: underline;
     }
 
     /* Responsive Breakpoints */
@@ -2883,9 +2904,9 @@
     </div>
   </main>
 
-  <footer class="app-footer no-print">
-    <div><strong>BattenOps&trade; Free</strong> &bull; Offline Contractor Command Tools &bull; 100% Local Data, Zero Subscriptions.</div>
-    <div>2026 US tax &amp; labor burden estimates are for job-costing guidance; confirm state rules with your CPA.</div>
+  <footer class="app-footer footer-note no-print">
+    <div><strong>&copy; 2026 BattenOps&trade;</strong> &bull; 100% Local &amp; Private (Zero Data Collected) &bull; Contact: <a href="mailto:support@battenops.com" class="footer-contact-link">support@battenops.com</a></div>
+    <div>All calculations run locally in your browser with zero tracking cookies. Tax modes are informational estimates; verify local state/county rules with your CPA.</div>
   </footer>
 
   <dialog id="dialogReset" class="dialog-sm" aria-labelledby="dialogResetTitle">
