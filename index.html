@@ -79,6 +79,8 @@
     html {
       -webkit-text-size-adjust: 100%;
       scroll-padding-top: 84px;
+      overflow-x: clip;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -167,6 +169,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
+      min-height: 59px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
     }
 
@@ -290,9 +293,16 @@
     }
 
     /* Compact collapsed bar hides desktop badge + subtitle (moved into popover menu info header) */
-    .topbar:not(.is-wide) .brand .brand-pill,
-    .topbar:not(.is-wide) .brand .brand-sub {
+    .topbar.is-collapsed .brand .brand-pill,
+    .topbar.is-collapsed .brand .brand-sub {
       display: none;
+    }
+
+    @media (max-width: 1119px) {
+      .topbar:not(.is-wide) .brand .brand-pill,
+      .topbar:not(.is-wide) .brand .brand-sub {
+        display: none;
+      }
     }
 
     .topbar-nav {
@@ -343,7 +353,7 @@
     }
 
     /* Collapsed layout: native popover anchored below #btnTopMenu */
-    .topbar:not(.is-wide) .top-actions {
+    .topbar.is-collapsed .top-actions {
       position: fixed;
       inset: auto;
       inset-block-start: 4rem;
@@ -367,19 +377,19 @@
       z-index: 40;
     }
 
-    .topbar:not(.is-wide) .top-actions::backdrop {
+    .topbar.is-collapsed .top-actions::backdrop {
       background: rgba(15, 23, 42, 0.28);
     }
 
-    .topbar:not(.is-wide) .top-actions:is(:popover-open, .popover-fallback-open) {
+    .topbar.is-collapsed .top-actions:is(:popover-open, .popover-fallback-open) {
       display: flex;
     }
 
-    .topbar:not(.is-wide) .top-actions:not(:is(:popover-open, .popover-fallback-open)) {
+    .topbar.is-collapsed .top-actions:not(:is(:popover-open, .popover-fallback-open)) {
       display: none;
     }
 
-    .topbar:not(.is-wide) .top-actions .btn-top {
+    .topbar.is-collapsed .top-actions .btn-top {
       width: 100%;
       justify-content: flex-start;
       min-height: 44px;
@@ -387,28 +397,78 @@
       font-size: 0.86rem;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
+    @media (max-width: 1119px) {
       .topbar:not(.is-wide) .top-actions {
+        position: fixed;
+        inset: auto;
+        inset-block-start: 4rem;
+        inset-block-start: anchor(--topbar-menu-btn bottom);
+        inset-inline-end: 0.75rem;
+        inline-size: min(86dvw, 19rem);
+        max-inline-size: calc(100dvw - 1.5rem);
+        block-size: fit-content;
+        max-block-size: calc(100dvh - 5rem);
+        margin: 0.5rem 0 0 0;
+        padding: 12px;
+        border: 1.5px solid var(--navy-border);
+        border-radius: var(--radius);
+        background: var(--navy);
+        color: #F8FAFC;
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.45);
+        overflow: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        z-index: 40;
+      }
+
+      .topbar:not(.is-wide) .top-actions::backdrop {
+        background: rgba(15, 23, 42, 0.28);
+      }
+
+      .topbar:not(.is-wide) .top-actions:is(:popover-open, .popover-fallback-open) {
+        display: flex;
+      }
+
+      .topbar:not(.is-wide) .top-actions:not(:is(:popover-open, .popover-fallback-open)) {
+        display: none;
+      }
+
+      .topbar:not(.is-wide) .top-actions .btn-top {
+        width: 100%;
+        justify-content: flex-start;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 0.86rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .topbar.is-collapsed .top-actions {
         opacity: 0;
         translate: 0 -6px;
         transition: opacity 0.18s ease, translate 0.18s ease, overlay 0.18s ease, display 0.18s ease;
         transition-behavior: allow-discrete;
       }
 
-      .topbar:not(.is-wide) .top-actions:is(:popover-open, .popover-fallback-open) {
+      .topbar.is-collapsed .top-actions:is(:popover-open, .popover-fallback-open) {
         opacity: 1;
         translate: 0 0;
       }
 
       @starting-style {
-        .topbar:not(.is-wide) .top-actions:is(:popover-open, .popover-fallback-open) {
+        .topbar.is-collapsed .top-actions:is(:popover-open, .popover-fallback-open) {
           opacity: 0;
           translate: 0 -6px;
         }
       }
     }
 
-    /* Wide layout: inline desktop header when entire row fits cleanly */
+    /* Wide layout: inline desktop header on frame 1 (>=1120px) and whenever .is-wide fits cleanly */
+    .topbar.is-wide {
+      min-height: 74px;
+    }
+
     .topbar.is-wide .topbar-inner {
       padding: 12px 18px;
       gap: 10px;
@@ -470,6 +530,7 @@
       border: 0;
       border-radius: 0;
       background: transparent;
+      color: inherit;
       box-shadow: none;
       opacity: 1;
       translate: none;
@@ -483,6 +544,89 @@
 
     .topbar.is-wide .top-actions::backdrop {
       display: none;
+    }
+
+    @media (min-width: 1120px) {
+      .topbar:not(.is-collapsed) {
+        min-height: 74px;
+      }
+
+      .topbar:not(.is-collapsed) .topbar-inner {
+        padding: 12px 18px;
+        gap: 10px;
+      }
+
+      .topbar:not(.is-collapsed) .topbar-inner > *,
+      .topbar:not(.is-collapsed) .brand,
+      .topbar:not(.is-collapsed) .brand-text,
+      .topbar:not(.is-collapsed) .brand-sub,
+      .topbar:not(.is-collapsed) .top-actions .btn-top {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .topbar:not(.is-collapsed) .brand {
+        gap: 10px;
+      }
+
+      .topbar:not(.is-collapsed) .brand-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        padding: 5px;
+      }
+
+      .topbar:not(.is-collapsed) .brand-mark svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .topbar:not(.is-collapsed) .brand-title {
+        font-size: 1.15rem;
+      }
+
+      .topbar:not(.is-collapsed) .brand-sub {
+        font-size: 0.74rem;
+      }
+
+      .topbar:not(.is-collapsed) .menu-button,
+      .topbar:not(.is-collapsed) .menu-info-header {
+        display: none;
+      }
+
+      .topbar:not(.is-collapsed) .top-actions {
+        position: static;
+        inset: auto;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 5px;
+        inline-size: auto;
+        max-inline-size: none;
+        block-size: auto;
+        max-block-size: none;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: inherit;
+        box-shadow: none;
+        opacity: 1;
+        translate: none;
+      }
+
+      .topbar:not(.is-collapsed) .top-actions .btn-top {
+        padding: 7px 9px;
+        font-size: 0.75rem;
+        gap: 5px;
+      }
+
+      .topbar:not(.is-collapsed) .top-actions::backdrop {
+        display: none;
+      }
     }
 
     /* Buttons */
@@ -667,18 +811,24 @@
       width: 100%;
     }
 
-    /* iOS Safari Non-Standalone Banner */
+    /* iOS Safari Non-Standalone Banner (fixed overlay so showing/dismissing shifts #main-content by 0px) */
     .ios-banner {
+      position: fixed;
+      inset-block-end: 14px;
+      inset-inline: 12px;
+      z-index: 55;
+      max-width: 560px;
+      margin: 0 auto;
       background: var(--orange-soft);
-      border-bottom: 1px solid var(--orange-border);
+      border: 1.5px solid var(--orange-border);
+      border-radius: 10px;
       color: var(--orange-text);
       font-size: 0.84rem;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
     }
 
     .ios-banner-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 9px 18px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -694,9 +844,12 @@
 
     /* Main Layout */
     .container {
+      width: 100%;
       max-width: 1280px;
+      min-height: 920px;
       margin: 0 auto;
       padding: 18px 18px 56px;
+      overflow-anchor: none;
     }
 
     /* Accessible Tablist + Purely Visual Mobile Scroll Affordances */
@@ -773,10 +926,17 @@
       gap: 6px;
       padding-top: 7px;
       padding-bottom: 2px;
+      min-height: 16px;
     }
 
     .tabs-bar.is-overflowing .tab-scroll-dots {
       display: flex;
+    }
+
+    @media (max-width: 780px) {
+      .tabs-bar:not(.no-overflow) .tab-scroll-dots {
+        display: flex;
+      }
     }
 
     .tab-dot {
@@ -1461,7 +1621,29 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
+      min-height: 540px;
       box-shadow: var(--shadow-md);
+    }
+
+    /* CLS min-height reservations for dynamic callouts and lists */
+    #rateAlertBox {
+      min-height: 76px;
+    }
+
+    #bleedBox {
+      min-height: 82px;
+    }
+
+    #taxModeHint {
+      min-height: 64px;
+    }
+
+    #coBaselineBanner {
+      min-height: 44px;
+    }
+
+    #materialsList {
+      min-height: 156px;
     }
 
     .hud-hero {
@@ -2493,12 +2675,12 @@
               <div class="kpi-box kpi-accent">
                 <div class="kpi-label" id="lblBreakEvenHr">Break-Even Cost / Hr</div>
                 <div class="kpi-val" id="outBreakEvenHr">$82.28</div>
-                <div class="kpi-sub" id="subBreakEvenHr">Includes pay, SE tax &amp; overhead</div>
+                <div class="kpi-sub" id="subBreakEvenHr">Covers $98,737.50/yr total cost</div>
               </div>
               <div class="kpi-box kpi-profit">
                 <div class="kpi-label">Target Billing Rate / Hr</div>
                 <div class="kpi-val" id="outTargetBillHr">$102.85</div>
-                <div class="kpi-sub" id="subTargetBillHr">At 20% net profit margin</div>
+                <div class="kpi-sub" id="subTargetBillHr">At 20% target net margin</div>
               </div>
               <div class="kpi-box">
                 <div class="kpi-label" id="lblUtilOrBurden">Billable Utilization</div>
@@ -2512,7 +2694,10 @@
               </div>
             </div>
 
-            <div id="rateAlertBox" class="callout callout-warn"></div>
+            <div id="rateAlertBox" class="callout callout-warn">
+              <div class="callout-title">Rookie 2,080-Hr Trap Warning</div>
+              <div class="tabular-nums">Dividing $75,000.00 by 2,080 hrs and adding 20% margin produces a naive rate of $45.07/hr. Over your real 1,200 billable hrs (after $18,000.00 overhead and 14.13% SE tax), your real take-home collapses to ~$30,988/yr ($14.35/worked hr).</div>
+            </div>
 
             <div id="shopCalibrationNote" class="callout callout-info">
               <div class="callout-title">Field Benchmark</div>
@@ -2735,7 +2920,10 @@
               <label for="jobCardFeeToggle">Include 2.9% + $0.30 Credit Card Processing Cushion</label>
             </div>
 
-            <div id="taxModeHint" class="callout callout-info"></div>
+            <div id="taxModeHint" class="callout callout-info">
+              <div class="callout-title">Lump-Sum Real Property Contract (TX Pub. 94-116/94-157, CA Reg. 1521, FL Rule 12A-1.051, NY ST-124)</div>
+              <div class="tabular-nums">Supplier sales tax ($131.55 @ 8.25%) is absorbed into job cost before margin. Customer sales tax is $0.00 and your printed PDF shows one lump-sum project total (never prints &quot;sales tax included&quot; per Texas law).</div>
+            </div>
           </div>
         </div>
 
@@ -2748,7 +2936,7 @@
               </div>
             </div>
 
-            <div id="coBaselineBanner" class="callout callout-info" style="margin-top: 0; margin-bottom: 14px;"></div>
+            <div id="coBaselineBanner" class="callout callout-info" style="margin-top: 0; margin-bottom: 14px;">Active Baseline (EST-2026-104): Quote $4,745.95 | True Cost $3,084.87 | Gross Profit $1,661.08 (35.0% GM)</div>
 
             <div class="grid-2">
               <div class="field col-span-2">
@@ -2857,7 +3045,7 @@
 
             <div class="nahb-row">
               <span class="nahb-label">NAHB 2026 Benchmark</span>
-              <span id="nahbBadge" class="badge badge-healthy">Healthy (29.9–36.9%)</span>
+              <span id="nahbBadge" class="badge badge-healthy">Healthy (NAHB 29.9–36.9%)</span>
             </div>
 
             <table class="breakdown-table" aria-label="Internal cost and pricing breakdown">
@@ -2877,7 +3065,10 @@
               </tbody>
             </table>
 
-            <div id="bleedBox" class="callout callout-danger" style="margin-top: 6px;"></div>
+            <div id="bleedBox" class="callout callout-danger" style="margin-top: 6px;">
+              <div class="callout-title">Markup vs. Margin Trap Shield</div>
+              <div class="tabular-nums">Applying 35% markup instead of 35% gross margin would drop this quote to $4,164.57. Protected profit: $581.38 this job ($23,255.20/yr across 40 jobs).</div>
+            </div>
 
             <div class="hud-actions">
               <button type="button" id="btnPrintPdf" class="btn-amber btn-block">
@@ -3907,6 +4098,7 @@
           var wasOpen = !currentlyWide && isMenuOpen();
 
           header.classList.add("is-measuring");
+          header.classList.remove("is-collapsed");
           if (supportsPopover) {
             menu.removeAttribute("popover");
           } else {
@@ -3918,12 +4110,14 @@
 
           if (fitsInline) {
             header.classList.add("is-wide");
+            header.classList.remove("is-collapsed");
             menuBtn.setAttribute("aria-expanded", "false");
             lastCollapsedWidth = 0;
             lastWideWidth = currentWidth;
             lastWideMenuWidth = menu.scrollWidth;
           } else {
             header.classList.remove("is-wide");
+            header.classList.add("is-collapsed");
             lastCollapsedWidth = currentWidth;
             lastWideWidth = -1;
             lastWideMenuWidth = -1;
@@ -4046,6 +4240,7 @@
         var moreEnd = hasOverflow && (list.scrollLeft + list.clientWidth < list.scrollWidth - 2);
 
         bar.classList.toggle("is-overflowing", hasOverflow);
+        bar.classList.toggle("no-overflow", !hasOverflow);
         bar.classList.toggle("more-start", moreStart);
         bar.classList.toggle("more-end", moreEnd);
         bar.dataset.scrollLeft = moreStart ? "true" : "false";

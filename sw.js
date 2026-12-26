@@ -1,4 +1,4 @@
-const CACHE_NAME = 'battenops-free-v7';
+const CACHE_NAME = 'battenops-free-v8';
 
 const ASSETS = [
   './',
