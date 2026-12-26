@@ -4250,6 +4250,29 @@
       var INTENT_STATS_KEY = "battenops_free_intent_stats";
       var activeProFeature = "buy_logo";
 
+      window.goatcounter = window.goatcounter || {};
+      window.goatcounter.referrer = function () {
+        try {
+          var p = new URLSearchParams(window.location.search);
+          var raw = p.get("source") || p.get("utm_source") || p.get("ref") || "";
+          var clean = raw.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+          if (clean) return clean;
+        } catch (err) {}
+        return document.referrer || "";
+      };
+
+      function getProShortName(featureCode) {
+        return String(featureCode || "logo").replace(/^buy_/, "");
+      }
+
+      function trackGoatEvent(path, title) {
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count({ path: path, title: title, event: true });
+          }
+        } catch (err) {}
+      }
+
       function recordProIntent(bucket, featureCode) {
         try {
           var raw = localStorage.getItem(INTENT_STATS_KEY);
@@ -4277,6 +4300,8 @@
         var feat = PRO_FEATURES[featureCode] || PRO_FEATURES.buy_logo;
         activeProFeature = PRO_FEATURES[featureCode] ? featureCode : "buy_logo";
         recordProIntent("feature_clicks", activeProFeature);
+        var shortName = getProShortName(activeProFeature);
+        trackGoatEvent("pro-feature-" + shortName, "Pro Feature Click: " + shortName);
 
         el("dialogProTitle").textContent = feat.title;
         el("proIntentLead").textContent = feat.lead;
@@ -4302,10 +4327,17 @@
 
       el("btnProBuyStep").addEventListener("click", function () {
         recordProIntent("buy_clicks", activeProFeature);
+        var shortName = getProShortName(activeProFeature);
+        trackGoatEvent("buy-pro-19-click", "Buy Pro $19 Click: " + shortName);
         el("btnProTallyLink").href = buildProTallyUrl(activeProFeature);
         el("proIntentStep1").classList.add("hidden");
         el("proIntentStep2").classList.remove("hidden");
         el("btnProTallyLink").focus();
+      });
+
+      el("btnProTallyLink").addEventListener("click", function () {
+        var shortName = getProShortName(activeProFeature);
+        trackGoatEvent("tally-founder-click", "Tally Founder Click: " + shortName);
       });
 
       el("dialogProIntent").addEventListener("close", function () {
@@ -5241,6 +5273,9 @@
         var attributionSource = resolveAttributionSource();
         var querySep = CONFIG.waitlistUrl.indexOf("?") === -1 ? "?" : "&";
         waitlistLink.href = CONFIG.waitlistUrl + querySep + "source=" + encodeURIComponent(attributionSource);
+        waitlistLink.addEventListener("click", function () {
+          trackGoatEvent("waitlist-hud-click", "HUD Waitlist Click");
+        });
       }
 
       // Request persistent storage gracefully
@@ -5273,5 +5308,8 @@
   </script>
   <!-- CLOUDFLARE WEB ANALYTICS KODUNU HEMEN AŞAĞIYA YAPIŞTIR -->
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a326140893624698b280c2f5ef9cb174"}'></script><!-- End Cloudflare Web Analytics -->
+  <!-- GoatCounter Web Analytics -->
+  <script data-goatcounter="https://battenops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <!-- End GoatCounter Web Analytics -->
 </body>
 </html>
